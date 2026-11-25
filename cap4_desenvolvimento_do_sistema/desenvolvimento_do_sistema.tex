@@ -265,6 +265,30 @@ Para o módulo do scraper o processo é um pouco diferente dos dois módulos ant
 
 Após a criação do ambiente virtual e obtenção das dependências do projeto, o scraper deve ser executado utilizando do interpretador Python presente no diretório do ambiente virtual, permitindo que o projeto tenha acesso as dependências previamente definidas. Além disso, uma configuração adicional é necessária no arquivo de configuração presente no diretório do projeto do scraper, para certificação de que o scraper está acessando o mesmo diretório de base dadaos que a API, já que o banco de dados é compartilhado entre os dois módulos do sistema de buscas. Esta configuração é demonstrada nas seções seguintes.
 
+Outra peculiaridade sobre o scraper é que ele teve sua execução automatizada, permitindo que o processo de coleta e indexação seja executado periodicamente sem a necessidade de intervenção manual. Para a implantação do scraper é feito um processo em duas etapas, a primeira é a configuração do ambiente virtual e instalação das dependências do projeto e a segunda é a configuração do serviço de execução automatizada, que neste trabalho é feita usando o systemd, que é um gerenciador de serviços do Linux.
+
+No servidor, o projeto foi disponiblizado no diretório:
+\begin{lstlisting}[caption={}, label={run:python_scraper_dir}, language=bash]
+/opt/diariosapp/scraping/py_diarios_scraper/
+\end{lstlisting}\noindent
+
+Onde também está presente o ambiente virtual do Python, que é criado com o comando:
+\begin{lstlisting}[caption={}, label={run:python_scraper_venv_create}, language=bash]
+python3 -m venv venv
+\end{lstlisting}\noindent
+
+Após a criação do ambiente virtual, as dependências do projeto são instaladas com os comandos:
+\begin{lstlisting}[caption={}, label={run:python_scraper_config_cmds}, language=bash]
+source .venv/bin/activate
+pip install -r requirements.txt
+\end{lstlisting}\noindent
+
+Após a configuração do ambiente virtual e instalação das dependências, o scraper pode ser executado, resta configurar o diretório de base de dados onde o scraper deve acessar para indexação dos documentos, esta configuração é feita no arquivo "config.ini" que é apresentado no bloco de código \ref{cfg:config_python} mais a diante. O arquivo de configuração contém o caminho do diretório onde o scraper deve acessar para armazenar os arquivos pdf dos diários (representado pela variável `DownloadsDir`) e também o caminho do diretório onde o scraper deve acessar para armazenar a base de dados indexada (representado pela variável `DatabaseDir`), este último é o mesmo diretório que é montado como volume no contêiner da API.
+
+Outras variáveis ainda podem ser configuradas, como o diretório de logs gerados pelo scraper, o ano limite que o scraper deve buscar documentos e a lista de cidades configuradas para indexação de documentos. Como este trabalho se limitou a criação do script de obtenção de documentos no site da prefeitura de Uberlândia então apenas a cidade de Uberlândia foi configurada no arquivo config.ini.
+
+Após isso os arquivos de configuração do serviço de execução automatizada são copiados para o diretório "/etc/systemd/system/" e os comandos de ativação do serviço são executados, permitindo que o scraper seja executado periodicamente sem a necessidade de intervenção manual, esse passo é descrito mais detalhadamente na seção seguinte.
+
 \subsubsection{Servidor}
 Antes deste processo, a preparação no servidor começa pela criação dos contêiners que vão executar os componentes web da aplicação. A arquitetura possui dois contêiners principais:
 
