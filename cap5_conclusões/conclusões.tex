@@ -1,8 +1,20 @@
 \chapter[Conclusões]{Conclusões}
+Este trabalho teve como ponto de partida a necessidade de acesso ás informações publicadas nos diários oficiais municipais, em especial no município de Uberlandia (MG), que até outubro de 2026 disponibilizava seus diários oficiais apenas em formato PDF organizados em lista cronologicamente, sem a existencia de um mecanismo de busca textual. Diante deste cenário, o objetivo geral proposto foi de desenvolver uma ferramenta capaz de realizar coleta, indexação e busca textual em diários oficiais municipais, permitindo que seus usuários pudessem realizar buscas de maneira mais estruturada e intuitiva.
 
+Ao final de seu desenvolvimento, é possível concluir que o objetivo geral foi atingido. O sistema construído reproduz as três etapas de um sistema de recuperação de informação, que são coleta, indexação e recuperação \cite{Baeza-Yates2013}, distribído em três módulos independentes: o scraper e indexador em Python, a API REST em .NET e a interface web em React.
 %Faça uma breve introdução para o capítulo. Observe os objetivos geral e específicos do trabalho no capítulo de introdução e coloque aqui um comentário sobre como o desenvolvimento ajudou a chegar a cada um desses objetivos, ou seja, como o trabalho permitiu concluir que cada um dos objetivos foi atingido.
 
 \section{Principais Contribuições}
+A principal contribuição deste trabalho é a construção e disponibilização de uma ferramenta funcional de busca textual, que permita a redução da busca manual, documento a documento, em diários oficiais municipais, substituindo o processo manual por um processo automatizado, contendo busca textual por palavras-chave, busca por data e edição de publicação. Desta forma, a ferramenta contribui de maneira prática para o que determina a Lei de Acesso à Informação \cite{Lei:12527:2011}: não é bastante que os dados públicos estejam disponíveis, é necessário que eles estejam acessíveis para quem pretende consultá-los.
+
+Ainda que o trabalho tenha sido desenvolvido com foco no município de Uberlândia, e este tenha disponibilizado ao final de 2026 uma ferramenta própria de busca textual \cite{domsUberlandia}, o sistema desenvolvido neste trabalho ainda se mantém relevante para o município de Uberlândia por permitir a indexação de diários anteriores a data de disponibilização da ferramenta oficial e também por permitir a indexação de diários de outros municípios. Ao todo foram indexados 1917 diários oficiais da cidade de Uberlândia, correspondentes aos diários publicados no período de 10/06/2019 à 30/09/2026, durante a fase de desenvolvimento e testes da ferramenta.
+
+Além disso se destacam as seguintes contribuições do trabalho:
+\begin{itemize}
+    \item Arquitetura modular: o sistema foi desenvolvido de forma modular, permitindo que cada módulo seja executado de forma independente, podendo ser substituído, atualizado ou melhorado sem a necessidade de alterar os demais módulos, permitindo que novas cidades sejam incluídas apenas adicionando um novo script de coleta de diários. Em um cenário que a própria prefeitura adote a ferramenta, o módulo de coleta pode ser reduzido à etapa de indexação, já que os documentos estariam disponíveis localmente.
+    \item Baixo custo: As tecnologias utilizadas no desenvolvimento do sistema são de uso gratuito, o sistema opera com requisitos modestos de infraestrutura, facilitando que municípios de pequeno porte possam adotar a ferramenta.
+    \item Código aberto: o código fonte dos três módulos do sistema foram disponibilizados em repositórios públicos, permitindo que a solução seja replicada, estudada ou adaptada por outros desenvolvedores, pesquisadores ou instituições públicas.
+\end{itemize} 
 %Nessa seção destaque ainda mais as suas contribuições, mostrando que o sistema desenvolvido pode ser utilizado na solução do problema identifiado. 
 
 \section{Trabalhos Futuros}
