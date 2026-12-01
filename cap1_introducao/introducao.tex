@@ -14,22 +14,29 @@ Próximo a conclusão deste trabalho, a cidade de Uberlândia (MG) disponibilizo
 Apesar do foco no município de Uberlândia (que foi influente para a proposta do trabalho, já que não possuia ferramenta de busca), a ferramenta foi desenvolvida de forma a permitir que outros municípios possam ser adicionados futuramente, desde que disponibilizem seus Diários Oficiais em formato PDF com texto extraível.
 
 \section{Problema e Justificativas}
-A maioria dos DOMs é disponibilizada em arquivos PDF (Portable Document Format) que são publicados diariamente, em alguns casos em formato de documento web com pouca organização, frequentemente sem mecanismos de indexação textual e organizados cronologicamente, com cada município escolhendo formas diferentes de distribuição dos arquivos. Isso torna a consulta lenta, manual e pouco intuitiva, sendo agravado quando se tem um volume maior de documentos.
-Essa dificuldade afeta cidadãos, pesquisadores e outros interessados que necessitam consultar com regularidade as informações oficiais que são publicadas nos diários.
-Diante deste cenário surge a necessidade de soluções tecnológicas que tornem essas informações mais acessíveis e organizadas.
+
+Os diários oficiais municipais (DOMs) são documentos de divulgação de atos administrativos, leis, decretos, licitações e outras informações de interesse público. Embora a publicação destes documentos seja fundamental para a transparência pública, a forma como são disponibilizados pode dificultar o acessa à informação.
+
+A maioria dos DOMs é disponibilizada em arquivos PDF (Portable Document Format) que são publicados diariamente, em alguns casos em formato de documento web com pouca organização, frequentemente sem mecanismos de indexação textual e organizados cronologicamente, com cada município escolhendo formas diferentes de distribuição dos arquivos. Isso torna a consulta lenta, manual e pouco intuitiva. sendo agravado quando se tem um volume maior de documentos.
+
+Essa dificuldade acaba sendo agravada conforme aumenta o volume de documentos e o intervalo temporal da consulta, o que afeta cidadãos, pesquisadores e outros interessados que necessitam consultar com regularidade as informações oficiais que são publicadas nos diários.
+
+Diante deste cenário surge a necessidade de soluções tecnológicas que tornem essas informações mais acessíveis e organizadas. Sistemas de recuperação de informação podem contribuir para mitigar este problema por meio de processos de coleta, organização, indexação e recuperação de documentos \cite{Baeza-Yates2013}. Ao extrair o conteúdo dos documentos e indexá-los, é possível disponibilizar mecanismos de busca textual que permitam que os usuários realizem consultas de forma mais estruturada e intuitiva.
+
+A partir disto, justifica-se o desenvolvimento de uma ferramenta de busca textual para diários oficiais municipais que permita que os usuários tenham acesso facilitado às informações publicadas, promovendo maior transparência e eficiência na consulta de documentos oficiais.
 
 \section{Objetivos}
 Um sistema de organização e recuperação de informação tem como composição um processo de coleta, indexação e recuperação \cite{Baeza-Yates2013} que permite que usuários tenham suas buscas por documentos facilitadas.
-Considerando este processo realizado por sistemas de organização e recuperação é possível traçar um paralelo com o objetivo deste trabalho, que é a criação de uma ferramenta que faça a coleta de documentos, indexação textual e busca em diários oficiais de municípios permitindo que os usuários localizem informações de forma estruturada e intuitiva.
 
-A solução é composta por três módulos principais: um módulo responsável pela coleta e indexação dos documentos, um módulo de backend para processamento e acesso aos dados e um de frontend responsável pela interface de interação dos usuários. Este conjunto de módulos fazem a composição da ferramenta que permitirá que usuários realizem consultas rápidas e mais eficientes em documentos previamente carregados e processados.
+Considerando este processo realizado por sistemas de organização e recuperação é possível traçar um paralelo com o objetivo geral deste trabalho, que é a criação de uma ferramenta que permita a busca textual em diários oficiais municipais de forma mais amigável e eficiente, que possa ser utilizada por diferentes municípios, aumentando o acesso à informação e promovendo maior transparência pública.
 
-Tendo em vista este objetivo, um rascunho da ideia será de desenvolver o sistema a partir dos seguintes módulos:
+Mais especificamente, uma ferramenta que faça a coleta de documentos, indexação textual e busca em diários oficiais de municípios permitindo que os usuários localizem informações de forma estruturada e intuitiva. A solução é composta por três módulos principais: um módulo responsável pela coleta e indexação dos documentos, um módulo de backend para processamento e acesso aos dados e um de frontend responsável pela interface de interação dos usuários. Este conjunto de módulos fazem a composição da ferramenta que permitirá que usuários realizem consultas rápidas e mais eficientes em documentos previamente carregados e processados.
 
+A partir disto, como objetivos específicos, o trabalho buscou:
 \begin{enumerate}
-    \item Identificar municípios que disponibilizam PDFs com texto extraível (2 municípios inicialmente).
+    \item Identificar municípios que disponibilizam PDFs com texto extraível.
     \item Implementar um módulo robô \textit{crawler} que faz o download dos arquivos PDF.
-    \item Processar estes arquivos, realizando a indexação de conteúdo, extraindo seus textos, relacionando trechos às páginas, datas e URLs de origem.
+    \item Processar estes arquivos, realizando a indexação de conteúdo, extraindo seus textos, relacionando trechos às páginas, datas e URLs de origem para a criação de um índice de busca textual.
     \item Construir um backend web capaz de realizar consultas ao índice textual e disponibilizar endpoints via API REST.
     \item Construir um frontend web que permite buscas e apresente os resultados.
     \item Aplicar testes e coletar feedback sobre a ferramenta.
@@ -38,11 +45,13 @@ Tendo em vista este objetivo, um rascunho da ideia será de desenvolver o sistem
 \section{Contribuições Esperadas}
 A transparência e o acesso à informação constituem os principais pilares deste trabalho, a lei de acesso à informação \cite{Lei:12527:2011} determina que dados públicos devem ser oferecidos de forma clara e acessível. Entretanto, na prática, a dificuldade de realizar buscas limita a transparência e este acesso a informação.
 
-A falta de uniformidade no uso deste tipo de ferramenta é notável: cada município oferece formas diferentes de acesso. Alguns disponibilizam ferramentas mais simples de usar, como o portal da Prefeitura de Patos de Minas (MG) \cite{domsPatosDeMinas}; outros utilizam plataformas de terceiros que reúnem documentos de diversos municípios, como o Diário Eletrônico ``Jornal de Minas Gerais'' \cite{domsJornalMinasGerais} e o ``Diário Oficial dos Municípios Mineiros'' \cite{domsMunicipiosMineiros}, enquanto outros municípios não disponibilizam nenhum tipo de ferramenta de busca textual, como é o caso do município de Uberlândia (MG) \cite{domsUberlandia}.
+A falta de uniformidade no uso deste tipo de ferramenta é notável: cada município oferece formas diferentes de acesso. Alguns disponibilizam ferramentas mais simples de usar, como o portal da Prefeitura de Patos de Minas (MG) \cite{domsPatosDeMinas}; outros utilizam plataformas de terceiros que reúnem documentos de diversos municípios, como o Diário Eletrônico ``Jornal de Minas Gerais'' \cite{domsJornalMinasGerais} e o ``Diário Oficial dos Municípios Mineiros'' \cite{domsMunicipiosMineiros}, enquanto outros municípios não disponibilizam nenhum tipo de ferramenta de busca textual, como era o caso do município de Uberlândia (MG) \cite{domsUberlandia} até o mês de outubro de 2026, quando foi disponibilizada uma ferramenta de busca textual para os diários do município que foram publicados a partir desta data, não cobrindo os documentos anteriores a este período.
 
-Uma ferramenta de busca estruturada pode beneficiar jornalistas, advogados, pesquisadores, servidores e cidadãos em geral, a automação do processo de busca de documentos reduz o tempo de consulta, amplia o acesso e moderniza o serviço público.
+Uma ferramenta de busca estruturada pode beneficiar jornalistas, advogados, pesquisadores, servidores e cidadãos em geral, a automação do processo de busca de documentos reduz o tempo de consulta, amplia o acesso e moderniza o serviço público. A disponibilização da ferramenta desenvolvida neste trabalho, de forma gratuita e de código aberto, permite que outros municípios, principalmente de pequeno porte, possam utilizá-la, adaptá-la e até melhorá-la, promovendo maior transparência e acesso à informação pública.
+
+No caso do município de Uberlândia, a ferramenta ainda pode servir como um complemento à ferramenta disponibilizada oficialmente pelo município, cobrindo o período anterior ao mês de outubro de 2026, que não é coberto pela ferramenta oficial até o final do desenvolvimento deste trabalho.
+
 \section{Organização do Trabalho}
-O presente trabalho está dividido da seguinte maneira:  O capítulo 1 apresenta a introdução e descrição do trabalho, no capitulo 2 são apresentados os requisitos do sistema 
-
+O presente trabalho está dividido da seguinte maneira:  O capítulo 1 apresenta a introdução e descrição do trabalho, no capitulo 2 são apresentados os requisitos do sistema, no capítulo 3 é apresentado o projeto do sistema, no capítulo 4 é apresentado em mais detalhes a implementação e os resultados obtidos nos testes realizados e no capítulo 5 são apresentadas as conclusões.
 \section{IA-Generativa}
-A IA-Generativa foi utilizada para auxiliar na correção de bugs das ferramentas desenvolvidas neste trabalho, além da geração de código para diagramas UML que são apresentados nesta monografia, criados a partir da ferramenta plantUML.
+A IA-Generativa foi utilizada para auxiliar na correção de bugs das ferramentas desenvolvidas, além da geração de código para diagramas UML que são apresentados nesta monografia, criados a partir da ferramenta plantUML.
