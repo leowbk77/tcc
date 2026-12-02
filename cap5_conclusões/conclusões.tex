@@ -20,3 +20,17 @@ Além disso se destacam as seguintes contribuições do trabalho:
 \section{Trabalhos Futuros}
 %Destaque nessa seção o que pode ser melhorado no trabalho proposto para resolver as possíveis falhas que você identificou e descreveu. Indique quais outros projetos podem ser gerados a partir do seu trabalho.
 
+Neste trabalho foi desenvolvido uma ferramenta que pode servir como base para uma solução de busca textual em diários oficiais municipais, nele já foram implementadas funcionalidades de coleta, indexação e busca textual. A ferramenta desenvolvida foi testada com sucesso no município de Uberlândia, voltada para documentos em formato PDF, e por isso possui o script de coleta apenas deste município, o que limita a coleta de diários oficiais de outros municípios de forma automatizada. Para cobrir outros municípios a ferramenta pode ser utilizada de forma manual, ou com a criação de novos scripts de coleta, que podem ser desenvolvidos por outros pesquisadores ou desenvolvedores interessados em utilizar a ferramenta.
+
+O uso do script de coleta também se limita ao estado da estrutura do site da prefeitura, que pode ser alterada a qualquer momento, o que pode impedir a coleta pelo script. Isso vale para o script atual que já existe voltado para o município de Uberlândia e também para scripts que venham a ser desenvolvidos para outros municípios. Para contornar este problema, é possível que o script de coleta seja atualizado, ou que acesse mais diretamente os arquivos PDF, caso estes estejam disponíveis em um repositório público.
+
+Diante destas limitações e das possibilidades observadas para expansão da ferramenta, é possível destacar algumas oportunidades de trabalhos futuros:
+\begin{itemize}
+    \item Desenvolvimento de scripts de coleta para outros municípios, permitindo que a ferramenta seja utilizada em outros municípios que disponibilizem seus diários oficiais em formato PDF com texto extraível.
+    \item Desenvolvimento de um módulo de coleta com reconhecimento óptico de caracteres (OCR), permitindo que a ferramenta seja utilizada em municípios que disponibilizem seus diários oficiais em formato sem texto extraível, como imagens ou PDFs digitalizados.
+    \item Ordenar os resultados de busca por relevância, utilizando técnicas de recuperação de informação, sendo possível adotar por exemplo a função \textit{bm25()} disponível no próprio FTS5 do SQLite.
+    \item Adoção de um tokenizador mais avançado, que possua radicalização (\textit{stemming}) para a língua portuguesa, permitindo por exemplo a busca por ``nomeação'' que retorne também resultados com a palavra ``nomeado'' ou ``nomeações''.
+    \item Implementação de monitoramento e alertas de falha no processo de coleta.
+\end{itemize}
+
+Por fim, espera-se que este trabalho sirva como base para iniciativas que tornem as publicações oficiais dos municípios mais acessíveis, promovendo maior transparência e acesso à informação pública.
