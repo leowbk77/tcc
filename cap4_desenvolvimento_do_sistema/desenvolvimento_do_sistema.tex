@@ -488,29 +488,102 @@ O código \ref{sh:run_scraper_sh} contém a definição do script que executa a 
 
 %---------------------------------------------------------------------------
 \section{Utilização do Sistema}
-...
+
+Esta seção descreve como o sistema é utilizado na prática, tanto do ponto de vista do usuário final, que acessa a interface web para realizar buscas, quanto do ponto de vista do operador, que mantém o módulo de scraping e indexação.
 %<Neste item devem ser detalhados a utilização do sistema.>
 
 \subsection{Processo de Execução do Sistema}
-...
+
+Com o sistema implantado conforme foi descrito na seção anterior, sua execução é feita de forma automatizada e sem a necessidade de intervenção manual. O processo pode ser dividido em duas fases que operam de forma independente e se conectam por meio da base de dados SQLite compartilhada entre os módulos do sistema:
+
+\begin{enumerate}
+    \item Coleta e indexação: diariamente, o temporizador do systemd executa o script de execução do scraper, que realiza a coleta dos diários oficiais no site da prefeitura e faz a indexação do conteúdo na base de dados. Ao final do processo os dados já estão disponíveis para consulta na API.
+    \item Busca: o usuário acessa o endereço do sistema na web onde a interface de busca é disponibilizada. O Nginx entrega os arquivos estáticos do frontend e redireciona as chamadas para a API, que realiza a consulta na base de dados e retorna os resultados para o usuário.
+\end{enumerate}
+
+Para o usuário final não é necessário nenhum cadastro, instalação ou configuração, basta realizar o acesso através de um navegador web e utilizar a interface de busca.
 
 \subsection{Exemplos de Utilização das Principais Funcionalidades do Sistema}
-...
 
-\subsubsection{Requisito Funcional 001}
-...
-%<Descrição de execução da funcionalidade do RF com apresentação de tela correspondente.>
-\subsubsection{Requisito Funcional 002}
-...
-...
+A seguir são apresentados exemplos de utilização das principais funcionalidades do sistema, de acordo com os requisitos funcionais definidos anteriormente.
+
+\subsubsection{Coleta e indexação de documentos (RF001, RF002, RF003 e RF004)}
+
+As funcionalidades de coleta e indexação de documentos não possuem interface gráfica de usuário e são executadas de forma automatizada ou através de linha de comando. O código \ref{sh:exemplo_execucao_scraper} apresenta um exemplo de execução do scraper para coletar e indexar os diários de Uberlândia de um mês específico.
+
+
+\begin{lstlisting}[caption={Execução manual do scraper}, label={sh:exemplo_execucao_scraper}, language=bash]
+.venv/bin/python src/diarios_scrap.py -i -dl -a 2026 -m 6 -c udi
+\end{lstlisting}
+\noindent{\footnotesize Fonte: O autor (2026).}
+
+Nesse exemplo, a flag \texttt{-dl} indica que os documentos devem ser baixados, \texttt{-i} indica que os documentos devem ser indexados. \texttt{-a} e \texttt{-m} definem o ano e o mês de referência e \texttt{-c} identifica a cidade, que corresponde à base de dados \texttt{udi.db}.
+
+Ao final da execução, cada diário coletado passa a ter um registro na tabela \texttt{docs} e uma linha por página na tabela \texttt{docs\_fts}.
+
+\subsubsection{Busca textual e exibição dos resultados (RF005, RF006, RF008 e RF009)}
+
+Para realizar a busca, o usuário deve digitar um ou mais termos no campo de pesquisa e clicar no botão de busca. A interface do sistema então envia uma requisição para a API, que realiza a consulta na base de dados e retorna os resultados encontrados. Cada resultado é exibido em um cartão contendo número de edição, data de publicação, link para acesso ao arquivo PDF do diário e uma prévia do conteúdo das páginas onde o termo buscado foi encontrado.
+
+A prévia do conteúdo atende ao requisito de exibir o trecho onde o termo buscado foi encontrado, permitindo que o usuário verifique se o diário encontrado é relevante para sua pesquisa antes de abrir o arquivo PDF original.
+
+\subsubsection{Filtragem dos resultados (RF007)}
+
+Além da busca textual, o usuário pode restringir os resultados por meio da filtragem por data e número de edição. Os filtros podem ser usados em conjunto com os termos de busca ou de forma isolada, neste segundo caso, o sistema lista os diários encontrados exibindo a primeira página de cada um.
+
+\subsubsection{Acesso ao documento original (RF010)}
+
+A partir de qualquer resultado da busca, o usuário pode clicar no botão de visualização do PDF, que abre o arquivo original em uma nova aba do navegador. Onde o documento fica disponível na integra para visualização ou pode ser baixado.
+
 
 %---------------------------------------------------------------------------
 \section{Testes do Sistema}
-...
+
+Os testes do sistema tiveram como objetivo verificar se os requisitos funcionais levantados foram implementados de forma adequada e avaliar a qualidade da solução do ponto de vista dos utilizadores. Para isso, foram realizados testes funcionais, executados manualmente sobre o sistema implantado em desenvolvimento, testes unitários, aplicados à API do backend, e testes com avaliação de usabilidade, realizados com usuários reais.
+
+
+
 %<Este item tem como objetivo identificar defeitos no sistema, validar as funções do sistema, verificar se os requisitos foram implementados de forma adequada e avaliar a qualidade do software.>
 
 \subsection{Plano de Testes}
-...
+
+A tabela \ref{tab:plano_testes_funcionais} apresenta os casos de teste funcionais definidos a partir dos requisitos funcionais e dos diagramas de sequência apresentados no Capítulo 3.
+
+\begin{table}[htbp!]
+    \centering
+    \caption{Plano de testes funcionais}
+    \label{tab:plano_testes_funcionais}
+    \small
+    \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l}
+        \toprule
+        Nº & Descrição & Resultado esperado & RF \\
+        \midrule
+        CT01 & Executar o scraper para coletar um grande volume de diários & Arquivos PDF baixados para o diretório de downloads & RF001 \\
+        CT02 & Indexar os diário com texto extraível & Uma linha por página na tabela \texttt{docs\_fts} com o texto da página & RF002, RF003 \\
+        CT03 & Verificar os metadados de um diário indexado & Registro em \texttt{docs} com edição, data (YYYY-MM-DD) e caminho corretos & RF004 \\
+        CT04 & Executar novamente o scraper para um mês já indexado & Nenhum diário duplicado na base de dados & RF001, RF004 \\
+        CT05 & Enviar uma requisição válida ao endpoint \texttt{/search} & Resposta em JSON com a lista de diários encontrados & RF005 \\
+        CT06 & Buscar um termo presente em um diário conhecido & O diário aparece entre os resultados & RF006 \\
+        CT07 & Buscar um termo que não aparece em nenhum diário & Lista vazia, com mensagem informando que não houve resultados & RF006, RF008 \\
+        CT08 & Buscar termos com e sem acentuação (ex.: ``licitação'' e ``licitacao'') & Resultados coerentes com a configuração do tokenizador & RF006 \\
+        CT09 & Filtrar apenas por intervalo de datas & Somente diários publicados dentro do intervalo & RF007 \\
+        CT10 & Filtrar por número de edição & Somente o diário da edição informada & RF007 \\
+        CT11 & Combinar termo de busca com filtro de datas & Diários que contêm o termo e estão dentro do intervalo & RF006, RF007 \\
+        CT12 & Visualizar a lista de resultados & Edição, data e link do PDF exibidos para cada diário & RF008 \\
+        CT13 & Visualizar a prévia de um resultado & Trecho das páginas que contêm o termo pesquisado & RF009 \\
+        CT14 & Abrir o documento original a partir de um resultado & PDF correspondente aberto no navegador & RF010 \\
+        CT15 & Acessar a página por um dispositivo móvel & Interface ajustada à tela, sem perda de funcionalidades & RNF002, RNF006 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}{\footnotesize Fonte: O autor (2026).}
+
+Para avaliar a usabilidade do sistema (RNF002), foi planejado um teste com usuários reais, utilizando um questionário de avaliação baseado no modelo SUS (System Usability Scale) \cite{Brooke1996}. 
+
+O SUS é um questionário de 10 perguntas com respostas em escala Likert de 1 (discordo totalmente) a 5 (concordo totalmente), que
+alternam entre aspectos positivos e negativos do sistema. A partir das respostas dos usuários é calculada uma pontuação de 0 a 100. Para os itens positivos é subtraído 1 da resposta, enquanto para os itens negativos é subtraído de 5 o valor da resposta. A soma dos valores obtidos é multiplicada por 2,5. Além do SUS, o formulário incluiu perguntas sobre o perfil do participante e quatro perguntas abertas sobre a experiência de uso do sistema, permitindo que os usuários descrevam suas impressões e sugestões de melhoria.
+
+
+
 %<Neste item deve ser criado o plano de testes do sistema, permitindo a validação do sistema por parte do desenvolvedor, através da verificação dos requisitos do sistema desenvolvido. Inicialmente, identificam-se os requisitos técnicos e funcionais do sistema, e listam-se todas as situações que podem ocorrer com o sistema (essas situações podem ser elaboradas através do diagrama de caso de uso e dos diagramas de seqüência). Deve-se realizar testes de consistência de campos, funcionalidades, desempenho, etc. O Plano de Testes do Sistema deverá conter, no mínimo: 
 %\begin{itemize}
 %        \item \textbf{Número:}  
@@ -519,8 +592,11 @@ O código \ref{sh:run_scraper_sh} contém a definição do script que executa a 
 %    \end{itemize}
 %Por conter todos os testes do sistema, este plano poderá ser um anexo na documentação do sistema. Alguns tipos de testes a serem realizados são: teste de funcionalidades, teste de usabilidade, teste de desempenho, teste de carga, teste de stress, teste de volume, teste de segurança e controle de acesso, teste de tolerância a falhas e recuperação, teste de configuração, teste de instalação, etc..>
 
-\subsection{Execução do Plano de Testes <Opcional>}
-...
+\subsection{Execução do Plano de Testes }
+
+A avaliação de usabilidade foi realizada entre 3 e 16 de novembro de 2026, por meio de um formulário online respondido após o uso do sistema. Participaram 8 usuários, que acessaram o sistema pela internet e realizaram buscas livres.
+
+Os resultados em mais detalhes podem ser visualizados no apêndice, que apresenta a visualização das respostas do questionário SUS e das perguntas abertas.
 %<Neste item devem ser registrados os testes realizados no sistema tendo como base o Plano de Testes do Sistema. >
 
 %---------------------------------------------------------------------------
