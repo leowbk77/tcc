@@ -1,7 +1,6 @@
 \chapter[Desenvolvimento do Sistema]{Desenvolvimento do Sistema}
 %---------------------------------------------------------------------------
 \section{Processo de Desenvolvimento}
-%<Neste item deve ser descrito de forma detalhada o proecsso de desenvolvimento que foi utilizado definindo as etapas deste processo>
 
 O desenvolvimento se iniciou a partir do módulo de scraping feito em python, foram feitos scripts iniciais que serviram de prova de conceito para a execução das tarefas de scraping do site da prefeitura de Uberlândia. Após a criação dos primeiros scripts e a obtenção dos documentos se mostrar possível, foi realizada a estruturação da base de dados SQLite que serve como base de busca textual.
 
@@ -22,7 +21,7 @@ A camada de serviços é constituída por uma API REST desenvolvida em .NET 9, r
 
 Já a camada de dados utiliza o banco SQLite que é responsável por armazenar os dados extraídos dos documentos dos Diários Oficiais Municipais, o sistema foi construído de forma que cada cidade indexada possui uma instância de banco sqlite separada, quando uma requisição é feita para buscas de documentos a API recebe por parâmetro qual cidade deve ser acessada, o mesmo ocorre durante o processo de indexação. No caso deste trabalho apenas a cidade de Uberlândia foi utilizada no desenvolvimento, por isso ela é a única presente como possibilidade de seleção no módulo de frontend no estado atual do sistema.
 
-O processo de coleta e indexação é realizado por um web scraper desenvolvido em Python. O módulo de scraping também se limita ao script para o site da prefeitura de Uberlândia em seu estagio atual, mas seu desenvolvimento foi pensado de forma modular para possibilitar a adição de scripts de scraping para os sites de outras prefeituras. O scraper é executado de forma automatizada ou manualmente através de linha de comando e pode buscar arquivos na web ou indexar arquivos que já estejam salvos localmente.
+O processo de coleta e indexação é realizado por um web scraper desenvolvido em Python. O módulo de scraping também se limita ao script para o site da prefeitura de Uberlândia em seu estágio atual, mas seu desenvolvimento foi pensado de forma modular para possibilitar a adição de scripts de scraping para os sites de outras prefeituras. O scraper é executado de forma automatizada ou manualmente através de linha de comando e pode buscar arquivos na web ou indexar arquivos que já estejam salvos localmente.
 
 Durante o desenvolvimento, a infraestrutura da aplicação foi implantada em um servidor Ubuntu Server. A API .NET e um servidor web Nginx foram executados em contêineres Docker gerenciados pelo Docker Compose, enquanto o web scraper é executado diretamente no sistema operacional do servidor. O banco de dados SQLite também permanece no sistema de arquivos do próprio servidor e é compartilhado entre a API por meio de um diretório montado como volume no contêiner da API.
 
@@ -30,13 +29,11 @@ O servidor Nginx é responsável por disponibilizar os arquivos estáticos gerad
 
 Como requisitos mínimos de infraestrutura para execução do sistema, usando como base a infraestrutura usada durante o desenvolvimento, recomenda-se um servidor com sistema operacional Linux, processador de dois núcleos, 2 GB de memória RAM e aproximadamente 5 GB de espaço livre em disco para armazenamento da aplicação e do banco de dados, além do acesso a internet.
 
-%<Neste item deve ser apresentada a arquitetura de infra-estrutura do sistema, demonstrando o tipo de arquitetura que será utilizada (por exemplo, cliente/servidor de n-camadas), a configuração de hardware, de rede e de software a serem utilizados, bem como o dimensionamento mínimo de conexões.>
-
 \section{Tecnologias Utilizadas no Desenvolvimento}
 
 A escolha das ferramentas para desenvolvimento do sistema foi focada na facilidade que cada ferramenta oferece para atingir o objetivo de operação de cada camada, além da familiaridade do autor com as mesmas. 
 
-No caso da camada de scraping e indexação (dados), o desenvolvimento foi feito usando Python 3.14, sendo as três principais bibliotecas utilizadas, a "pypdf", para leitura e extração textual dos documentos, a "Requests", para obtenção das páginas web, e a "BeaultifulSoup", para \textit{parsing} dos html obtidos. Além delas foram utilizadas bibliotecas padrão da linguagem, que contém ferramentas para trabalho com diretórios, arquivos e também acesso ao banco de dados SQLite.
+No caso da camada de scraping e indexação (dados), o desenvolvimento foi feito usando Python 3.14, sendo as três principais bibliotecas utilizadas, a "pypdf", para leitura e extração textual dos documentos, a "Requests", para obtenção das páginas web, e a "BeautifulSoup", para \textit{parsing} dos html obtidos. Além delas foram utilizadas bibliotecas padrão da linguagem, que contém ferramentas para trabalho com diretórios, arquivos e também acesso ao banco de dados SQLite.
 
 Já na camada de backend (serviços), foi utilizado o framework .NET Core 9, usando linguagem C\#, com as principais bibliotecas utilizadas além da biblioteca padrão do framework sendo a "Microsoft.Data.Sqlite", para conexão com a base de dados, "Serilog", para geração de logs, "Scalar", para geração de documentação da API e as bibliotecas "Moq" e "xunit", que são utilizadas nos testes unitários.
 
@@ -71,7 +68,7 @@ As linguagens foram escolhidas levando em consideração dois fatores principais
 
 A escolha do Python para o módulo de scraping se deu por ser uma linguagem interpretada e de fácil execução, com ampla quantidade de bibliotecas já existentes que facilitam o trabalho com requisições web (para obtenção dos documentos) e manipulação de arquivos (para leitura e indexação na base de dados), além de possuir o módulo de suporte ao banco de dados SQLite dentro da biblioteca padrão da linguagem.
 
-No caso do módulo de backend, a familiaridade do autor com o ambiente .NET foi o principal fator de escolha, o que permitiu maior agilidade no desenvolvimento deste módulo. Por fim, no módulo de fronted, o TypeScript foi escolhido por ser uma ferramenta amplamente utilizada no contexto do desenvolvimento web moderno.
+No caso do módulo de backend, a familiaridade do autor com o ambiente .NET foi o principal fator de escolha, o que permitiu maior agilidade no desenvolvimento deste módulo. Por fim, no módulo de frontend, o TypeScript foi escolhido por ser uma ferramenta amplamente utilizada no contexto do desenvolvimento web moderno.
 
 \section{Padrões de Projetos Utilizados}
 
@@ -92,7 +89,7 @@ Como já citado, a implementação faz uso do padrão de organização em camada
 \subsection{Bibliotecas}
 
 Para as bibliotecas utilizadas nas aplicações desenvolvidas, além das bibliotecas padrão de cada ferramenta utilizada para o desenvolvimento, algumas bibliotecas externas foram utilizadas para obtenção de melhores resultados.
-Em todas as ferramentas desenvolvidas neste trabalho foram utilizadas bibliotecas auxiliares, as mais notáveis estão listadas na tabela X: 
+Em todas as ferramentas desenvolvidas neste trabalho foram utilizadas bibliotecas auxiliares, as mais notáveis estão listadas na tabela \ref{tab:tabela_bibliotecas_utilizadas}: 
 
 \begin{table}[h]
     \centering
@@ -217,9 +214,7 @@ Já para o ambiente de desenvolvimento/compilação dos componentes do sistema d
         \end{itemize}
 \end{itemize}
 
-Para o usuário final, não são necesários componentes adicionais instalados. O acesso ao sistema pode ser feito através de um navegador web pela internet, uma vez que os componentes de processamento são executados no servidor.
-
-%<Neste subitem devem ser detalhado os pré-requisitos para o sistema.>
+Para o usuário final, não são necessários componentes adicionais instalados. O acesso ao sistema pode ser feito através de um navegador web pela internet, uma vez que os componentes de processamento são executados no servidor.
 
 \subsection{Processo de Instalação/Execução}
 
@@ -263,11 +258,11 @@ O diretório gerado pela construção contém o assembly principal da aplicaçã
 \subsubsection{Scraper}
 Para o módulo do scraper o processo é um pouco diferente dos dois módulos anteriores, o scraper utiliza um ambiente virtual próprio para evitar que suas dependências sejam instaladas globalmente no sistema operacional, isto vale tanto para o ambiente de desenvolvimento como para o ambiente de implantação. Por se tratar de uma linguagem interpretada, não é necessário que seja feita a compilação dos arquivos de código da aplicação, a execução pode ser feita diretamente ao passar o arquivo de script principal do scraper para o interpretador da linguagem Python. O repositório do código do scraper possui um arquivo "requirements.txt" que permite a ferramenta "pip" do Python obter as dependências necessárias do projeto dentro do ambiente virtual criado.
 
-Após a criação do ambiente virtual e obtenção das dependências do projeto, o scraper deve ser executado utilizando do interpretador Python presente no diretório do ambiente virtual, permitindo que o projeto tenha acesso as dependências previamente definidas. Além disso, uma configuração adicional é necessária no arquivo de configuração presente no diretório do projeto do scraper, para certificação de que o scraper está acessando o mesmo diretório de base dadaos que a API, já que o banco de dados é compartilhado entre os dois módulos do sistema de buscas. Esta configuração é demonstrada nas seções seguintes.
+Após a criação do ambiente virtual e obtenção das dependências do projeto, o scraper deve ser executado utilizando do interpretador Python presente no diretório do ambiente virtual, permitindo que o projeto tenha acesso as dependências previamente definidas. Além disso, uma configuração adicional é necessária no arquivo de configuração presente no diretório do projeto do scraper, para certificação de que o scraper está acessando o mesmo diretório de base dados que a API, já que o banco de dados é compartilhado entre os dois módulos do sistema de buscas. Esta configuração é demonstrada nas seções seguintes.
 
 Outra peculiaridade sobre o scraper é que ele teve sua execução automatizada, permitindo que o processo de coleta e indexação seja executado periodicamente sem a necessidade de intervenção manual. Para a implantação do scraper é feito um processo em duas etapas, a primeira é a configuração do ambiente virtual e instalação das dependências do projeto e a segunda é a configuração do serviço de execução automatizada, que neste trabalho é feita usando o systemd, que é um gerenciador de serviços do Linux.
 
-No servidor, o projeto foi disponiblizado no diretório:
+No servidor, o projeto foi disponibilizado no diretório:
 \begin{lstlisting}[caption={}, label={run:python_scraper_dir}, language=bash]
 /opt/diariosapp/scraping/py_diarios_scraper/
 \end{lstlisting}\noindent
@@ -283,7 +278,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 \end{lstlisting}\noindent
 
-Após a configuração do ambiente virtual e instalação das dependências, o scraper pode ser executado, resta configurar o diretório de base de dados onde o scraper deve acessar para indexação dos documentos, esta configuração é feita no arquivo "config.ini" que é apresentado no bloco de código \ref{cfg:config_python} mais a diante. O arquivo de configuração contém o caminho do diretório onde o scraper deve acessar para armazenar os arquivos pdf dos diários (representado pela variável `DownloadsDir`) e também o caminho do diretório onde o scraper deve acessar para armazenar a base de dados indexada (representado pela variável `DatabaseDir`), este último é o mesmo diretório que é montado como volume no contêiner da API.
+Após a configuração do ambiente virtual e instalação das dependências, o scraper pode ser executado, resta configurar o diretório de base de dados onde o scraper deve acessar para indexação dos documentos, esta configuração é feita no arquivo "config.ini" que é apresentado no bloco de código \ref{cfg:config_python} mais adiante. O arquivo de configuração contém o caminho do diretório onde o scraper deve acessar para armazenar os arquivos pdf dos diários (representado pela variável `DownloadsDir`) e também o caminho do diretório onde o scraper deve acessar para armazenar a base de dados indexada (representado pela variável `DatabaseDir`), este último é o mesmo diretório que é montado como volume no contêiner da API.
 
 Outras variáveis ainda podem ser configuradas, como o diretório de logs gerados pelo scraper, o ano limite que o scraper deve buscar documentos e a lista de cidades configuradas para indexação de documentos. Como este trabalho se limitou a criação do script de obtenção de documentos no site da prefeitura de Uberlândia então apenas a cidade de Uberlândia foi configurada no arquivo config.ini.
 
@@ -297,7 +292,7 @@ Antes deste processo, a preparação no servidor começa pela criação dos cont
     \item diarios-ui
 \end{enumerate}
 
-O contêiner da API utiliza a imagem oficial disponibilizada pela Microsoft para a execução de aplicações .NET, já o contêiner do frontend utiliza a imagem oficial de build do Nginx, isso permite que a execução seja feita sem a necessidade de construção de uma imagem específica da aplicação, o arquivo de configuração contendo a definição desta estrutura é mostrado no bloco de código \ref{cfg:config_docker} mais a diante.
+O contêiner da API utiliza a imagem oficial disponibilizada pela Microsoft para a execução de aplicações .NET, já o contêiner do frontend utiliza a imagem oficial de build do Nginx, isso permite que a execução seja feita sem a necessidade de construção de uma imagem específica da aplicação, o arquivo de configuração contendo a definição desta estrutura é mostrado no bloco de código \ref{cfg:config_docker} mais adiante.
 
 A figura \ref{fig:prints_estrutura_server} demonstra a estrutura de diretórios que foi criada para o sistema no servidor durante o desenvolvimento do trabalho. Os diretórios "backend" e "frontend" que contém os arquivos gerados da compilação dos aplicações serão montados em volumes nos contêineres, assim como o diretório "data" que também é montado no contêiner da API permitindo que a base de dados SQLite possa ser acessada pela aplicação.
 
@@ -601,7 +596,7 @@ Os resultados em mais detalhes podem ser visualizados no apêndice \ref{ap:resul
 
 %---------------------------------------------------------------------------
 \section{Repositório de Código}
-As ferramentas desenvolvidas no trabalho foram disponibilizadas em repositórios públicos separados no github do autor, os links de acesso podem ser encontrados na tabela \ref{tab:tabela_links_repos}.
+As ferramentas desenvolvidas no trabalho foram disponibilizadas em repositórios públicos separados no GitHub do autor, os links de acesso podem ser encontrados na tabela \ref{tab:tabela_links_repos}.
 %<Este item tem como objetivo disponibilizar para o leitor do trabalho o repositorio completo do que foi desenvolvido no trabalho.>
 \subsection{Link para o Repositório}
 
@@ -623,16 +618,81 @@ As ferramentas desenvolvidas no trabalho foram disponibilizadas em repositórios
 
 \subsection{Estrutura de Diretórios}
 
+Cada módulo do sistema possui seu próprio repositório. A seguir é apresentada a estrutura simplificada de diretórios de cada um deles, omitindo arquivos gerados automaticamente pelas ferramentas de desenvolvimento.
 
-\subsection{Guia de Contribuições (se aplicável)}
-...
+\begin{lstlisting}[caption={Estrutura do repositório do scraper}, label={dir:repo_scraper}]
+py_diarios_scraper/
+|-- requirements.txt
+|-- src/
+    |-- diarios_scrap.py      # ponto de entrada
+    |-- config.ini            # arquivo de configuracao
+    |-- scrapers/
+    |   |-- udia.py           # script de coleta de Uberlandia
+    |-- data/
+    |   |-- database.py       # criacao e acesso a base SQLite
+    |   |-- indexing.py       # extracao de texto e indexacao
+    |-- utils/                # configuracao, logs, rede e auxiliares
+\end{lstlisting}
+\noindent{\footnotesize Fonte: O autor (2026).}
 
+\begin{lstlisting}[caption={Estrutura do repositório da API}, label={dir:repo_api}]
+dotnet_diarios_api/
+|-- dotnet_diarios_api.sln
+|-- Diarios.Api/              # controllers, Program.cs e appsettings
+|-- Diarios.Api.Application/  # servicos e utilitarios (QueryBuilder)
+|-- Diarios.Api.Domain/       # entidades, DTOs e interfaces (contratos)
+|-- Diarios.Api.Infra/        # repositorio de acesso ao SQLite
+|-- Diarios.Api.Ioc/          # registro da injecao de dependencia
+|-- Diarios.Api.Tests/        # testes unitarios
+\end{lstlisting}
+\noindent{\footnotesize Fonte: O autor (2026).}
+
+\begin{lstlisting}[caption={Estrutura do repositório do frontend}, label={dir:repo_ui}]
+js_diarios_ui/
+|-- index.html
+|-- vite.config.ts
+|-- src/
+    |-- api/          # cliente HTTP da API (DiarioApi.ts)
+    |-- components/   # Header, SearchBox, CalendarBox, DocListing...
+    |-- hooks/        # hooks do react-query (busca, ultimo diario...)
+    |-- pages/        # pagina principal (Home)
+    |-- stores/       # estado global com zustand (SearchStore.ts)
+    |-- types/        # tipos TypeScript (Diario.ts)
+    |-- utils/        # funcoes auxiliares (geracao de trechos)
+\end{lstlisting}
+\noindent{\footnotesize Fonte: O autor (2026).}
+
+\subsection{Guia de Contribuições}
+
+O projeto foi desenvolvido pensando na sua disponibilização em código aberto, portanto, contribuiçõies podem ser feitas por meio do fluxo padrão do uso do git, no caso do GitHub, onde o projeto está hospedado, é possível a criação de um \textit{fork} dos repositórios e desenvolvimento em um \textit{branch} proprio.
+
+A contribuição mais relevante prevista é a adição de novos municípios. Para isso, o procedimento é:
+\begin{enumerate}
+    \item Criar um novo script de coleta no diretório \texttt{src/scrapers/} do scraper, seguindo o modelo de \texttt{udia.py};
+    \item Registrar a cidade e o identificador da sua base de dados na seção \texttt{[parser.cidades]} do \texttt{config.ini};
+    \item Adicionar a string de conexão correspondente em \texttt{ConnectionStrings} no arquivo de configuração da API;
+    \item Incluir a cidade na lista de seleção do frontend (componente \texttt{HeaderCitySelector}).
+\end{enumerate}
+
+Com a separação de módulos, é possível a alteração ou até mesmo substituição de forma a melhor atender às necessidades de cada utilizador. Por exemplo, o módulo de frontend pode ser substituído por outro que utilize uma tecnologia diferente, ou que tenha foco em dispositivos móveis, bastando que o novo módulo siga a interface de comunicação com a API.
 
 %---------------------------------------------------------------------------
 \section{Resultados Alcançados com o Sistema}
-...
+
+Ao final do desenvolvimento, o sistema foi implantado no servidor de testes como descrito na seção \ref{} e operou de forma contínua durante o período de testes com usuários reais. Para o período de testes foram indexados 1917 diários oficias do município de Uberlândia, correspondentes às publicações de 10/06/2019 a 30/09/2026, todos disponíveis para consulta textual, filtragem por data e por edição através da interface web.
+
+Todos os requisitos funcionais definidos no capítulo 2 foram implementados, sendo verificados pelos casos de teste apresentados na tabela \ref{tab:plano_testes_funcionais}. Na API, os 9 testes unitários implementados foram executados com sucesso.
+
+Na avaliação de usabilidade, o sistema obteve pontuação média de 90,6 no questionário SUS, valor bem acima da média de referência de 68 pontos e classificado como ''excelente'' segundo a escala proposta por \cite{Bangor2009}. Destacam-se as respostas do item 3, em que 87,5\% dos participantes concordam totalmente com a afirmação de que o sistema é fácil de ser usado, e item 10, em que 87,5\% dos participantes discordaram que fosse necessário maior aprendizado para utilização do sistema. Apesar do resultado positivo, deve-se levar em consideração que a amostra de 8 participantes é reduzida, o que serve de indicativo mas não como validação estatistica.
+
+As respostas abertas confirmaram facilidade de uso , a maioria dos participantes não relatou dificuldades, sendo as funcionalidades mais úteis citadas: a pesquisa, o acesso aos PDF e filtro por datas. Entre as sugestões de melhoria estão a mudança de cor do realce dos termos pesquisados na exibição de diários encontrados, orientação sobre o formato dos termos de busca e adição de uma descrição sobre a finalidade da ferramenta.
 
 %---------------------------------------------------------------------------
 \section{Considerações Sobre o Capítulo}
-...
+
+Este capítulo apresentou o desenvolvimento do sistema de coleta, indexação e busca de diários oficiais, descrevendo o processo de desenvolvimento, a arquitetura, tecnologias, padrões utilizados, o processo de implantação em servidor próprio com Docker, Nginx e systemd, a utilização das principais funcionalidades, os testes realizados e os repositórios de códigos disponibilizados.
+
+A separação do sistema em módulos independentes, que se comunicam através da base de dados SQLite, se mostrou adequada ao problema: permitiu que cada módulo fosse desenvolvido, testado  e implantado separadamente e mantém a possibilidade de inclusão de novos municípios sem alterações de grande porte. A implantação em uma infraestrutura mais modesta, utilizando de ferramentas gratuitas também serviu como confirmação da viabilidade de baixo custo da solução.
+
+Os testes funcionais e a avaliação de usabilidade, com pontuação SUS de 90,6 indicam que o sistema atende aos requisitos e é de fácil utilização. As limitações observadas e os pontos levantados pelos usuários são retomados no próximo capítulo como oportunidades de trabalhos futuros.
 %<Neste item deve ser apresentado as considerações sobre o capítulo, incluindo uma avaliação do que fio apresentado.>
