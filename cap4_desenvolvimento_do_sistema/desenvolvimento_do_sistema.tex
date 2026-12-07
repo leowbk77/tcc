@@ -320,22 +320,30 @@ Ambos os arquivos de configuração estão especificados mais adiante nos blocos
 
 \subsection{Variáveis de Ambientes Necessárias}
 
- Toda a configuração dos módulos do sistema é feita através de arquivos de configuração listados, não é necessário que sejam definidas variáveis de ambiente diretamente no sistema que está executando as aplicações ((( NO ARQUIVO DE CONFIGURAÇÃO DO CONTAINER DA API EXISTE - REVISAR))). Abaixo está listada as principais variáveis de configuração e quais módulos e arquivos elas pertencem:
+ A configuração dos módulos do sistema é feita através de arquivos de configuração, não é necessário que sejam definidas variáveis de ambiente diretamente no sistema que está executando as aplicações, com exceção da API, cujo contêiner recebe duas variáveis de ambiente definidas no próprio arquivo \texttt{docker-compose.yml} que é mostrado no código \ref{cfg:config_docker}: 
+ 
+ \begin{itemize}
+    \item \texttt{ASPNETCORE\_ENVIRONMENT}: indica o ambiente de execução da API. Além de ser utilizada pelo próprio ASP.NET Core, a aplicação utiliza seu valor para determinar qual arquivo de configuração complementar deve ser carregado, no formato \texttt{appsettings.\{ambiente\}.json}. É neste arquivo que ficam as strings de conexão ajustadas aos caminhos do contêiner.
+    \item \texttt{ASPNETCORE\_URLS}: define o endereço e a porta em que a API recebe as requisições dentro do contêiner (porta 8080), que é a mesma porta para a qual o Nginx encaminha as chamadas destinadas à API (código \ref{cfg:config_nginx}).
+\end{itemize}
+
+ A tabela \ref{tab:tabela_variaveis_de_ambiente} lista as principais variáveis de configuração e quais módulos e arquivos elas pertencem:
  
 \begin{table}[h]
     \centering
-    \caption{Variáveis de ambiente}
+    \caption{Variáveis de ambiente e de configuração}
     \label{tab:tabela_variaveis_de_ambiente}
+    \small
     \begin{tabularx}{\textwidth}{l l l X}
         \toprule
         Variável & Módulo & Arquivo & Descrição \\
         \midrule
-        {}[parser{}].MenorAno & Scraper & config.ini & Define o ano limite que o scraper pode buscar \\ 
-        {}[parser.cidades{}] & Scraper & config.ini & Lista de cidades configuradas para indexação de documentos \\
-        {}[logs{}].Path & Scraper & config.ini & Caminho onde o script de logs do scraper deve acessar para armazenar os registros \\
-        {}[data{}].DownloadsDir & Scraper & config.ini & Caminho onde o scraper deve acessar para armazenar os arquivos pdf dos diarios \\
+        {}[parser{}].MenorAno & Scraper & config.ini & Define o ano limite que o scraper pode buscar. \\ 
+        {}[parser.cidades{}] & Scraper & config.ini & Lista de cidades configuradas para indexação de documentos. \\
+        {}[logs{}].Path & Scraper & config.ini & Caminho onde o script de logs do scraper deve acessar para armazenar os registros. \\
+        {}[data{}].DownloadsDir & Scraper & config.ini & Caminho onde o scraper deve acessar para armazenar os arquivos pdf dos diarios. \\
         {}[data{}].DataBaseDir & Scraper & config.ini & Caminho onde o scraper deve armazenar a base de dados indexada \\
-        ConnectionStrings & API & appsettings.env.json & Caminho onde a API deve encontrar o arquivo de base de dados de determinada cidade \\
+        ConnectionStrings & API & appsettings.env.json & Caminho onde a API deve encontrar o arquivo de base de dados de determinada cidade. \\
         \bottomrule
     \end{tabularx}
 \end{table}{\footnotesize Fonte: O autor (2026).}
