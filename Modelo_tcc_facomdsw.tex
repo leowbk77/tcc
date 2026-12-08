@@ -66,6 +66,18 @@
 }
 \lstset{style=sqlstyle}
 
+\lstdefinestyle{treestyle}{
+    language={},                          % sem destaque de linguagem (evita o -- do SQL)
+    basicstyle=\ttfamily\footnotesize,    % fonte um pouco menor
+    numbers=none,                         % sem numeracao de linhas
+    breaklines=false,                     % nao quebra linhas
+    keepspaces=true,
+    backgroundcolor=\color{backcolour},
+    morecomment=[l]{\#},                  % trata o # como comentario
+    commentstyle=\color{codegray},        % comentarios em cinza
+    captionpos=t
+}
+
 % Tradução dos termos do pacote para o Português
 \renewcommand{\lstlistingname}{Código}
 \renewcommand{\lstlistlistingname}{Lista de Códigos}

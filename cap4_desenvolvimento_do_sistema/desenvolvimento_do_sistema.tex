@@ -294,14 +294,35 @@ Antes deste processo, a preparação no servidor começa pela criação dos cont
 
 O contêiner da API utiliza a imagem oficial disponibilizada pela Microsoft para a execução de aplicações .NET, já o contêiner do frontend utiliza a imagem oficial de build do Nginx, isso permite que a execução seja feita sem a necessidade de construção de uma imagem específica da aplicação, o arquivo de configuração contendo a definição desta estrutura é mostrado no bloco de código \ref{cfg:config_docker} mais adiante.
 
-A figura \ref{fig:prints_estrutura_server} demonstra a estrutura de diretórios que foi criada para o sistema no servidor durante o desenvolvimento do trabalho. Os diretórios "backend" e "frontend" que contém os arquivos gerados da compilação dos aplicações serão montados em volumes nos contêineres, assim como o diretório "data" que também é montado no contêiner da API permitindo que a base de dados SQLite possa ser acessada pela aplicação.
+O código \ref{dir:estrutura_servidor} demonstra a estrutura de diretórios que foi criada para o sistema no servidor durante o desenvolvimento do trabalho. Os diretórios "backend" e "frontend" que contém os arquivos gerados da compilação dos aplicações serão montados em volumes nos contêineres, assim como o diretório "data" que também é montado no contêiner da API permitindo que a base de dados SQLite possa ser acessada pela aplicação.
 
-\begin{figure}[htp]
-    \centering
-    \includegraphics[width=0.7\linewidth]{figs//prints/estruturaServidorTCC.png}
-    \caption{Estrutura de Diretórios no servidor}
-    \label{fig:prints_estrutura_server}
-\end{figure} \noindent{\footnotesize Fonte: O autor (2026).}
+\begin{lstlisting}[style=treestyle, caption={Estrutura de diretórios no servidor}, label={dir:estrutura_servidor}]
+/opt/diariosapp/
+|-- docker-compose.yml        # definicao dos conteineres da API e do Nginx
+|-- backend/
+|   |-- publish/              # saida do dotnet publish (volume da API)
+|       |-- ...
+|       |-- Diarios.Api.dll
+|-- data/                     # bases SQLite (volume /data da API)
+|   |-- udi.db
+|-- frontend/
+|   |-- dist/                 # saida do npm run build (volume do Nginx)
+|   |   |-- ...
+|   |   |-- assets/
+|   |   |-- index.html
+|   |-- nginx.conf            # configuracao do Nginx
+|-- scraping/
+    |-- py_diarios_scraper/   # repositorio do scraper
+    |   |-- ...
+    |   |-- requirements.txt
+    |   |-- src/
+    |   |   |-- ...
+    |   |   |-- data/
+    |   |   |-- diarios_scrap.py
+    |   |-- .venv/            # ambiente virtual Python
+    |-- run_scraper.sh        # script chamado pelo systemd
+\end{lstlisting}
+\noindent{\footnotesize Fonte: O autor (2026).}
 
 Para a execução automatizada do scraper, é possível utilizar diferentes serviços de agendamento de execução, no caso deste trabalho foi utilizada a ferramenta de serviço do systemd que gerencia a execução de processos em segundo plano no Linux. Para isso, foram criados dois arquivos: "diarios-scraper.service"\space e "diarios-scraper.timer"\space que estão presentes no seguinte diretório:
 \begin{lstlisting}[caption={}, label={dir:scraper_systemd_dir}, language=bash]
@@ -626,9 +647,9 @@ As ferramentas desenvolvidas no trabalho foram disponibilizadas em repositórios
 
 \subsection{Estrutura de Diretórios}
 
-Cada módulo do sistema possui seu próprio repositório. A seguir é apresentada a estrutura simplificada de diretórios de cada um deles, omitindo arquivos gerados automaticamente pelas ferramentas de desenvolvimento.
+Cada módulo do sistema possui seu próprio repositório. Os blocos de código a seguir apresentam a estrutura simplificada de diretórios de cada um deles, omitindo arquivos gerados automaticamente pelas ferramentas de desenvolvimento.
 
-\begin{lstlisting}[caption={Estrutura do repositório do scraper}, label={dir:repo_scraper}]
+\begin{lstlisting}[style=treestyle,caption={Estrutura do repositório do scraper}, label={dir:repo_scraper}]
 py_diarios_scraper/
 |-- requirements.txt
 |-- src/
@@ -643,7 +664,7 @@ py_diarios_scraper/
 \end{lstlisting}
 \noindent{\footnotesize Fonte: O autor (2026).}
 
-\begin{lstlisting}[caption={Estrutura do repositório da API}, label={dir:repo_api}]
+\begin{lstlisting}[style=treestyle,caption={Estrutura do repositório da API}, label={dir:repo_api}]
 dotnet_diarios_api/
 |-- dotnet_diarios_api.sln
 |-- Diarios.Api/              # controllers, Program.cs e appsettings
@@ -655,7 +676,7 @@ dotnet_diarios_api/
 \end{lstlisting}
 \noindent{\footnotesize Fonte: O autor (2026).}
 
-\begin{lstlisting}[caption={Estrutura do repositório do frontend}, label={dir:repo_ui}]
+\begin{lstlisting}[style=treestyle,caption={Estrutura do repositório do frontend}, label={dir:repo_ui}]
 js_diarios_ui/
 |-- index.html
 |-- vite.config.ts
