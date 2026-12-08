@@ -4,9 +4,10 @@ Este capítulo apresenta a análise e projeto do sistema de acordo com os requis
 
 \begin{figure}[htp]
     \centering
-    \includegraphics[width=0.7\linewidth]{figs/RPBFRjD.png}
     \caption{Arquitetura do Sistema de Recuperação}
     \label{fig:diagrama_arquitetura_sistema_recuperacao}
+    \includegraphics[width=0.7\linewidth]{figs/RPBFRjD.png}
+    \fonte{O Autor (2026).}
 \end{figure}
 
 %<Este capítulo tem como objetivo analisar e projetar a solução do sistema de acordo com os requisitos levantados e validados no capítulo 2. Para isso, deve-se ter uma visão geral da arquitetura do sistema e a modelagem da solução do sistema através de diagramas.>
@@ -17,9 +18,10 @@ O modelo inicial de domínio da figura \ref{fig:diagrama_modelo_dominio_sistema}
 
 \begin{figure}[htp]
     \centering
-    \includegraphics[width=0.7\linewidth]{figs/diagramas/ModeloDominioDoSistema.png}
     \caption{Modelo de domínio do sistema}
     \label{fig:diagrama_modelo_dominio_sistema}
+    \includegraphics[width=0.7\linewidth]{figs/diagramas/ModeloDominioDoSistema.png}
+    \fonte{O Autor (2026).}
 \end{figure}
 
 A partir deste modelo já é possível ter uma ideia inicial dos módulos que compõem o sistema. Se faz necessário um componente de obtenção e indexação dos documentos, um componente responsável pelas consultas e um componente de exibição dos resultados, no caso deste trabalho, como mostrado no modelo de arquitetura da figura \ref{fig:diagrama_arquitetura_sistema_recuperacao}, o paralelo são os módulos de coleta e indexação, backend e frontend, respectivamente.
@@ -36,9 +38,10 @@ A seguir são apresentados os diagramas de sequência mais relevantes do sistema
 
 \begin{figure}[htp]
     \centering
-    \includegraphics[width=0.5\linewidth]{figs//diagramas/DiagramaDeSequenciaDeBusca.png}
     \caption{Diagrama de sequência da busca}
     \label{fig:diagrama_sequencia_busca}
+    \includegraphics[width=0.5\linewidth]{figs//diagramas/DiagramaDeSequenciaDeBusca.png}
+    \fonte{O Autor (2026).}
 \end{figure}
 
 Nos itens seguintes são apresentados os diagramas  referentes ao processo de coleta e indexação, processo de busca e processo de visualização dos documentos, assim como os requisitos funcionais correspondentes a estes processos.
@@ -57,9 +60,10 @@ O diagrama do processo de coleta e indexação (figura \ref{fig:diagrama_process
 
 \begin{figure}[htp]
     \centering
-    \includegraphics[width=0.6\linewidth]{figs//diagramas/SeqColetaEIndex.png}
     \caption{Processo de Coleta e Indexação}
     \label{fig:diagrama_processo_coleta_index}
+    \includegraphics[width=0.6\linewidth]{figs//diagramas/SeqColetaEIndex.png}
+    \fonte{O Autor (2026).}
 \end{figure}
 
 A indexação é feita a partir da leitura de cada página do documento separadamente, que salva na tabela "docs\_fts" o número de página, conteúdo e id de documento correspondente. Após a indexação total das páginas do documento o processo é concluído.
@@ -70,9 +74,10 @@ Já o diagrama de busca (figura \ref{fig:diagrama_processo_busca}) abrange os re
 
 \begin{figure}[htp]
     \centering
-    \includegraphics[width=0.8\linewidth]{figs//diagramas/SeqBuscaTextual.png}
     \caption{Processo de Busca}
     \label{fig:diagrama_processo_busca}
+    \includegraphics[width=0.8\linewidth]{figs//diagramas/SeqBuscaTextual.png}
+    \fonte{O Autor (2026).}
 \end{figure}
 
  A API possui um endpoint de pesquisa ("/search"), que recebe a requisição com os dados de busca definidos pelo usuário e a montagem da consulta é feita a depender de quais dados de busca foram enviados na requisição, sendo possível buscar apenas por consulta de texto, datas e edição, ou o conjunto destas informações. O resultado da consulta realizada é serializado em formato JSON e devolvido ao frontend para exibição.
@@ -83,9 +88,10 @@ O diagrama de visualização da figura \ref{fig:diagrama_visualizacao_resultados
 
 \begin{figure}[htp]
     \centering
-    \includegraphics[width=0.8\linewidth]{figs//diagramas/SeqVisualizacaoDosResultados.png}
     \caption{Visualizacao dos Resultados}
     \label{fig:diagrama_visualizacao_resultados}
+    \includegraphics[width=0.8\linewidth]{figs//diagramas/SeqVisualizacaoDosResultados.png}
+    \fonte{O Autor (2026).}
 \end{figure}
 
 Depois que o usuário definiu quais termos de busca e filtros serão aplicados, esta informação é repassada para a API que realiza a busca na base de dados usando a consulta definida. Primeiramente é obtida a lista de id's de documentos que resultam da busca realizada, a partir destes id's são obtidos os metadados e as 3 primeiras páginas de cada um destes documentos que contém os trechos pesquisados (no caso de busca textual), caso a busca seja feita somente por data a API retorna somente a primeira página do documento. O frontend recebe a resposta da consulta com estes dados e faz a listagem usando as informações de edição, data e link de acesso ao pdf, além de exibir a prévia das páginas que contém os trechos pesquisados na listagem.
@@ -97,9 +103,10 @@ A figura \ref{fig:diagrama_modelo_entidade} apresenta o modelo de Entidade-Relac
 
 \begin{figure} [htp]
     \centering
-    \includegraphics[width=0.7\linewidth]{figs//diagramas/DERjunto.png}
     \caption{Modelo Entidade Relacionamento}
     \label{fig:diagrama_modelo_entidade}
+    \includegraphics[width=0.7\linewidth]{figs//diagramas/DERjunto.png}
+    \fonte{O Autor (2026).}
 \end{figure}
 
 Com o avanço do desenvolvimento, este modelo foi alterado para que estes valores fossem armazenados em um único campo de texto, utilizando o formato YYYY-MM-DD \cite{iso8601} para representar a data, o que permite que a tabela fique mais simplificada e as consultas que dependem de filtragem por tempo também sejam melhoradas. Além disso, o formato armazenado é reconhecido por diferentes linguagens de programação que possuem funções que trabalham com datas, como por exemplo C\# usado na API backend que possui as classes "DateTime" e "DateOnly". O campo "indexado" também foi removido já que os documentos só aparecem no banco depois de serem indexados, o que tornaria o campo redundante.
@@ -128,7 +135,7 @@ CREATE TABLE IF NOT EXISTS docs(
     caminho TEXT NOT NULL,
     dt_edicao TEXT NOT NULL);
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\fonte{O Autor (2026).}
 
 A tabela "docs" apresentada no código \ref{sql:criacao_docs} serve como um indice dos documentos que foram lidos e indexados, ela contém uma chave de id único para cada documento e seus dados básicos que são utilizados pelo frontend para listagem, além do link de acesso direto ao arquivo pdf do diário, armazenado na coluna "caminho".
 
@@ -136,7 +143,7 @@ A tabela "docs" apresentada no código \ref{sql:criacao_docs} serve como um indi
 CREATE VIRTUAL TABLE IF NOT EXISTS docs_fts
 USING fts5(doc_id, pagina, conteudo, tokenize = "unicode61 remove_diacritics 0");
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\fonte{O Autor (2026).}
 
 No caso do código \ref{sql:criacao_docs_fts}, referente a criação da tabela de indexação de documentos, além das colunas definidas, também é passado para a função fts5 o parâmetro "tokenize" que permite escolher qual algoritmo será utilizado no processo de indexação textual na tabela, além de propriedades para o algoritmo. No caso deste trabalho foi utilizada a propriedade "remove\_diacritics 0" junto com o algoritmo unicode61, esta propriedade serve para que o algoritmo faça diferenciação de caracteres como "ç" e "c", caso a propriedade não seja definida o algoritmo faz o processo de "tokenização" destes caracteres de forma a considera-los como o mesmo caractere, o que pode refletir em resultados de busca indesejados.
 
@@ -158,7 +165,8 @@ O banco de dados do sistema foi modelado para armazenar os metadados e o conteú
         dt\_edicao & TEXT & & Campo que contém a data do diário oficial em formato YYYY-MM-DD\\
         \bottomrule
     \end{tabularx}
-\end{table}{\footnotesize Fonte: O autor (2026).}
+    \fonte{O Autor (2026).}
+\end{table}
 
 A segunda é a tabela "docs\_fts", que é uma tabela criada utilizando o mecanismo FTS5 que serve como tabela de indexação do conteúdo dos documentos. É através dela que o recurso de busca textual do SQLite opera.
 
@@ -175,7 +183,8 @@ A segunda é a tabela "docs\_fts", que é uma tabela criada utilizando o mecanis
          conteudo & TEXT &  & Campo que armazena o texto extraído da página \\
         \bottomrule
     \end{tabularx}
-\end{table}{\footnotesize Fonte: O autor (2026).}
+    \fonte{O Autor (2026).}
+\end{table}
 
 Todo o conteúdo dos documentos é separado por páginas durante a leitura do arquivo no módulo de scraping e cada página é armazenada separadamente na tabela. No SQLite, internamente todo conteúdo das tabelas criadas usando este mecanismo é tratado e otimizado como texto, por isso suas colunas não possuem tipo como foi possível visualizar anteriormente no código \ref{sql:criacao_docs_fts}, os dados armazenados são parte de um índice invertido e são "tokenizados" para otimização de busca textual.
 
@@ -187,9 +196,10 @@ A figura \ref{fig:diagrama_classes_api_back} contém o diagrama de classes da AP
 
 \begin{figure}[htbp!]
     \centering
-    \includegraphics[width=0.8\linewidth]{figs//diagramas/DiagramaClassesApi.png}
     \caption{Diagrama de classes da API backend}
     \label{fig:diagrama_classes_api_back}
+    \includegraphics[width=0.8\linewidth]{figs//diagramas/DiagramaClassesApi.png}
+    \fonte{O Autor (2026).}
 \end{figure}
 
  O pacote de requests contém a classe "SearchRequest" que é o modelo de dados que a API espera receber para realizar a busca, nela está definido os campos de termos da busca, datas para a filtragem, edição, ultimo id de documento buscado, limite de documentos na resposta e cidade correspondente. No pacote de Responses a classe "SearchResponse" representa o modelo de retorno da busca, contendo uma lista de resultados encontrados, sendo estes os diários e o conteúdo das páginas que correspondem com os termos pesquisados para exibição de prévia no frontend.
@@ -207,9 +217,10 @@ A figura \ref{fig:diagrama_fluxos_sistema} demonstra o diagrama de fluxo de busc
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.6\linewidth]{figs//diagramas/FluxosJunto.png}
     \caption{Fluxos do sistema}
     \label{fig:diagrama_fluxos_sistema}
+    \includegraphics[width=0.6\linewidth]{figs//diagramas/FluxosJunto.png}
+    \fonte{O Autor (2026).}
 \end{figure}
 
 No fluxo de coleta e indexação, o software foi pensado para receber uma lista de parâmetros (flags) para dar início ao seu fluxo de execução, neste trabalho foram desenvolvidos dois fluxos, o principal, que faz a busca e indexação dos documentos presentes no site da prefeitura de Uberlândia, neste caso é informado ao programa as flags de download, cidade, ano e mês. A execução de busca no site da prefeitura, download e indexação dos documentos e seus metadados é realizada automaticamente. O segundo fluxo é o de indexação local, onde é possível utilizar arquivos salvos localmente para serem indexados, neste caso é necessário informar o documento, a cidade, URI de acesso ao documento, além do ano, mês e dia correspondente ao diário sendo indexado.
@@ -233,9 +244,10 @@ Um único servidor foi utilizado para a execução de todos os recursos desenvol
 
 \begin{figure}[htp]
     \centering
-    \includegraphics[width=0.6\linewidth]{figs//diagramas/DiagramaDeImplantacao.png}
     \caption{Diagrama de Implantação do Sistema}
     \label{fig:diagrama_implantacao_sistema}
+    \includegraphics[width=0.6\linewidth]{figs//diagramas/DiagramaDeImplantacao.png}
+    \fonte{O Autor (2026).}
 \end{figure}
 
  Já o serviço python de coleta e indexação opera diretamente no sistema operacional do servidor. A API tem acesso ao banco de dados que é compartilhado entre o sistema operacional do servidor e o container através de um volume compartilhado que é definido no arquivo YML de estrutura operado pelo Docker Compose, isto permite que o scraper e a API possam acessar a base de dados para realizar as operações de indexação e busca.

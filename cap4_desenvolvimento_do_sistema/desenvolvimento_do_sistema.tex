@@ -62,7 +62,8 @@ Para o desenvolvimento das aplicações que compõem o sistema foram utilizadas 
         TypeScript & 6.0.2 &Linguagem de script que é uma extensão do JavaScript, adicionando tipagem. Usada no módulo de frontend para o desenvolvimento da pagina web de buscas. \\
         \bottomrule
     \end{tabularx}
-\end{table}{\footnotesize Fonte: O autor (2026).}
+    \fonte{O Autor (2026).}
+\end{table}
 
 As linguagens foram escolhidas levando em consideração dois fatores principais, sendo eles, o conhecimento prévio do autor no uso da linguagem e a facilidade de implementação dos recursos necessários em cada módulo. O objetivo foi facilitar ao máximo o desenvolvimento e manutenção dos diferentes módulos da aplicação.
 
@@ -107,7 +108,8 @@ Em todas as ferramentas desenvolvidas neste trabalho foram utilizadas biblioteca
         zustand & Frontend &   Gerenciamento de estado global de dados \\
         \bottomrule
     \end{tabularx}
-\end{table}{\footnotesize Fonte: O autor (2026).}
+    \fonte{O Autor (2026).}
+\end{table}
 
 %<Listar, definir referenciar e descrever as bibliotecas utilizadas no desenvolvimento.>
 \subsection{Ferramentas Auxiliares}
@@ -137,7 +139,8 @@ O uso de sistemas e componentes complementares ficou mais direcionado na implant
         Cloudflare Tunnels & Serviço utilizado para estabelecer uma conexão segura entre o servidor de origem e a infraestrutura da Cloudflare, permitindo disponibilizar a aplicação externamente por meio de um domínio público sem exigir a exposição direta das portas do servidor à Internet. \\
         \bottomrule
     \end{tabularx}
-\end{table}{\footnotesize Fonte: O autor (2026).}
+    \fonte{O Autor (2026).}
+\end{table}
 
 %<Neste item devem ser descritos os sistemas e componentes externos que serão utilizados no sistema. Por exemplo, sistemas que serão integrados ao sistema desenvolvido, componentes comprados ou livre que estão sendo utilizados para facilitar ou complementar o desenvolvimento do sistema.>
 
@@ -178,7 +181,8 @@ A execução do sistema requer uma infraestrutura capaz de hospedar os component
         Acesso externo & Cloudflare Tunnel & Publicação do sistema na Internet \\
         \bottomrule
     \end{tabularx}
-\end{table}{\footnotesize Fonte: O autor (2026).}
+    \fonte{O Autor (2026).}
+\end{table}
 
 O processo de coleta dos documentos requer a instalação do Python e um ambiente virtual destinado ao isolamento das dependências utilizadas pelo scraper diretamente no servidor, o processo de configuração e os scripts de automação através do systemd são descritos mais adiante. Além disso, o acesso a internet é necessário para que o serviço de coleta possa buscar os documentos nos repositórios do site da prefeitura.
 
@@ -322,7 +326,7 @@ O código \ref{dir:estrutura_servidor} demonstra a estrutura de diretórios que 
     |   |-- .venv/            # ambiente virtual Python
     |-- run_scraper.sh        # script chamado pelo systemd
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\fonte{O Autor (2026).}
 
 Para a execução automatizada do scraper, é possível utilizar diferentes serviços de agendamento de execução, no caso deste trabalho foi utilizada a ferramenta de serviço do systemd que gerencia a execução de processos em segundo plano no Linux. Para isso, foram criados dois arquivos: "diarios-scraper.service"\space e "diarios-scraper.timer"\space que estão presentes no seguinte diretório:
 \begin{lstlisting}[caption={}, label={dir:scraper_systemd_dir}, language=bash]
@@ -367,7 +371,8 @@ Ambos os arquivos de configuração estão especificados mais adiante nos blocos
         ConnectionStrings & API & appsettings.env.json & Caminho onde a API deve encontrar o arquivo de base de dados de determinada cidade. \\
         \bottomrule
     \end{tabularx}
-\end{table}{\footnotesize Fonte: O autor (2026).}
+    \fonte{O Autor (2026).}
+\end{table}
 
 %<Neste subitem devem ser detalhado os as variáveis de ambiente para o sistema.>
 
@@ -390,7 +395,7 @@ Path = /opt/diariosapp/scraping/py_diarios_scraper/src/logs/
 DownloadsDir = /opt/diariosapp/scraping/py_diarios_scraper/src/downloads/
 DataBaseDir = /opt/diariosapp/data/
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 \begin{lstlisting}[caption={appsettings.env.json}, label={cfg:config_dotnet}, language=csh]
 {
@@ -400,7 +405,7 @@ DataBaseDir = /opt/diariosapp/data/
   },
 }
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 Os códigos \ref{cfg:config_python} e \ref{cfg:config_dotnet} apresentam os arquivos de configuração do scraper e da API backend respectivamente. No caso do código do arquivo de configuração do scraper existem diferentes variáveis que podem ser utilizadas (descritas na tabela \ref{tab:tabela_variaveis_de_ambiente}), as duas mais relevantes são as variáveis "DownloadsDir" e "DataBaseDir" do campo "[data]", que definem os caminhos dos diretórios de download dos arquivos pdf dos diários oficiais obtidos e da base de dados SQLite onde a indexação é feita.
 
@@ -435,7 +440,7 @@ services:
     depends_on:
       - api
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 O código \ref{cfg:config_docker} apresenta o arquivo de configuração do Docker, nele é definida a estrutura dos contêineres onde a API e o módulo de frontend são executados. A estrutura separa os dois serviços e define os volumes que são montados no sistema de arquivos de cada contêiner, no caso da API são os volumes correspondentes ao diretório onde os arquivos da aplicação foram copiados no servidor (linha 13) e o diretório onde as bases de dados SQLite estão (linha 14). Já no módulo de frontend os volumes são correspondentes ao diretório com os arquivos estáticos que foram copiados para o servidor (linha 21) e o caminho do arquivo de configuração do Nginx (linha 22).
 
@@ -462,7 +467,7 @@ server {
     }
 }
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 O arquivo de configuração do Nginx (código \ref{cfg:config_nginx}) define a estrutura do serviço que funciona como servidor http para o frontend e proxy reverso para a API, permitindo que as chamadas externas sejam atendidas.
 
@@ -478,7 +483,7 @@ User=lmf
 WorkingDirectory=/opt/diariosapp/scraping/py_diarios_scraper
 ExecStart=/opt/diariosapp/scraping/run_scraper.sh
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 \begin{lstlisting}[caption={diarios-scraper.timer}, label={cfg:config_srvc_diarios_scraper_timer}, language=csh]
 [Unit]
@@ -491,7 +496,7 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 Os blocos de código \ref{cfg:config_srvc_diarios_scraper} e \ref{cfg:config_srvc_diarios_scraper_timer} apresentam os arquivos de configuração que definem o agendamento da execução do script que gera o comando de busca por diários, no exemplo apresentado esta execução é realizada diariamente após às 23:55.
 
@@ -504,7 +509,7 @@ MES=$(date +%-m)
 /opt/diariosapp/scraping/py_diarios_scraper/.venv/bin/python \
 /opt/diariosapp/scraping/py_diarios_scraper/src/diarios_scrap.py -i -dl -a "$ANO" -m "$MES" -c udi
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 O código \ref{sh:run_scraper_sh} contém a definição do script que executa a chamada do scraper. O script utiliza o interpretador do python que está dentro do ambiente virtual criado para a execução do módulo, além de obter a data atual que é passada como parâmetro na chamada.
 
@@ -539,7 +544,7 @@ As funcionalidades de coleta e indexação de documentos não possuem interface 
 \begin{lstlisting}[caption={Execução manual do scraper}, label={sh:exemplo_execucao_scraper}, language=bash]
 .venv/bin/python src/diarios_scrap.py -i -dl -a 2026 -m 6 -c udi
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 Nesse exemplo, a flag \texttt{-dl} indica que os documentos devem ser baixados, \texttt{-i} indica que os documentos devem ser indexados. \texttt{-a} e \texttt{-m} definem o ano e o mês de referência e \texttt{-c} identifica a cidade, que corresponde à base de dados \texttt{udi.db}.
 
@@ -599,7 +604,8 @@ A tabela \ref{tab:plano_testes_funcionais} apresenta os casos de teste funcionai
         CT15 & Acessar a página por um dispositivo móvel & Interface ajustada à tela, sem perda de funcionalidades & RNF002, RNF006 \\
         \bottomrule
     \end{tabularx}
-\end{table}{\footnotesize Fonte: O autor (2026).}
+    \fonte{O Autor (2026).}
+\end{table}
 
 Para avaliar a usabilidade do sistema (RNF002), foi planejado um teste com usuários reais, utilizando um questionário de avaliação baseado no modelo SUS (System Usability Scale) \cite{Brooke1996}. 
 
@@ -643,7 +649,8 @@ As ferramentas desenvolvidas no trabalho foram disponibilizadas em repositórios
         \href{https://github.com/leowbk77/js_diarios_ui}{https://github.com/leowbk77/js\_diarios\_ui}\\
         \bottomrule
     \end{tabularx}
-\end{table}{\footnotesize Fonte: O autor (2026).}
+    \fonte{O Autor (2026).}
+\end{table}
 
 \subsection{Estrutura de Diretórios}
 
@@ -662,7 +669,7 @@ py_diarios_scraper/
     |   |-- indexing.py       # extracao de texto e indexacao
     |-- utils/                # configuracao, logs, rede e auxiliares
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 \begin{lstlisting}[style=treestyle,caption={Estrutura do repositório da API}, label={dir:repo_api}]
 dotnet_diarios_api/
@@ -674,7 +681,7 @@ dotnet_diarios_api/
 |-- Diarios.Api.Ioc/          # registro da injecao de dependencia
 |-- Diarios.Api.Tests/        # testes unitarios
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 \begin{lstlisting}[style=treestyle,caption={Estrutura do repositório do frontend}, label={dir:repo_ui}]
 js_diarios_ui/
@@ -689,7 +696,7 @@ js_diarios_ui/
     |-- types/        # tipos TypeScript (Diario.ts)
     |-- utils/        # funcoes auxiliares (geracao de trechos)
 \end{lstlisting}
-\noindent{\footnotesize Fonte: O autor (2026).}
+\noindent\fonte{O Autor (2026).}
 
 \subsection{Guia de Contribuições}
 
