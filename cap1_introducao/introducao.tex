@@ -7,17 +7,17 @@ A Recuperação da Informação é a área da computação que cobre o armazenam
 
 O acompanhamento do uso de tecnologias digitais no setor público é objeto de pesquisas como a TIC Governo \cite{TICGoverno2025}, que investiga a incorporação de tecnologias digitais no setor público brasileiro. A pesquisa TIC Governo 2025 aponta que 96\% das 3.253 prefeituras que responderam à pesquisa tinham \textit{website}, e destas, 89\% disponibilizavam serviço de download de documentos e formulários.
 
-Até o mês de outubro de 2026, a cidade de Uberlândia (MG) disponibilizava os documentos dos diários oficiais mas não possuia ferramenta de busca textual, sendo necessário que os interessados realizassem buscas manuais, o que tornava o processo lento e pouco intuitivo. O que levou a proposta deste trabalho, que é o desenvolvimento de um sistema de indexação e busca de documentos voltado para diários oficiais municipais que permita que os usuários possam fazer buscas textuais de maneira facilitada.
+Até o mês de outubro de 2026, a cidade de Uberlândia (MG) disponibilizava os documentos dos diários oficiais mas não possuía ferramenta de busca textual, sendo necessário que os interessados realizassem buscas manuais, o que tornava o processo lento e pouco intuitivo. O que levou a proposta deste trabalho, que é o desenvolvimento de um sistema de indexação e busca de documentos voltado para diários oficiais municipais que permita que os usuários possam fazer buscas textuais de maneira facilitada.
 
-Próximo a conclusão deste trabalho, a cidade de Uberlândia (MG) disponibilizou uma ferramenta de busca para seus Diários, entretanto, a ferramenta ainda possui uma limitação por estar indexando apenas os ducumentos a partir de outubro de 2026, não cobrindo os documentos anteriores a esta data. O sistema desenvolvido neste trabalho utilizou da base de dados anterior a este período para desenvolvimento e testes, sendo assim, cobrindo o período de 2019 a 2026, onde a ferramenta disponibilizada pelo município não cobre.
+Próximo a conclusão deste trabalho, a cidade de Uberlândia (MG) disponibilizou uma ferramenta de busca para seus Diários, entretanto, a ferramenta ainda possui uma limitação por estar indexando apenas os documentos a partir de outubro de 2026, não cobrindo os documentos anteriores a esta data. O sistema desenvolvido neste trabalho utilizou da base de dados anterior a este período para desenvolvimento e testes, sendo assim, cobrindo o período de 2019 a 2026, onde a ferramenta disponibilizada pelo município não cobre.
 
 Apesar do foco no município de Uberlândia (que foi influente para a proposta do trabalho, já que não possuia ferramenta de busca), a ferramenta foi desenvolvida de forma a permitir que outros municípios possam ser adicionados futuramente, desde que disponibilizem seus Diários Oficiais em formato PDF com texto extraível.
 
 \section{Problema e Justificativas}
 
-Os diários oficiais municipais (DOMs) são documentos de divulgação de atos administrativos, leis, decretos, licitações e outras informações de interesse público. Embora a publicação destes documentos seja fundamental para a transparência pública, a forma como são disponibilizados pode dificultar o acessa à informação.
+Os diários oficiais municipais (DOMs) são documentos de divulgação de atos administrativos, leis, decretos, licitações e outras informações de interesse público. Embora a publicação destes documentos seja fundamental para a transparência pública, a forma como são disponibilizados pode dificultar o acesso à informação.
 
-A maioria dos DOMs é disponibilizada em arquivos PDF (Portable Document Format) que são publicados diariamente, em alguns casos em formato de documento web com pouca organização, frequentemente sem mecanismos de indexação textual e organizados cronologicamente, com cada município escolhendo formas diferentes de distribuição dos arquivos. Isso torna a consulta lenta, manual e pouco intuitiva. sendo agravado quando se tem um volume maior de documentos.
+A maioria dos DOMs é disponibilizada em arquivos PDF (Portable Document Format) que são publicados diariamente, em alguns casos em formato de documento web com pouca organização, frequentemente sem mecanismos de indexação textual e organizados cronologicamente, com cada município escolhendo formas diferentes de distribuição dos arquivos.
 
 Essa dificuldade acaba sendo agravada conforme aumenta o volume de documentos e o intervalo temporal da consulta, o que afeta cidadãos, pesquisadores e outros interessados que necessitam consultar com regularidade as informações oficiais que são publicadas nos diários.
 
@@ -35,7 +35,7 @@ Mais especificamente, uma ferramenta que faça a coleta de documentos, indexaç�
 A partir disto, como objetivos específicos, o trabalho buscou:
 \begin{enumerate}
     \item Identificar municípios que disponibilizam PDFs com texto extraível.
-    \item Implementar um módulo robô \textit{crawler} que faz o download dos arquivos PDF.
+    \item Implementar um módulo de scraping que faz o download dos arquivos PDF.
     \item Processar estes arquivos, realizando a indexação de conteúdo, extraindo seus textos, relacionando trechos às páginas, datas e URLs de origem para a criação de um índice de busca textual.
     \item Construir um backend web capaz de realizar consultas ao índice textual e disponibilizar endpoints via API REST.
     \item Construir um frontend web que permite buscas e apresente os resultados.
