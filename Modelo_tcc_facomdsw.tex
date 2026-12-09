@@ -16,6 +16,18 @@
 \usepackage{lmodern}				% Usa a fonte Latin Modern			
 \usepackage{makeidx}            	% Cria o indice
 \usepackage{hyperref}  			% Controla a formação do índice
+\usepackage{float}                 % habilita a opcao [H]
+\usepackage[section]{placeins}     % floats nao passam para a secao seguinte
+
+% Permite que floats ocupem mais espaco na pagina
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+
 \usepackage{lastpage}			% Usado pela Ficha catalográfica
 \usepackage{indentfirst}			% Indenta o primeiro parágrafo de cada seção.
 \usepackage{nomencl} 			% Lista de simbolos

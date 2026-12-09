@@ -40,16 +40,13 @@ Já na camada de backend (serviços), foi utilizado o framework .NET Core 9, usa
 Na camada de frontend (apresentação), foi utilizado Typescript através do ReactJs em conjunto com a ferramenta de construção vite para criação da interface de usuário web. Foram usadas duas bibliotecas principais, sendo elas a "tanstack/react-query" para gerenciamento de dados e a "zustand" para gerenciamento de estados.
 
 O banco de dados SQLite é a ferramenta central, já que o recurso de FTS (Full Text Search) do próprio SQLite é o que permite a busca textual dos arquivos nele indexados. A utilização da ferramenta é bastante facilitada por não exigir instalação de nenhuma ferramenta/ambiente para criação e/ou gerenciamento da base de dados, este trabalho pode ser feito diretamente a partir do código das aplicações que utilizam o SQLite como persistência de dados. Outra vantagem é que o espaço de armazenamento é bastante reduzido, o banco existe em apenas um arquivo ".db" que consome pouco espaço em disco mesmo após a inserção de dados. Para exemplificação, durante os testes realizados em desenvolvimento, o espaço ocupado pelos arquivos pdf dos diários oficiais obtidos a partir do site da prefeitura de Uberlândia correspondentes ao período de 01/06/2026 até 23/07/2026 foi de 84,9 MB, já o espaço ocupado pelo banco de dados (arquivo "udi.db") com o conteúdo textual dos documentos pdf já indexados ocupa apenas 14,6 MB.
-
-
-
 %<Neste item devem ser apresentados os softwares de desenvolvimento (linguagem de programação, banco de dados, ferramentas, etc.), equipamentos de hardware e redes que sejam essenciais para o desenvolvimento do sistema, Frameworks, Bibliotecas, .>
 
 \subsection{Linguagens de desenvolvimento}
 %<Listar, definir referenciar e descrever as linguagens de desenvolvimento utilizadas.>
 Para o desenvolvimento das aplicações que compõem o sistema foram utilizadas três linguagens de programação: Python, C\# e TypeScript.
 
-\begin{table}[h]
+\begin{table}[htbp]
     \centering
     \caption{Linguagens de desenvolvimento}
     \label{tab:tabela_linguagens_dsv}
@@ -92,7 +89,7 @@ Como já citado, a implementação faz uso do padrão de organização em camada
 Para as bibliotecas utilizadas nas aplicações desenvolvidas, além das bibliotecas padrão de cada ferramenta utilizada para o desenvolvimento, algumas bibliotecas externas foram utilizadas para obtenção de melhores resultados.
 Em todas as ferramentas desenvolvidas neste trabalho foram utilizadas bibliotecas auxiliares, as mais notáveis estão listadas na tabela \ref{tab:tabela_bibliotecas_utilizadas}: 
 
-\begin{table}[h]
+\begin{table}[htbp]
     \centering
     \caption{Bibliotecas utilizadas}
     \label{tab:tabela_bibliotecas_utilizadas}
@@ -125,7 +122,7 @@ Além dos editores, é possível listar também a ferramenta git, usada para o v
 
 O uso de sistemas e componentes complementares ficou mais direcionado na implantação do sistema em um servidor próprio que foi utilizado durante o desenvolvimento. Dentre estes, os mais relevantes a serem citados são: Docker, Nginx, Ubuntu Server e Cloudflare Tunnels.
 
-\begin{table}[h]
+\begin{table}[htbp]
     \centering
     \caption{Sistemas e componentes externos}
     \label{tab:tabela_sistemas_e_componentes_externos}
@@ -165,7 +162,7 @@ As descrições de instalação e configuração deste trabalho são feitas a pa
 
 A execução do sistema requer uma infraestrutura capaz de hospedar os componentes que fazem parte do sistema de busca. O ambiente de implantação deste trabalho utiliza um servidor com sistema operacional Ubuntu Server, Docker e Docker compose para execução dos componentes web da aplicação. Além destes, é possivel também listar algumas outras ferramentas utilizadas:
 
-\begin{table}[h]
+\begin{table}[htbp]
     \centering
     \caption{Componentes usados na execução}
     \label{tab:tabela_componentes_usados_na_execucao}
@@ -354,7 +351,7 @@ Ambos os arquivos de configuração estão especificados mais adiante nos blocos
 
  A tabela \ref{tab:tabela_variaveis_de_ambiente} lista as principais variáveis de configuração e quais módulos e arquivos elas pertencem:
  
-\begin{table}[h]
+\begin{table}[htbp]
     \centering
     \caption{Variáveis de ambiente e de configuração}
     \label{tab:tabela_variaveis_de_ambiente}
@@ -373,9 +370,7 @@ Ambos os arquivos de configuração estão especificados mais adiante nos blocos
     \end{tabularx}
     \fonte{O Autor (2026).}
 \end{table}
-
 %<Neste subitem devem ser detalhado os as variáveis de ambiente para o sistema.>
-
 
 \subsection{Arquivos de Configuração}
 
@@ -578,7 +573,7 @@ Os testes do sistema tiveram como objetivo verificar se os requisitos funcionais
 
 A tabela \ref{tab:plano_testes_funcionais} apresenta os casos de teste funcionais definidos a partir dos requisitos funcionais e dos diagramas de sequência apresentados no Capítulo 3.
 
-\begin{table}[htbp!]
+\begin{table}[htbp]
     \centering
     \caption{Plano de testes funcionais}
     \label{tab:plano_testes_funcionais}
@@ -626,7 +621,7 @@ alternam entre aspectos positivos e negativos do sistema. A partir das respostas
 
 A avaliação de usabilidade foi realizada entre 3 e 16 de novembro de 2026, por meio de um formulário online respondido após o uso do sistema. Participaram 8 usuários, que acessaram o sistema pela internet e realizaram buscas livres.
 
-Os resultados em mais detalhes podem ser visualizados no apêndice \ref{ap:resultados_formulario}, que apresenta a visualização das respostas do questionário SUS e das perguntas abertas.
+O questionário de usabilidade aplicado pode ser visualizado no apêndice \ref{ap:resultados_formulario}, que apresenta as questões
 %<Neste item devem ser registrados os testes realizados no sistema tendo como base o Plano de Testes do Sistema. >
 
 %---------------------------------------------------------------------------
@@ -635,7 +630,7 @@ As ferramentas desenvolvidas no trabalho foram disponibilizadas em repositórios
 %<Este item tem como objetivo disponibilizar para o leitor do trabalho o repositorio completo do que foi desenvolvido no trabalho.>
 \subsection{Link para o Repositório}
 
-\begin{table}[h]
+\begin{table}[htbp]
     \centering
     \caption{Links de repositórios}
     \label{tab:tabela_links_repos}
@@ -715,7 +710,7 @@ Com a separação de módulos, é possível a alteração ou até mesmo substitu
 %---------------------------------------------------------------------------
 \section{Resultados Alcançados com o Sistema}
 
-Ao final do desenvolvimento, o sistema foi implantado no servidor de testes como descrito na seção \ref{} e operou de forma contínua durante o período de testes com usuários reais. Para o período de testes foram indexados 1917 diários oficias do município de Uberlândia, correspondentes às publicações de 10/06/2019 a 30/09/2026, todos disponíveis para consulta textual, filtragem por data e por edição através da interface web.
+Ao final do desenvolvimento, o sistema foi implantado no servidor de testes como descrito neste capítulo e operou de forma contínua durante o período de testes com usuários reais. Para o período de testes foram indexados 1917 diários oficias do município de Uberlândia, correspondentes às publicações de 10/06/2019 a 30/09/2026, todos disponíveis para consulta textual, filtragem por data e por edição através da interface web.
 
 Todos os requisitos funcionais definidos no capítulo 2 foram implementados, sendo verificados pelos casos de teste apresentados na tabela \ref{tab:plano_testes_funcionais}. Na API, os 9 testes unitários implementados foram executados com sucesso.
 
