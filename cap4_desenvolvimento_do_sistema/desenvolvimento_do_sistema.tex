@@ -607,7 +607,15 @@ Para avaliar a usabilidade do sistema (RNF002), foi planejado um teste com usuá
 O SUS é um questionário de 10 perguntas com respostas em escala Likert de 1 (discordo totalmente) a 5 (concordo totalmente), que
 alternam entre aspectos positivos e negativos do sistema. A partir das respostas dos usuários é calculada uma pontuação de 0 a 100. Para os itens positivos é subtraído 1 da resposta, enquanto para os itens negativos é subtraído de 5 o valor da resposta. A soma dos valores obtidos é multiplicada por 2,5. Além do SUS, o formulário incluiu perguntas sobre o perfil do participante e quatro perguntas abertas sobre a experiência de uso do sistema, permitindo que os usuários descrevam suas impressões e sugestões de melhoria.
 
+Para a interpretação do questionário SUS, foram adotadas duas referências: a média de 68 pontos, observada por \cite{SauroLewis2016} a partir da análise de estudos que aplicaram o SUS, de forma que valores acima deste valor indicam usabilidade acima da média, e a escala de adjetivos proposta por \cite{Bangor2009}, que faz associação de faixas de pontuação a classificações quantitativas, como "bom", "excelente" e "melhor possível".
 
+Além dos testes funcionais, foram implementados testes unitários para a API do backend, utilizando as bibliotecas xUnit e Moq. Os testes servem para isolar as camadas da aplicação e verificar se o comportamento está dentro do esperado. Ao todo foram implementados 35 testes unitários com o auxílio de IA generativa para acelerar o desenvolvimento, que cobrem:
+
+\begin{itemize}
+    \item Controlador: mapeamento das respostas e dos erros para códigos HTTP.
+    \item Serviço: regras de negócio da busca, paginação e tratamento de ausência de dados.
+    \item Consultas: geração do SQL com parâmetrização de busca, filtros e paginação.
+\end{itemize}
 
 %<Neste item deve ser criado o plano de testes do sistema, permitindo a validação do sistema por parte do desenvolvedor, através da verificação dos requisitos do sistema desenvolvido. Inicialmente, identificam-se os requisitos técnicos e funcionais do sistema, e listam-se todas as situações que podem ocorrer com o sistema (essas situações podem ser elaboradas através do diagrama de caso de uso e dos diagramas de seqüência). Deve-se realizar testes de consistência de campos, funcionalidades, desempenho, etc. O Plano de Testes do Sistema deverá conter, no mínimo: 
 %\begin{itemize}
@@ -619,9 +627,61 @@ alternam entre aspectos positivos e negativos do sistema. A partir das respostas
 
 \subsection{Execução do Plano de Testes }
 
-A avaliação de usabilidade foi realizada entre 3 e 16 de novembro de 2026, por meio de um formulário online respondido após o uso do sistema. Participaram 8 usuários, que acessaram o sistema pela internet e realizaram buscas livres.
+Os casos de testes funcionais foram executados manualmente sobre o sistema implantado no servidor de desenvolvimento, utilizando a base de dados com os diários obtidos do site da prefeitura de Uberlândia. Todos os casos de teste apresentaram resultado esperado.
 
-O questionário de usabilidade aplicado pode ser visualizado no apêndice \ref{ap:resultados_formulario}, que apresenta as questões
+Em relação ao caso de teste 8 (CT08), o tokenizador do FTS5 foi configurado com a opção \texttt{remove\_diacritics 0}, que mantém a diferenciação entre caracteres acentuados e não acentuados. Desta forma sendo necessário que o usuário informe o termo de busca com acentuação correta. Este comportamento pode impactar na experiência de busca.
+
+Para os testes unitários, as 35 execuções foram aprovadas sem falha, com a cobertura apresentada na tabela \ref{tab:cobertura-codigo}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cobertura de linhas por componente testado}
+  \label{tab:cobertura-codigo}
+  \begin{tabularx}{\textwidth}{l X r r}
+    \hline
+    \textbf{Componente} & \textbf{Arquivo} & \textbf{Linhas cobertas} & \textbf{Cobertura de linhas} \\
+    \hline
+    Controlador       & \texttt{DiarioController.cs} & 35 / 35 & 100\%   \\
+    Serviço          & \texttt{DiarioService.cs}    & 46 / 46 & 100\%   \\
+    Consultas     & \texttt{QueryBuilder.cs}     & 66 / 66 & 100\%   \\
+    Modelos (Domain) & 5 arquivos                   & 23 / 25 & 92,0\%  \\
+    \hline
+  \end{tabularx}
+  \par\smallskip
+  \fonte{O Autor (2026).}
+\end{table}
+
+A avaliação de usabilidade foi realizada entre 3 e 16 de novembro de 2026, por meio de um formulário online respondido após o uso do sistema. Participaram 8 usuários, que acessaram o sistema pela internet e realizaram buscas livres.  A tabela \ref{tab:perfil_participantes} apresenta o perfil dos participantes.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Perfil dos participantes da avaliação de usabilidade}
+    \label{tab:perfil_participantes}
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X l r}
+        \toprule
+        Pergunta & Resposta & Participantes \\
+        \midrule
+        Faixa etária & 26 a 35 anos & 3 \\
+         & 36 a 45 anos & 3 \\
+         & 46 a 55 anos & 1 \\
+         & 56 anos ou mais & 1 \\
+        \midrule
+        Frequência de consulta ao diário oficial de Uberlândia & Raramente (menos de uma vez por mês) & 4 \\
+         & Mensalmente & 1 \\
+         & Semanalmente & 1 \\
+         & Diariamente & 2 \\
+        \midrule
+        Familiaridade com ferramentas de busca na internet & Baixa & 1 \\
+         & Média & 3 \\
+         & Alta & 4 \\
+        \bottomrule
+    \end{tabularx}
+    \fonte{O autor (2026).}
+\end{table}
+
+
+O questionário de usabilidade aplicado pode ser visualizado no apêndice \ref{ap:resultados_formulario}, que apresenta as questões aplicadas.
 %<Neste item devem ser registrados os testes realizados no sistema tendo como base o Plano de Testes do Sistema. >
 
 %---------------------------------------------------------------------------
@@ -630,7 +690,7 @@ As ferramentas desenvolvidas no trabalho foram disponibilizadas em repositórios
 %<Este item tem como objetivo disponibilizar para o leitor do trabalho o repositorio completo do que foi desenvolvido no trabalho.>
 \subsection{Link para o Repositório}
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Links de repositórios}
     \label{tab:tabela_links_repos}
@@ -695,7 +755,7 @@ js_diarios_ui/
 
 \subsection{Guia de Contribuições}
 
-O projeto foi desenvolvido pensando na sua disponibilização em código aberto, portanto, contribuiçõies podem ser feitas por meio do fluxo padrão do uso do git, no caso do GitHub, onde o projeto está hospedado, é possível a criação de um \textit{fork} dos repositórios e desenvolvimento em um \textit{branch} proprio.
+O projeto foi desenvolvido pensando na sua disponibilização em código aberto, portanto, contribuições podem ser feitas por meio do fluxo padrão do uso do git, no caso do GitHub, onde o projeto está hospedado, é possível a criação de um \textit{fork} dos repositórios e desenvolvimento em um \textit{branch} próprio.
 
 A contribuição mais relevante prevista é a adição de novos municípios. Para isso, o procedimento é:
 \begin{enumerate}
@@ -710,13 +770,154 @@ Com a separação de módulos, é possível a alteração ou até mesmo substitu
 %---------------------------------------------------------------------------
 \section{Resultados Alcançados com o Sistema}
 
-Ao final do desenvolvimento, o sistema foi implantado no servidor de testes como descrito neste capítulo e operou de forma contínua durante o período de testes com usuários reais. Para o período de testes foram indexados 1917 diários oficias do município de Uberlândia, correspondentes às publicações de 10/06/2019 a 30/09/2026, todos disponíveis para consulta textual, filtragem por data e por edição através da interface web.
+Ao final do desenvolvimento, o sistema foi implantado no servidor de testes como descrito neste capítulo e operou de forma contínua durante o período de testes com usuários reais. Para o período de testes foram indexados 1917 diários oficiais do município de Uberlândia, correspondentes às publicações de 10/06/2019 a 30/09/2026, todos disponíveis para consulta textual, filtragem por data e por edição através da interface web.
 
-Todos os requisitos funcionais definidos no capítulo 2 foram implementados, sendo verificados pelos casos de teste apresentados na tabela \ref{tab:plano_testes_funcionais}. Na API, os 9 testes unitários implementados foram executados com sucesso.
+Todos os requisitos funcionais definidos no capítulo 2 foram implementados, sendo verificados pelos casos de teste apresentados na tabela \ref{tab:plano_testes_funcionais}. Na API, os 35 testes unitários implementados foram executados com sucesso.
 
-Na avaliação de usabilidade, o sistema obteve pontuação média de 90,6 no questionário SUS, valor bem acima da média de referência de 68 pontos e classificado como ''excelente'' segundo a escala proposta por \cite{Bangor2009}. Destacam-se as respostas do item 3, em que 87,5\% dos participantes concordam totalmente com a afirmação de que o sistema é fácil de ser usado, e item 10, em que 87,5\% dos participantes discordaram que fosse necessário maior aprendizado para utilização do sistema. Apesar do resultado positivo, deve-se levar em consideração que a amostra de 8 participantes é reduzida, o que serve de indicativo mas não como validação estatistica.
+Na avaliação de usabilidade, o sistema obteve pontuação média de 90,6 no questionário SUS, valor bem acima da média de referência de 68 pontos \cite{SauroLewis2016}. Segunda a escala de adjetivos de \cite{Bangor2009}, a pontuação obtida supera o valor associado  à classificação "excelente". Destacam-se as respostas do item 3, em que 87,5\% dos participantes concordam totalmente com a afirmação de que o sistema é fácil de ser usado, e item 10, em que 87,5\% dos participantes discordaram que fosse necessário maior aprendizado para utilização do sistema. Apesar do resultado positivo, deve-se levar em consideração que a amostra de 8 participantes é reduzida, o que serve de indicativo mas não como validação estatística.
 
-As respostas abertas confirmaram facilidade de uso , a maioria dos participantes não relatou dificuldades, sendo as funcionalidades mais úteis citadas: a pesquisa, o acesso aos PDF e filtro por datas. Entre as sugestões de melhoria estão a mudança de cor do realce dos termos pesquisados na exibição de diários encontrados, orientação sobre o formato dos termos de busca e adição de uma descrição sobre a finalidade da ferramenta.
+A figura \ref{fig:sus_respostas} apresenta a distribuição das respostas nos 10 itens do questionário SUS, agrupados entre itens positivos (ímpares) e negativos (pares). Nos itens positivos a concordância do usuário indica que foi uma avaliação favorável, enquanto nos itens negativos a avaliação favorável corresponde as respostas com discordância.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Distribuição das respostas aos itens do questionário SUS}
+    \label{fig:sus_respostas}
+    \begin{tikzpicture}
+    \begin{axis}[
+        xbar stacked,
+        stack negative=on previous,
+        bar width=10pt,
+        scale only axis,
+        width=0.55\linewidth,
+        height=10cm,
+        xmin=-8, xmax=8,
+        ymin=0, ymax=11.2,
+        y dir=reverse,
+        xtick={-8,-6,-4,-2,0,2,4,6,8},
+        xticklabels={8,6,4,2,0,2,4,6,8},
+        xlabel={Número de participantes},
+        ytick={1,2,3,4,5,6.5,7.5,8.5,9.5,10.5},
+        yticklabels={
+            {Q1 -- Gostaria de usar com frequência},
+            {Q3 -- Achei fácil de usar},
+            {Q5 -- Funções bem integradas},
+            {Q7 -- Pessoas aprenderiam rapidamente},
+            {Q9 -- Me senti confiante},
+            {Q2 -- Desnecessariamente complexo},
+            {Q4 -- Precisaria de apoio técnico},
+            {Q6 -- Muita inconsistência},
+            {Q8 -- Muito complicado de usar},
+            {Q10 -- Precisei aprender muitas coisas}},
+        ticklabel style={font=\footnotesize},
+        xlabel style={font=\footnotesize},
+        xmajorgrids,
+        grid style={black!12},
+        axis x line*=bottom,
+        axis y line*=left,
+        y axis line style={draw=none},
+        ytick style={draw=none},
+        clip=false,
+        legend style={at={(0.5,-0.14)}, anchor=north, legend columns=-1,
+                      draw=none, font=\footnotesize,
+                      /tikz/every even column/.append style={column sep=8pt}},
+    ]
+    % ---- lado esquerdo (do centro para fora): metade do neutro, 2, 1
+    % ordem: Q1 Q3 Q5 Q7 Q9 | Q2 Q4 Q6 Q8 Q10
+       % ordem: Q1 Q3 Q5 Q7 Q9 | Q2 Q4 Q6 Q8 Q10
+    % barra invisivel: desloca o inicio de cada linha (resp.1 + resp.2 + metade da resp.3)
+    \addplot[forget plot, draw=none, fill=none] coordinates
+        {(0,1) (0,2) (0,3) (0,4) (-0.5,5) (-7.5,6.5) (-7.5,7.5) (-8,8.5) (-7.5,9.5) (-8,10.5)};
+    % 1 - Discordo totalmente
+    \addplot[forget plot, fill=likert1, draw=white] coordinates
+        {(0,1) (0,2) (0,3) (0,4) (0,5) (5,6.5) (6,7.5) (7,8.5) (6,9.5) (7,10.5)};
+    % 2
+    \addplot[forget plot, fill=likert2, draw=white] coordinates
+        {(0,1) (0,2) (0,3) (0,4) (0,5) (2,6.5) (1,7.5) (1,8.5) (1,9.5) (1,10.5)};
+    % 3 - Neutro (inteiro, ja centralizado pelo deslocamento)
+    \addplot[forget plot, fill=likert3, draw=white] coordinates
+        {(0,1) (0,2) (0,3) (0,4) (1,5) (1,6.5) (1,7.5) (0,8.5) (1,9.5) (0,10.5)};
+    % 4
+    \addplot[forget plot, fill=likert4, draw=white] coordinates
+        {(4,1) (1,2) (5,3) (3,4) (3,5) (0,6.5) (0,7.5) (0,8.5) (0,9.5) (0,10.5)};
+    % 5 - Concordo totalmente
+    \addplot[forget plot, fill=likert5, draw=white] coordinates
+        {(4,1) (7,2) (3,3) (5,4) (4,5) (0,6.5) (0,7.5) (0,8.5) (0,9.5) (0,10.5)};
+
+    % linha central e rótulos dos grupos
+    \draw[black!70, line width=0.6pt] (axis cs:0,0.4) -- (axis cs:0,11);
+    \node[anchor=south west, font=\footnotesize\itshape, text=black!65]
+        at (axis cs:-8,0.55) {Itens positivos};
+    \node[anchor=south west, font=\footnotesize\itshape, text=black!65]
+        at (axis cs:-8,6.1) {Itens negativos};
+
+    % legenda
+    \addlegendimage{area legend, fill=likert1, draw=white}
+    \addlegendentry{1 -- Discordo totalmente}
+    \addlegendimage{area legend, fill=likert2, draw=white}
+    \addlegendentry{2}
+    \addlegendimage{area legend, fill=likert3, draw=white}
+    \addlegendentry{3}
+    \addlegendimage{area legend, fill=likert4, draw=white}
+    \addlegendentry{4}
+    \addlegendimage{area legend, fill=likert5, draw=white}
+    \addlegendentry{5 -- Concordo totalmente}
+    \end{axis}
+    \end{tikzpicture}
+    \fonte{O autor (2026).}
+\end{figure}
+
+A partir das respostas foi calculada a pontuação SUS, apresentada na figura \ref{fig:sus_participantes}. As pontuações variaram entre 77,5 e 100, com média de 90,6, mediana de 91,25 e desvio padrão de 8,2. Todos os participantes atribuíram pontuação superior a 68, valor de referência médio do SUS.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Pontuação SUS por participante}
+    \label{fig:sus_participantes}
+    \begin{tikzpicture}
+    \begin{axis}[
+        set layers,
+        xbar,
+        bar width=10pt,
+        scale only axis,
+        width=0.75\linewidth,
+        height=6cm,
+        xmin=0, xmax=110,
+        ymin=0.3, ymax=8.7,
+        y dir=reverse,
+        ytick={1,...,8},
+        yticklabels={P1,P7,P4,P6,P5,P8,P2,P3},
+        xtick={0,20,40,60,80,100},
+        xlabel={Pontuação SUS},
+        ylabel={Participante},
+        ticklabel style={font=\footnotesize},
+        label style={font=\footnotesize},
+        xmajorgrids,
+        grid style={black!12},
+        axis x line*=bottom,
+        axis y line*=left,
+        y axis line style={draw=none},
+        ytick style={draw=none},
+        clip=false,
+        nodes near coords,
+        nodes near coords align={horizontal},
+        every node near coord/.append style={font=\footnotesize},
+        /pgf/number format/use comma,
+        /pgf/number format/fixed,
+        /pgf/number format/precision=1,
+    ]
+    % linha de referencia (atras das barras)
+    \begin{pgfonlayer}{axis background}
+        \draw[dashed, black!70, line width=0.8pt] (axis cs:68,0.3) -- (axis cs:68,8.7)
+            node[pos=0, anchor=south east, font=\footnotesize] {Média de referência: 68};
+    \end{pgfonlayer}
+    % pontuacoes ordenadas da maior para a menor
+    \addplot[fill=likert5, draw=none] coordinates
+        {(100,1) (100,2) (95,3) (95,4) (87.5,5) (87.5,6) (82.5,7) (77.5,8)};
+    \end{axis}
+    \end{tikzpicture}
+    \fonte{O autor (2026).}
+\end{figure}
+
+As respostas abertas confirmaram facilidade de uso, a maioria dos participantes não relatou dificuldades, sendo as funcionalidades mais úteis citadas: a pesquisa, o acesso aos PDFs e filtro por datas. Entre as sugestões de melhoria estão a mudança de cor do realce dos termos pesquisados na exibição de diários encontrados, orientação sobre o formato dos termos de busca e adição de uma descrição sobre a finalidade da ferramenta.
 
 %---------------------------------------------------------------------------
 \section{Considerações Sobre o Capítulo}
