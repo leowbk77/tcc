@@ -27,13 +27,13 @@ Durante o desenvolvimento, a infraestrutura da aplicação foi implantada em um 
 
 O servidor Nginx é responsável por disponibilizar os arquivos estáticos gerados na construção da aplicação React e também por atuar como proxy reverso recebendo as requisições destinadas para a API. O acesso externo é feito através do Cloudflare Tunnel, que estabelece uma conexão segura entre o servidor e a infraestrutura da Cloudflare, permitindo que o serviço seja acessado na web e elimina a necessidade de exposição direta de portas na rede.
 
-Como requisitos mínimos de infraestrutura para execução do sistema, usando como base a infraestrutura usada durante o desenvolvimento, recomenda-se um servidor com sistema operacional Linux, processador de dois núcleos, 2 GB de memória RAM e aproximadamente 5 GB de espaço livre em disco para armazenamento da aplicação e do banco de dados, além do acesso a internet.
+Como requisitos mínimos de infraestrutura para execução do sistema, usando como base a infraestrutura usada durante o desenvolvimento, recomenda-se um servidor com sistema operacional Linux, processador de dois núcleos, 2 GB de memória \ac{RAM} e aproximadamente 5 GB de espaço livre em disco para armazenamento da aplicação e do banco de dados, além do acesso a internet.
 
 \section{Tecnologias Utilizadas no Desenvolvimento}
 
 A escolha das ferramentas para desenvolvimento do sistema foi focada na facilidade que cada ferramenta oferece para atingir o objetivo de operação de cada camada, além da familiaridade do autor com as mesmas. 
 
-No caso da camada de scraping e indexação (dados), o desenvolvimento foi feito usando Python 3.14, sendo as três principais bibliotecas utilizadas, a "pypdf", para leitura e extração textual dos documentos, a "Requests", para obtenção das páginas web, e a "BeautifulSoup", para \textit{parsing} dos html obtidos. Além delas foram utilizadas bibliotecas padrão da linguagem, que contém ferramentas para trabalho com diretórios, arquivos e também acesso ao banco de dados SQLite.
+No caso da camada de scraping e indexação (dados), o desenvolvimento foi feito usando Python 3.14, sendo as três principais bibliotecas utilizadas, a "pypdf", para leitura e extração textual dos documentos, a "Requests", para obtenção das páginas web, e a "BeautifulSoup", para \textit{parsing} dos \ac{HTML} obtidos. Além delas foram utilizadas bibliotecas padrão da linguagem, que contém ferramentas para trabalho com diretórios, arquivos e também acesso ao banco de dados SQLite.
 
 Já na camada de backend (serviços), foi utilizado o framework .NET Core 9, usando linguagem C\#, com as principais bibliotecas utilizadas além da biblioteca padrão do framework sendo a "Microsoft.Data.Sqlite", para conexão com a base de dados, "Serilog", para geração de logs, "Scalar", para geração de documentação da API e as bibliotecas "Moq" e "xunit", que são utilizadas nos testes unitários.
 
@@ -111,7 +111,7 @@ Em todas as ferramentas desenvolvidas neste trabalho foram utilizadas biblioteca
 %<Listar, definir referenciar e descrever as bibliotecas utilizadas no desenvolvimento.>
 \subsection{Ferramentas Auxiliares}
 
-As principais ferramentas auxiliares utilizadas foram o Visual Studio, que é uma IDE (Ambiente de Desenvolvimento Integrado)
+As principais ferramentas auxiliares utilizadas foram o Visual Studio, que é uma \ac{IDE} (Ambiente de Desenvolvimento Integrado)
 voltada para o desenvolvimento de aplicações do ecossistema .NET, usada para o desenvolvimento da API do módulo de backend, e o Visual Studio Code, que é um editor de texto voltado para o desenvolvimento de software com capacidade para oferecer suporte a diferentes linguagens e ambientes de desenvolvimento, nele foram desenvolvidos os módulos de scraping e frontend.
 
 Além dos editores, é possível listar também a ferramenta git, usada para o versionamento de código dos projetos.
@@ -200,7 +200,7 @@ Já para o ambiente de desenvolvimento/compilação dos componentes do sistema d
 \begin{itemize}
     \item Backend
         \begin{itemize}
-            \item .NET SDK 9
+            \item .NET \ac{SDK} 9
             \item dependências NuGet do projeto
         \end{itemize}
 \end{itemize}
@@ -602,7 +602,7 @@ A tabela \ref{tab:plano_testes_funcionais} apresenta os casos de teste funcionai
     \fonte{O Autor (2026).}
 \end{table}
 
-Para avaliar a usabilidade do sistema (RNF002), foi planejado um teste com usuários reais, utilizando um questionário de avaliação baseado no modelo SUS (System Usability Scale) \cite{Brooke1996}. 
+Para avaliar a usabilidade do sistema (RNF002), foi planejado um teste com usuários reais, utilizando um questionário de avaliação baseado no modelo SUS (\textit{System Usability Scale})\acused{SUS} \cite{Brooke1996}. 
 
 O SUS é um questionário de 10 perguntas com respostas em escala Likert de 1 (discordo totalmente) a 5 (concordo totalmente), que
 alternam entre aspectos positivos e negativos do sistema. A partir das respostas dos usuários é calculada uma pontuação de 0 a 100. Para os itens positivos é subtraído 1 da resposta, enquanto para os itens negativos é subtraído de 5 o valor da resposta. A soma dos valores obtidos é multiplicada por 2,5. Além do SUS, o formulário incluiu perguntas sobre o perfil do participante e quatro perguntas abertas sobre a experiência de uso do sistema, permitindo que os usuários descrevam suas impressões e sugestões de melhoria.
@@ -612,9 +612,9 @@ Para a interpretação do questionário SUS, foram adotadas duas referências: a
 Além dos testes funcionais, foram implementados testes unitários para a API do backend, utilizando as bibliotecas xUnit e Moq. Os testes servem para isolar as camadas da aplicação e verificar se o comportamento está dentro do esperado. Ao todo foram implementados 35 testes unitários com o auxílio de IA generativa para acelerar o desenvolvimento, que cobrem:
 
 \begin{itemize}
-    \item Controlador: mapeamento das respostas e dos erros para códigos HTTP.
+    \item Controlador: mapeamento das respostas e dos erros para códigos \ac{HTTP}.
     \item Serviço: regras de negócio da busca, paginação e tratamento de ausência de dados.
-    \item Consultas: geração do SQL com parâmetrização de busca, filtros e paginação.
+    \item Consultas: geração do \ac{SQL} com parâmetrização de busca, filtros e paginação.
 \end{itemize}
 
 %<Neste item deve ser criado o plano de testes do sistema, permitindo a validação do sistema por parte do desenvolvedor, através da verificação dos requisitos do sistema desenvolvido. Inicialmente, identificam-se os requisitos técnicos e funcionais do sistema, e listam-se todas as situações que podem ocorrer com o sistema (essas situações podem ser elaboradas através do diagrama de caso de uso e dos diagramas de seqüência). Deve-se realizar testes de consistência de campos, funcionalidades, desempenho, etc. O Plano de Testes do Sistema deverá conter, no mínimo: 

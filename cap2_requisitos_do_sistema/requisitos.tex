@@ -5,7 +5,7 @@ Neste capítulo é descrito o levantamento de requisitos do sistema de indexaç�
 \section{Descrição geral do sistema}
 O sistema proposto tem o objetivo de permitir que usuários possam realizar busca em documentos de diários oficiais municipais que são disponibilizados por diferentes prefeituras.
 
-A arquitetura é composta por três camadas principais: coleta e indexação, backend e interface web. O módulo de coleta desenvolvido em python faz o trabalho de scraping no site da prefeitura e realiza a indexação dos dados dos documentos PDF dos diários oficiais obtidos em uma base de dados SQLite que permite busca textual através o mecanismo FTS (Full-Text Search), que é implementado diretamente no SQLite pelo módulo FTS5 que oferece recursos de indexação e consulta de texto. No caso deste trabalho o tokenizador e o tratamento de palavras no FTS5 foram configurados para melhor refletir a linguagem portuguesa \cite{SQLiteFTS5}.
+A arquitetura é composta por três camadas principais: coleta e indexação, backend e interface web. O módulo de coleta desenvolvido em python faz o trabalho de scraping no site da prefeitura e realiza a indexação dos dados dos documentos PDF dos diários oficiais obtidos em uma base de dados SQLite que permite busca textual através o mecanismo FTS (\textit{Full-Text Search})\acused{FTS}, que é implementado diretamente no SQLite pelo módulo FTS5 que oferece recursos de indexação e consulta de texto. No caso deste trabalho o tokenizador e o tratamento de palavras no FTS5 foram configurados para melhor refletir a linguagem portuguesa \cite{SQLiteFTS5}.
 
 A camada backend é composta por uma API REST desenvolvida em .NET, responsável por consultar o banco de dados indexado pela ferramenta de coleta e devolver os resultados de busca. A terceira camada é uma aplicação web desenvolvida em React que atuará como interface de usuário, permitindo a busca e filtragem dos documentos indexados.
 
@@ -99,7 +99,7 @@ O cronograma geral de desenvolvimento dos módulos do sistema pode ser visualiza
 A ideia do cronograma de desenvolvimento foi seguir a divisão de módulos do sistema, como o módulo de scraping e indexação precisa funcionar antes do processo de busca, o desenvolvimento partiu dele. Este módulo exigiu mais tempo de desenvolvimento pois foi necessário um período de entendimento de como a ferramenta deveria operar e quais ferramentas e/ou bibliotecas poderiam ser utilizadas para atingir o objetivo de obter e indexar os documentos de forma satisfatória. Além do tempo adicional para adaptar a ferramenta a realizar o scraping especificamente ao site da prefeitura de Uberlândia, que foi usado como base para a construção da ferramenta. A base para o desenvolvimento do sistema de busca foi construída no primeiro módulo, o que facilitou o desenvolvimento dos módulos seguintes, já que eles funcionam como consumidores do trabalho realizado pelo primeiro módulo e possuem baixa complexidade, tanto na API quanto no módulo de frontend, estes exigiram menor tempo de desenvolvimento.
 
 \section{Requisitos funcionais - RF}
-
+\acused{RF}
 Nesta seção são apresentados os requisitos funcionais levantados para o sistema de busca em diários oficiais municipais. A especificação dos requisitos organiza as capacidades esperadas do sistema e serve como referência para orientar o desenvolvimento e avaliar a conformidade do sistema com as necessidades identificadas \cite{Sommerville2016}, no caso do sistema proposto, foram levantados 10 requisitos funcionais e 8 requisitos não funcionais que são descritos a seguir.
 
 %<Nesta seção, apresente todos os requisitos funcionais, ou casos de uso, do sistema. Em sistemas grandes é comum haver muitos casos de uso e, para facilitar a visualização deste documento, você pode agrupá-los em subseções de casos de uso correlacionados. Os nomes das subseções devem ser únicos e pequenos (3 palavras no máximo) e podem ser formados por palavras, números e/ou abreviações. 
@@ -352,7 +352,7 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
  \end{itemize}
 
 \section{Requisitos Não Funcionais - RNF}
-
+\acused{RNF}
 %<Esta seção deve conter os requisitos não funcionais do sistema. Para uma melhor organização deste documento, utilize as subseções abaixo para agrupar os requisitos não funcionais relacionados. Naturalmente, o número e tipo de subseções utilizadas depende do sistema que está sendo especificado e não é preciso utilizar todas elas. Simplesmente elimine as subseções para as quais não for encontrado nenhum requisito.
 %Os requisitos não funcionais devem ser identificados com um identificador único, da mesma maneira que os requisitos funcionais (casos de uso). Inicie a numeração com o identificador NF001 e prossiga incrementando os números a medida que forem surgindo novos requisitos não funcionais. Reinicie a numeração em cada subseção. Forneça também um nome para o requisito, como foi feito para os requisitos funcionais.
 %Descreva o requisito, assinale a sua prioridade e, em seguida, caso o requisito esteja relacionado a um caso de uso ou a um grupo de casos de uso específicos, utilize o campo “Caso(s) de uso associado(s):” para identificar o(s) caso(s) de uso correspondente(s). Se for um requisito não funcional do sistema como um todo, esse campo não precisa ser utilizado.>

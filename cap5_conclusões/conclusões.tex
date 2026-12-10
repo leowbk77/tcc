@@ -35,7 +35,7 @@ O uso do script de coleta também se limita ao estado da estrutura do site da pr
 Diante destas limitações e das possibilidades observadas para expansão da ferramenta, é possível destacar algumas oportunidades de trabalhos futuros:
 \begin{itemize}
     \item Desenvolvimento de scripts de coleta para outros municípios, permitindo que a ferramenta seja utilizada em outros municípios que disponibilizem seus diários oficiais em formato PDF com texto extraível.
-    \item Desenvolvimento de um módulo de coleta com reconhecimento óptico de caracteres (OCR), permitindo que a ferramenta seja utilizada em municípios que disponibilizem seus diários oficiais em formato sem texto extraível, como imagens ou PDFs digitalizados.
+    \item Desenvolvimento de um módulo de coleta com reconhecimento óptico de caracteres (OCR)\acused{OCR}, permitindo que a ferramenta seja utilizada em municípios que disponibilizem seus diários oficiais em formato sem texto extraível, como imagens ou PDFs digitalizados.
     \item Ordenar os resultados de busca por relevância, utilizando técnicas de recuperação de informação, sendo possível adotar por exemplo a função \textit{bm25()} disponível no próprio FTS5 do SQLite.
     \item Adoção de um tokenizador mais avançado, que possua radicalização (\textit{stemming}) para a língua portuguesa, permitindo por exemplo a busca por ``nomeação'' que retorne também resultados com a palavra ``nomeado'' ou ``nomeações''.
     \item Implementação de monitoramento e alertas de falha no processo de coleta.
