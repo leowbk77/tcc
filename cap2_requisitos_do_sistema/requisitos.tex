@@ -15,7 +15,7 @@ O escopo do sistema se delimita à busca textual em documentos de diários ofici
 
 A arquitetura é concebida de forma modular. Os módulos de coleta e indexação, backend e frontend operam de maneira independente, possuindo responsabilidades distintas e se comunicam por meio de interfaces bem definidas.
 
-O módulo de scraping e indexação pode trabalhar de forma a receber como entrada comandos para realizar o download (através do site da prefeitura) e indexação de documentos de uma cidade e mês específicos ou indexar documentos já presentes no sistema de arquivos.
+O módulo de scraping e indexação pode trabalhar de forma a receber como entrada comandos para realizar o download dos DOMs em formato PDF do site da prefeitura ou indexar documentos já presentes no sistema de arquivos.
 
 Já a API REST do módulo de backend fica responsável por receber as consultas textuais e filtragens, que então serão realizadas no banco de dados indexado e retornará os resultados obtidos. O módulo de frontend ficará responsável por fornecer ao usuário uma interface visual que lhe permita realizar as consultas e filtragens, além de permitir a pré-visualização e seleção dos documentos recuperados.
 
@@ -34,24 +34,25 @@ Jornalistas e pesquisadores utilizam diários oficiais como fontes de informaç�
 Este grupo de usuários pode precisar analisar um grande volume de documentos, além de encontrar termos específicos, nomes, empresas ou processos administrativos. O que acaba sendo dificultado em casos em que a busca e filtragem de documentos não é possível.
 
 \subsubsection{Servidores Públicos e Profissionais do Direito}
-Esses usuários tem maior familiaridade com documentos oficiais, normalmente fazendo o acesso a estes documentos para acompanhamento de processos administrativos, prazos e atos normativos. A falta de mecanismos para busca textual também dificulta que eles possam encontrar informação que seja relevante em suas consultas.
+Esses usuários tem maior familiaridade com documentos oficiais, normalmente fazendo o acesso a estes documentos para acompanhamento de processos administrativos, prazos e atos normativos. A falta de mecanismos para busca textual também dificulta que eles possam encontrar informações relevantes de forma ágil suas consultas.
 
 \section{Estudo de Viabilidade do Sistema}
 
-Por se tratar de basicamente uma interface web de busca, a viabilidade de desenvolvimento se mostra bastante facilitada com o uso de ferramentas modernas.
+Por se tratar, essencialmente, de uma aplicação web voltada à realização de buscas textuais, o desenvolvimento do sistema apresenta viabilidade técnica favorável, especialmente em razão da disponibilidade de ferramentas e tecnologias modernas que simplificam sua implementação.
 
-É necessário um servidor web para a disponibilização do site e da API backend, além de espaço de armazenamento para o banco de dados SQLite que guarda os dados dos arquivos indexados. A execução do script de indexação pode ser feita manualmente ou por algum recurso de agendamento automatizado.
+Para sua execução, é necessário dispor de um servidor web responsável pela hospedagem do site e da API de backend, além de espaço de armazenamento para o banco de dados SQLite, utilizado para armazenar as informações dos documentos indexados. O processo de indexação pode ser executado manualmente ou por meio de mecanismos de agendamento automatizado, permitindo a atualização periódica da base de dados.
 
-Pensando no uso em um cenário real, o módulo de scraping passa a funcionar apenas como módulo de indexação, já que uma prefeitura que fizesse o uso da ferramenta já teria o acesso aos documentos que só precisariam passar pela indexação no banco de dados para serem disponibilizados para busca textual.
+Em um cenário de utilização real, por exemplo, por uma prefeitura, o módulo de scraping poderia ser utilizado exclusivamente como um módulo de indexação. Isso porque a própria administração municipal já teria acesso aos documentos dos Diários Oficiais, dispensando a necessidade de obtê-los por meio de mecanismos de coleta automatizada. Nesse caso, os documentos seriam submetidos diretamente ao processo de indexação no banco de dados, tornando seu conteúdo disponível para consultas textuais.
 
 %<O estudo de Viabilidade deve fornece uma descrição da viabilidade do sistema definindo os principais benefícios e definições de custo e prazo para desenvolvimento do sistema.>
 
 \subsection{Benefícios Esperados}
-O sistema permite que diferentes prefeituras possam utilizar a ferramenta para disponibilizar aos usuários uma interface amigável e mais organizada para que possam realizar buscas textuais e filtragens dentro dos DOM`s disponibilizados. Destacando a redução de tempo necessário para localizar informações nos documentos e a melhoria de transparência de informação pública .
+
+Entre os principais benefícios esperados, destacam-se a redução do tempo necessário para localizar informações nos documentos e a ampliação do acesso à informação pública, contribuindo  para o fortalecimento da transparência na administração pública.
 
 \subsection{Custos do Sistema}
 % <Esta seção deve conter um estudo de estimativas dos custos do sistema podendo ser utilziado Pontos de Função ou Pontos por Casos de Uso (Use case Points) para os RFs do sistema. Deverá ser apresentado no final as estimativas de orçamento para o projeto.>
-As tabelas \ref{tab:custos_software} e \ref{tab:custos_infra} apresentam estimativas preliminares de orçamento para o projeto:
+As tabelas \ref{tab:custos_software} e \ref{tab:custos_infra} apresentam estimativas preliminares de orçamento para o projeto, para os módulos desenvolvidos não há custo de aquisição de software, o custo depende da infraestrutura escolhida para a hospedagem da aplicação.
 
 \begin{table}[H]
     \centering
@@ -86,7 +87,7 @@ As tabelas \ref{tab:custos_software} e \ref{tab:custos_infra} apresentam estimat
 
 \subsection{Cronograma de Desenvolvimento}
 % <Deve-se elaborar o cronograma detalhado do sistema, que contempla todas as tarefas descritas e os recursos alocados para cada tarefa, com datas para início e término de cada atividade. A seqüência das tarefas e a divisão entre os recursos devem ser realizadas de acordo com o processo de desenvolvimento de software escolhido para o desenvolvimento do sistema.>
-O cronograma geral de desenvolvimento dos módulos do sistema pode ser visualizado na figura \ref{fig:cronograma_desenvolvimento}:
+O cronograma geral de desenvolvimento dos módulos do sistema é apresentado na figura \ref{fig:cronograma_desenvolvimento}:
 
 \begin{figure}[htbp]
     \centering
@@ -96,11 +97,13 @@ O cronograma geral de desenvolvimento dos módulos do sistema pode ser visualiza
     \fonte{O autor (2026).}
 \end{figure}
 
-A ideia do cronograma de desenvolvimento foi seguir a divisão de módulos do sistema, como o módulo de scraping e indexação precisa funcionar antes do processo de busca, o desenvolvimento partiu dele. Este módulo exigiu mais tempo de desenvolvimento pois foi necessário um período de entendimento de como a ferramenta deveria operar e quais ferramentas e/ou bibliotecas poderiam ser utilizadas para atingir o objetivo de obter e indexar os documentos de forma satisfatória. Além do tempo adicional para adaptar a ferramenta a realizar o scraping especificamente ao site da prefeitura de Uberlândia, que foi usado como base para a construção da ferramenta. A base para o desenvolvimento do sistema de busca foi construída no primeiro módulo, o que facilitou o desenvolvimento dos módulos seguintes, já que eles funcionam como consumidores do trabalho realizado pelo primeiro módulo e possuem baixa complexidade, tanto na API quanto no módulo de frontend, estes exigiram menor tempo de desenvolvimento.
+O cronograma foi baseado na divisão de módulos do sistema. Como a busca depende dos documentos já coletados e indexados, o desenvolvimento começou pelo módulo de \textit{scraping} e indexação. Esse foi o módulo que exigiu mais tempo, por duas razões. A primeira é a necessidade de um período de estudo para definir como o módulo deveria operar e quais bibliotecas permitiriam obter e indexar os documentos de forma satisfatória. A segunda foi a adaptação do \textit{scraper} à estrutura do portal da Prefeitura de Uberlândia, utilizado como base para a construção da ferramenta.
+
+Por outro lado, a base de dados produzida por esse módulo simplificou o desenvolvimento dos demais. A \ac{API} e a interface web atuam apenas como consumidoras dos dados indexados e têm menor complexidade, por isso exigiram menos tempo de desenvolvimento.
 
 \section{Requisitos funcionais - RF}
 \acused{RF}
-Nesta seção são apresentados os requisitos funcionais levantados para o sistema de busca em diários oficiais municipais. A especificação dos requisitos organiza as capacidades esperadas do sistema e serve como referência para orientar o desenvolvimento e avaliar a conformidade do sistema com as necessidades identificadas \cite{Sommerville2016}, no caso do sistema proposto, foram levantados 10 requisitos funcionais e 8 requisitos não funcionais que são descritos a seguir.
+Nesta seção são apresentados os requisitos funcionais levantados para o sistema de busca em diários oficiais municipais. A especificação dos requisitos organiza as capacidades esperadas do sistema e serve como referência para orientar o desenvolvimento e avaliar a conformidade do sistema com as necessidades identificadas \cite{Sommerville2016}. No sistema proposto, foram levantados 10 requisitos funcionais e 8 requisitos não funcionais que são descritos a seguir.
 
 %<Nesta seção, apresente todos os requisitos funcionais, ou casos de uso, do sistema. Em sistemas grandes é comum haver muitos casos de uso e, para facilitar a visualização deste documento, você pode agrupá-los em subseções de casos de uso correlacionados. Os nomes das subseções devem ser únicos e pequenos (3 palavras no máximo) e podem ser formados por palavras, números e/ou abreviações. 
 %Cada um dos casos de uso deve ser descrito em um bloco específico, seguindo o modelo descrito abaixo. O identificador do bloco deve conter o número do caso de uso (por exemplo, [RF001]) e o seu nome. Se os casos de uso forem agrupados em subseções específicas, a numeração deles deve ser reiniciada a cada subseção (dentro de uma mesma subseção, todo caso de uso deve ter um número de identificação único).
@@ -138,7 +141,27 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré condições:} O site da prefeitura deve estar acessível e/ou o diretório contendo os arquivos para indexação.
    \item \textbf{Saídas e pós condições:} Base de dados atualizada.
-   \item \textbf{Fluxo de eventos principal}
+   \item \textbf{Fluxo de eventos principal:}
+   \begin{enumerate}
+        \item O caso de uso inicia quando o agendador do servidor, ou o administrador, executa o módulo de \textit{scraping} com a opção de \textit{download}, informando a cidade, o ano e o mês desejados.
+        \item O sistema valida o ano e o mês informados.
+        \item O sistema monta o endereço da página de listagem dos diários do mês no portal da prefeitura.
+        \item O sistema obtém a página e extrai o nome e a data de cada edição listada.
+        \item O sistema repete o passo anterior para as páginas seguintes da listagem, até que não haja próxima página.
+        \item O sistema gera os \textit{links} dos arquivos PDF a partir dos nomes das edições obtidas.
+        \item Para cada \textit{link}, o sistema realiza o \textit{download} e verifica se o conteúdo recebido é um arquivo PDF.
+        \item O sistema salva o arquivo no diretório de \textit{downloads} e o encaminha para o registro dos metadados e a indexação (RF004, RF002 e RF003).
+    \end{enumerate}
+   \item \textbf{Fluxos secundários:} (alternativos e de exceção)
+    \begin{enumerate}
+        \item Caso o ano ou o mês estejam ausentes ou sejam inválidos, o sistema registra o erro no \textit{log} e encerra a execução sem realizar a coleta.
+        \item Caso a cidade informada não possua \textit{scraper} implementado, o sistema registra o erro no \textit{log} e encerra a execução.
+        \item Caso o arquivo já exista no diretório local, o sistema não o grava novamente e segue para a indexação.
+        \item Caso o conteúdo recebido não seja um PDF (\textit{link} quebrado), o sistema reconstrói o endereço da página da edição, procura nela o redirecionamento para o arquivo e tenta um novo \textit{download}. Se o \textit{link} não for recuperado, o erro é registrado no \textit{log} e o sistema segue para o próximo documento.
+        \item Caso a requisição retorne código diferente de 200 ou o portal esteja inacessível, o sistema registra a falha no \textit{log}.
+        \item Indexação local: o administrador executa o módulo com a opção de arquivo local, informando o caminho do arquivo, a cidade, o endereço base de acesso e a data da edição. O sistema verifica se o arquivo possui extensão PDF e o encaminha diretamente para a indexação, sem realizar \textit{download}. Caso o arquivo não seja um PDF, a indexação não é realizada.
+    \end{enumerate}
+   
     %<Descreva aqui o fluxo de eventos principal que ocorre durante a execução do caso de uso.>
     %\begin{enumerate}
     %    \item O caso de uso inicia quando o ator fulano solicita o serviço
@@ -160,19 +183,19 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré condições:} Documentos devem estar acessíveis para leitura e estruturados de forma que possibilite a extração textual.
    \item \textbf{Saídas e pós condições:} Base de dados atualizada.
-   \item \textbf{Fluxo de eventos principal}
-    %<Descreva aqui o fluxo de eventos principal que ocorre durante a execução do caso de uso.>
-    %\begin{enumerate}
-    %    \item O caso de uso inicia quando o ator fulano solicita o serviço
-    %    \item Clicar em ...
-    %    \item ....
-    %\end{enumerate}
-   \item \textbf{Fluxos secundários} (alternativos e de exceção)
-    %\begin{enumerate}
-    %    \item Caso ocorra isto 
-    %    \item Fazer aquilo ...
-    %    \item ....
-    %\end{enumerate}
+   \item \textbf{Fluxo de eventos principal:}
+   \begin{enumerate}
+        \item O caso de uso inicia quando um documento PDF é salvo e registrado na base de dados (RF001 e RF004).
+        \item O sistema abre o arquivo com a biblioteca pypdf.
+        \item Para cada página do documento, o sistema extrai o conteúdo textual.
+        \item O sistema encaminha o texto extraído, junto com o número da página, para a indexação (RF003).
+    \end{enumerate}
+   \item \textbf{Fluxos secundários:} (alternativos e de exceção)
+    \begin{enumerate}
+        \item Caso ocorra erro na extração de uma página, como em páginas digitalizadas muito grandes, o sistema registra o erro no \textit{log}, ignora a página e continua a extração das demais.
+        \item Caso a página seja composta apenas por imagem, nenhum texto é extraído e o seu conteúdo não poderá ser encontrado pela busca.
+        \item Caso o arquivo esteja corrompido ou não possa ser lido, o erro é registrado no \textit{log} e o documento não é indexado.
+    \end{enumerate}
  \end{itemize}
  
 \subsubsection{[RF003] Indexar o conteúdo textual}
@@ -182,19 +205,18 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré condições:} O conteúdo textual do documento deve ser obtido.
    \item \textbf{Saídas e pós condições:} Base de dados atualizada.
-   \item \textbf{Fluxo de eventos principal}
-    %<Descreva aqui o fluxo de eventos principal que ocorre durante a execução do caso de uso.>
-    %\begin{enumerate}
-    %    \item O caso de uso inicia quando o ator fulano solicita o serviço
-    %    \item Clicar em ...
-    %    \item ....
-    %\end{enumerate}
-   \item \textbf{Fluxos secundários} (alternativos e de exceção)
-    %\begin{enumerate}
-    %    \item Caso ocorra isto 
-    %    \item Fazer aquilo ...
-    %    \item ....
-    %\end{enumerate}
+   \item \textbf{Fluxo de eventos principal:}
+   \begin{enumerate}
+        \item O caso de uso inicia quando o sistema recebe o identificador do documento, o número da página e o texto extraído (RF002).
+        \item O sistema insere esses dados na tabela virtual \texttt{docs\_fts}.
+        \item O SQLite, por meio do módulo FTS5, tokeniza o texto preservando os acentos e atualiza o índice de busca.
+        \item O sistema confirma a transação na base de dados.
+    \end{enumerate}
+   \item \textbf{Fluxos secundários:} (alternativos e de exceção)
+    \begin{enumerate}
+        \item Caso a base de dados da cidade ainda não exista, o administrador deve executar o módulo com a opção de inicialização, que cria o arquivo da base e as tabelas \texttt{docs} e \texttt{docs\_fts}.
+        \item Caso ocorra erro na inserção de uma página, o sistema registra o erro no \textit{log} e continua com as páginas seguintes.
+    \end{enumerate}
  \end{itemize}
 
 \subsubsection{[RF004] Armazenar metadados dos documentos}
@@ -204,19 +226,18 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré condições:} O nome e data do documento devem ser obtidos.
    \item \textbf{Saídas e pós condições:} Base de dados atualizada.
-   \item \textbf{Fluxo de eventos principal}
-    %<Descreva aqui o fluxo de eventos principal que ocorre durante a execução do caso de uso.>
-    %\begin{enumerate}
-    %    \item O caso de uso inicia quando o ator fulano solicita o serviço
-    %    \item Clicar em ...
-    %    \item ....
-    %\end{enumerate}
-   \item \textbf{Fluxos secundários} (alternativos e de exceção)
-    %\begin{enumerate}
-    %    \item Caso ocorra isto 
-    %    \item Fazer aquilo ...
-    %    \item ....
-    %\end{enumerate}
+   \item \textbf{Fluxo de eventos principal:}
+   \begin{enumerate}
+        \item O caso de uso inicia após o \textit{download} de um documento (RF001).
+        \item O sistema obtém o nome da edição a partir do \textit{link} do arquivo e a data a partir da listagem do portal.
+        \item O sistema insere na tabela \texttt{docs} o nome da edição, o endereço de origem do arquivo e a data da edição.
+        \item O sistema retorna o identificador gerado, utilizado para associar as páginas indexadas ao documento (RF003).
+    \end{enumerate}
+   \item \textbf{Fluxos secundários:} (alternativos e de exceção)
+    \begin{enumerate}
+        \item Caso o documento já esteja registrado na base, o sistema registra o ocorrido no \textit{log} e não o insere nem o indexa novamente, evitando duplicidade.
+        \item Caso o \textit{link} do arquivo tenha sido recuperado (RF001, fluxo secundário 4), o sistema armazena o \textit{link} recuperado como endereço de origem.
+    \end{enumerate}
  \end{itemize}
 
 \subsubsection{[RF005] Disponibilizar API de consulta}
@@ -226,19 +247,19 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré condições:} A base de dados indexada deve estar acessível.
    \item \textbf{Saídas e pós condições:} Serviço de consulta disponível.
-   \item \textbf{Fluxo de eventos principal}
-    %<Descreva aqui o fluxo de eventos principal que ocorre durante a execução do caso de uso.>
-    %\begin{enumerate}
-    %    \item O caso de uso inicia quando o ator fulano solicita o serviço
-    %    \item Clicar em ...
-    %    \item ....
-    %\end{enumerate}
-   \item \textbf{Fluxos secundários} (alternativos e de exceção)
-    %\begin{enumerate}
-    %    \item Caso ocorra isto 
-    %    \item Fazer aquilo ...
-    %    \item ....
-    %\end{enumerate}
+   \item \textbf{Fluxo de eventos principal:}
+   \begin{enumerate}
+        \item O caso de uso inicia quando um cliente envia uma requisição \ac{HTTP} GET a um dos \textit{endpoints} da \ac{API}.
+        \item A \ac{API} identifica a cidade informada e obtém, na configuração, a \textit{string} de conexão da base de dados correspondente.
+        \item A requisição é encaminhada à camada de serviço, que aciona o repositório para executar a consulta parametrizada na base SQLite.
+        \item A \ac{API} retorna os dados em formato \ac{JSON}, com código de status 200.
+    \end{enumerate}
+   \item \textbf{Fluxos secundários:} (alternativos e de exceção)
+    \begin{enumerate}
+        \item Caso a cidade informada não esteja configurada, a \ac{API} retorna o código 400 com a mensagem de cidade inválida.
+        \item Caso a base consultada não possua registros, os \textit{endpoints} de último diário e de \textit{status} da indexação retornam o código 404.
+        \item Caso um parâmetro obrigatório esteja ausente ou mal formatado, a \ac{API} retorna o código 400.
+    \end{enumerate}
  \end{itemize}
 
 \subsubsection{[RF006] Realizar busca textual}
@@ -248,19 +269,20 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré condições:} A base de dados indexada deve estar acessível e as requisições devem estar corretamente formatadas.
    \item \textbf{Saídas e pós condições:} Listagem de documentos que correspondem a busca realizada.
-   \item \textbf{Fluxo de eventos principal}
-    %<Descreva aqui o fluxo de eventos principal que ocorre durante a execução do caso de uso.>
-    %\begin{enumerate}
-    %    \item O caso de uso inicia quando o ator fulano solicita o serviço
-    %    \item Clicar em ...
-    %    \item ....
-    %\end{enumerate}
-   \item \textbf{Fluxos secundários} (alternativos e de exceção)
-    %\begin{enumerate}
-    %    \item Caso ocorra isto 
-    %    \item Fazer aquilo ...
-    %    \item ....
-    %\end{enumerate}
+   \item \textbf{Fluxo de eventos principal:}
+   \begin{enumerate}
+        \item O caso de uso inicia quando a \ac{API} recebe uma requisição de busca contendo os termos, a cidade e, opcionalmente, o limite de documentos por página (padrão de 10).
+        \item O sistema delimita os termos entre aspas, de modo que a busca considere a expressão exata.
+        \item O sistema consulta os identificadores dos documentos cujo conteúdo corresponde aos termos, ordenados do mais recente para o mais antigo.
+        \item O sistema obtém, para cada documento encontrado, as páginas que contêm os termos pesquisados.
+        \item O sistema retorna a lista de documentos com seus metadados e páginas, as informações para a paginação e o indicador de existência de mais resultados.
+    \end{enumerate}
+   \item \textbf{Fluxos secundários:} (alternativos e de exceção)
+    \begin{enumerate}
+        \item Para obter a próxima página de resultados, o cliente reenvia a requisição com o identificador e a data do último documento recebido, e o sistema retorna os documentos seguintes.
+        \item Caso nenhum documento corresponda aos termos, o sistema retorna uma lista vazia.
+        \item Caso a cidade informada seja inválida, a \ac{API} retorna o código 400.
+    \end{enumerate}
  \end{itemize}
 
  \subsubsection{[RF007] Filtrar resultados de busca}
@@ -270,19 +292,20 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré condições:} A base de dados indexada deve estar acessível e as requisições devem estar corretamente formatadas.
    \item \textbf{Saídas e pós condições:} Listagem de documentos que correspondem a filtragem realizada.
-   \item \textbf{Fluxo de eventos principal}
-    %<Descreva aqui o fluxo de eventos principal que ocorre durante a execução do caso de uso.>
-    %\begin{enumerate}
-    %    \item O caso de uso inicia quando o ator fulano solicita o serviço
-    %    \item Clicar em ...
-    %    \item ....
-    %\end{enumerate}
-   \item \textbf{Fluxos secundários} (alternativos e de exceção)
-    %\begin{enumerate}
-    %    \item Caso ocorra isto 
-    %    \item Fazer aquilo ...
-    %    \item ....
-    %\end{enumerate}
+   \item \textbf{Fluxo de eventos principal:}
+   \begin{enumerate}
+        \item O caso de uso inicia quando a \ac{API} recebe uma requisição de busca contendo data inicial, data final e/ou edição, acompanhadas ou não de termos de busca.
+        \item Caso sejam informadas data inicial e data final, o sistema restringe a busca aos documentos publicados no período.
+        \item Caso seja informada apenas a data inicial, o sistema restringe a busca aos documentos publicados nessa data.
+        \item Caso seja informada a edição, o sistema seleciona os documentos cujo nome da edição contém o valor informado.
+        \item O sistema combina os filtros com os termos de busca, quando houver, e retorna os resultados da mesma forma descrita no RF006.
+    \end{enumerate}
+   \item \textbf{Fluxos secundários:} (alternativos e de exceção)
+    \begin{enumerate}
+        \item Caso apenas filtros sejam informados, sem termos de busca, o sistema retorna os documentos que atendem aos filtros, com a primeira página de cada um.
+        \item Caso nenhum documento atenda aos filtros, o sistema retorna uma lista vazia.
+        \item Caso alguma data esteja em formato inválido, a \ac{API} retorna o código 400.
+    \end{enumerate}
  \end{itemize}
 
  \subsubsection{[RF008] Exibir resultados da busca}
@@ -292,19 +315,20 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré condições:} A API de busca deve estar acessível.
    \item \textbf{Saídas e pós condições:} Listagem visual de documentos que correspondem a filtragem realizada.
-   \item \textbf{Fluxo de eventos principal}
-    %<Descreva aqui o fluxo de eventos principal que ocorre durante a execução do caso de uso.>
-    %\begin{enumerate}
-    %    \item O caso de uso inicia quando o ator fulano solicita o serviço
-    %    \item Clicar em ...
-    %    \item ....
-    %\end{enumerate}
-   \item \textbf{Fluxos secundários} (alternativos e de exceção)
-    %\begin{enumerate}
-    %    \item Caso ocorra isto 
-    %    \item Fazer aquilo ...
-    %    \item ....
-    %\end{enumerate}
+   \item \textbf{Fluxo de eventos principal:}
+   \begin{enumerate}
+        \item O caso de uso inicia quando o usuário informa termos de busca, edição e/ou datas no calendário e aciona o botão ``Buscar''.
+        \item A interface envia a requisição à \ac{API} (RF006 e RF007) e exibe a mensagem ``Buscando documentos...''.
+        \item A interface exibe a quantidade de itens e a lista de documentos encontrados em cartões, cada um com o número da edição, a data de publicação e o botão ``Visualizar''.
+        \item O usuário pode navegar entre as páginas de resultados pelos botões ``Anterior'' e ``Próxima''.
+    \end{enumerate}
+   \item \textbf{Fluxos secundários:} (alternativos e de exceção)
+    \begin{enumerate}
+        \item Caso nenhum critério de busca seja informado, a requisição não é enviada.
+        \item Caso nenhum documento seja encontrado, a interface exibe a mensagem ``Nenhum documento encontrado.''.
+        \item Caso ocorra falha na comunicação com a \ac{API}, a interface exibe a mensagem ``Erro ao buscar documentos. Verifique sua conexão e tente novamente.''.
+        \item Caso não existam mais resultados, o botão ``Próxima'' é desabilitado.
+    \end{enumerate}
  \end{itemize}
 
   \subsubsection{[RF009] Exibir contexto do resultado}
@@ -314,19 +338,18 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Prioridade:} Importante
    \item \textbf{Entradas e pré condições:} A API de busca deve estar acessível.
    \item \textbf{Saídas e pós condições:} Listagem textual de conteúdos de documentos que correspondem a busca realizada.
-   \item \textbf{Fluxo de eventos principal}
-    %<Descreva aqui o fluxo de eventos principal que ocorre durante a execução do caso de uso.>
-    %\begin{enumerate}
-    %    \item O caso de uso inicia quando o ator fulano solicita o serviço
-    %    \item Clicar em ...
-    %    \item ....
-    %\end{enumerate}
-   \item \textbf{Fluxos secundários} (alternativos e de exceção)
-    %\begin{enumerate}
-    %    \item Caso ocorra isto 
-    %    \item Fazer aquilo ...
-    %    \item ....
-    %\end{enumerate}
+   \item \textbf{Fluxo de eventos principal:}
+   \begin{enumerate}
+        \item O caso de uso inicia quando a interface recebe os resultados de uma busca (RF008).
+        \item Para cada documento, a interface exibe um trecho da página em que o termo foi encontrado, com a indicação do número da página.
+        \item O trecho é recortado em torno da primeira ocorrência do termo, com reticências indicando a continuação do texto, e o termo pesquisado é destacado.
+        \item Caso o termo ocorra em mais de uma página, a interface exibe botões para alternar a prévia entre até três páginas e indica a quantidade de páginas adicionais com ocorrências.
+    \end{enumerate}
+   \item \textbf{Fluxos secundários:} (alternativos e de exceção)
+    \begin{enumerate}
+        \item Caso a busca seja realizada apenas com filtros, sem termos, a interface exibe o início da primeira página do documento, sem destaque.
+        \item Caso o termo não seja localizado no texto devido a quebras de linha geradas na extração, a interface tenta localizá-lo desconsiderando as quebras. Se ainda assim não for encontrado, exibe o início da página.
+    \end{enumerate}
  \end{itemize}
 
 \subsubsection{[RF010] Permitir acesso ao documento original}
@@ -336,19 +359,16 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré condições:} Os documentos devem estar disponíveis no serviço de hospedagem.
    \item \textbf{Saídas e pós condições:} Acesso aos documentos recuperados pela busca
-   \item \textbf{Fluxo de eventos principal}
-    %<Descreva aqui o fluxo de eventos principal que ocorre durante a execução do caso de uso.>
-    %\begin{enumerate}
-    %    \item O caso de uso inicia quando o ator fulano solicita o serviço
-    %    \item Clicar em ...
-    %    \item ....
-    %\end{enumerate}
-   \item \textbf{Fluxos secundários} (alternativos e de exceção)
-    %\begin{enumerate}
-    %    \item Caso ocorra isto 
-    %    \item Fazer aquilo ...
-    %    \item ....
-    %\end{enumerate}
+   \item \textbf{Fluxo de eventos principal:}
+   \begin{enumerate}
+        \item O caso de uso inicia quando o usuário aciona o botão ``Visualizar'' em um resultado da busca ou no diário mais recente exibido na página inicial.
+        \item A interface direciona o navegador para o endereço de origem do documento, armazenado na indexação (RF004).
+        \item O documento PDF original é exibido pelo navegador.
+    \end{enumerate}
+   \item \textbf{Fluxos secundários:} (alternativos e de exceção)
+    \begin{enumerate}
+        \item Caso o documento tenha sido removido ou o portal da prefeitura esteja indisponível, o navegador exibe o erro retornado pelo portal, pois o sistema não disponibiliza cópia própria dos arquivos.
+    \end{enumerate}
  \end{itemize}
 
 \section{Requisitos Não Funcionais - RNF}
@@ -357,66 +377,82 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
 %Os requisitos não funcionais devem ser identificados com um identificador único, da mesma maneira que os requisitos funcionais (casos de uso). Inicie a numeração com o identificador NF001 e prossiga incrementando os números a medida que forem surgindo novos requisitos não funcionais. Reinicie a numeração em cada subseção. Forneça também um nome para o requisito, como foi feito para os requisitos funcionais.
 %Descreva o requisito, assinale a sua prioridade e, em seguida, caso o requisito esteja relacionado a um caso de uso ou a um grupo de casos de uso específicos, utilize o campo “Caso(s) de uso associado(s):” para identificar o(s) caso(s) de uso correspondente(s). Se for um requisito não funcional do sistema como um todo, esse campo não precisa ser utilizado.>
 
-\subsection{[RNF001] Desempenho}
- \begin{itemize}
-    \item \textbf{Descrição:} O sistema deve retornar os resultados das consultas em tempo adequado, permitindo buscas eficientes mesmo com grande quantidade de documentos indexados.
-    \item \textbf{Prioridade:} Importante.
-    \item \textbf{Caso(s) de uso associado(s):} RF006, RF008
-\end{itemize}
+\subsection{Usabilidade}
+Esta seção descreve os requisitos não funcionais associados à facilidade de uso da interface com o usuário.
 
-\subsection{[RNF002] Usabilidade}
- \begin{itemize}
+\subsubsection{[RNF001] Interface simples e intuitiva}
+\begin{itemize}
     \item \textbf{Descrição:} A interface web deve ser simples e intuitiva, permitindo que usuários realizem buscas sem necessidade de treinamento prévio.
     \item \textbf{Prioridade:} Importante.
-    \item \textbf{Caso(s) de uso associado(s):} RF006, RF008, RF009, RF010
+    \item \textbf{Caso(s) de uso associado(s):} RF006, RF008, RF009, RF010.
 \end{itemize}
 
+\subsection{Confiabilidade}
+Esta seção descreve os requisitos não funcionais associados à frequência e à severidade de falhas do sistema, à capacidade de recuperação dessas falhas e à corretude dos dados.
 
-\subsection{[RNF003] Escalabilidade}
+\subsubsection{[RNF002] Disponibilidade}
 \begin{itemize}
-    \item \textbf{Descrição:} A arquitetura do sistema deve permitir a expansão para indexar documentos de outras prefeituras ou fontes de Diários Oficiais.
-    \item \textbf{Prioridade:} Desejável.
-    \item \textbf{Caso(s) de uso associado(s):} RF001, RF003, RF004, RF005
-\end{itemize}
-
-
-\subsection{[RNF004] Manutenabilidade}
-\begin{itemize}
-    \item \textbf{Descrição:} O sistema deve possuir uma arquitetura modular que facilite manutenção, atualização e inclusão de novas funcionalidades.
-    \item \textbf{Prioridade:} Desejável.
-    \item \textbf{Caso(s) de uso associado(s):}
-\end{itemize}
-
-\subsection{[RNF005] Disponibilidade}
-\begin{itemize}
-    \item \textbf{Descrição:} A API e a interface web devem estar disponíveis para acesso sempre que o sistema estiver em operação.
+    \item \textbf{Descrição:} A \ac{API} e a interface web devem permanecer acessíveis de forma contínua, sem depender de intervenção manual para retomar o funcionamento após falhas ou reinicializações do servidor. A execução da coleta e da indexação de novos documentos não deve interromper o acesso dos usuários às buscas.
     \item \textbf{Prioridade:} Essencial.
-    \item \textbf{Caso(s) de uso associado(s):} RF005, RF006, RF007, RF008, RF009, RF010
+    \item \textbf{Caso(s) de uso associado(s):} RF005, RF006, RF007, RF008, RF009, RF010.
 \end{itemize}
 
-\subsubsection{[RNF006] Compatibilidade}
+\subsubsection{[RNF003] Integridade dos dados}
 \begin{itemize}
-    \item \textbf{Descrição:} A aplicação web deve ser compatível com os principais navegadores modernos. 
-    \item \textbf{Prioridade:} Essencial
-    \item \textbf{Caso(s) de uso associado(s):} RF008, RF009, RF010
+    \item \textbf{Descrição:} O sistema deve garantir a integridade dos dados armazenados no banco de dados, evitando o registro duplicado de documentos e mantendo a associação entre cada documento e suas páginas indexadas.
+    \item \textbf{Prioridade:} Essencial.
+    \item \textbf{Caso(s) de uso associado(s):} RF003, RF004.
 \end{itemize}
+
+\subsection{Desempenho}
+Esta seção descreve os requisitos não funcionais associados à eficiência, ao uso de recursos e ao tempo de resposta do sistema.
+
+\subsubsection{[RNF004] Tempo de resposta das consultas}
+\begin{itemize}
+    \item \textbf{Descrição:} O sistema deve retornar os resultados das consultas em tempo adequado, permitindo buscas eficientes mesmo com grande quantidade de documentos indexados.
+    \item \textbf{Prioridade:} Importante.
+    \item \textbf{Caso(s) de uso associado(s):} RF006, RF007, RF008.
+\end{itemize}
+
+\subsection{Manutenibilidade}
+Esta seção descreve os requisitos não funcionais associados à facilidade de manutenção, evolução e extensão do sistema.
+
+\subsubsection{[RNF005] Arquitetura modular}
+\begin{itemize}
+    \item \textbf{Descrição:} O sistema deve possuir uma arquitetura modular que facilite a manutenção, a atualização e a inclusão de novas funcionalidades.
+    \item \textbf{Prioridade:} Desejável.
+\end{itemize}
+
+\subsubsection{[RNF006] Extensão para outros municípios}
+\begin{itemize}
+    \item \textbf{Descrição:} A arquitetura do sistema deve permitir a expansão para indexar documentos de outras prefeituras ou fontes de diários oficiais.
+    \item \textbf{Prioridade:} Desejável.
+    \item \textbf{Caso(s) de uso associado(s):} RF001, RF003, RF004, RF005.
+\end{itemize}
+
+\subsection{Distribuição}
+Esta seção descreve os requisitos não funcionais associados à distribuição e à execução da versão executável do sistema.
 
 \subsubsection{[RNF007] Portabilidade}
 \begin{itemize}
     \item \textbf{Descrição:} O sistema deve ser capaz de ser executado em diferentes ambientes computacionais compatíveis com as tecnologias utilizadas.
     \item \textbf{Prioridade:} Importante.
-    \item \textbf{Caso(s) de uso associado(s):} RF010
 \end{itemize}
 
-\subsubsection{[RNF008] Confiabilidade}
+\subsection{Hardware e software}
+Esta seção descreve os requisitos não funcionais associados ao \textit{hardware} e ao \textit{software} utilizados para executar o sistema.
+
+\subsubsection{[RNF008] Compatibilidade com navegadores}
 \begin{itemize}
-    \item \textbf{Descrição:} O sistema deve garantir a integridade dos dados armazenados no banco de dados.
+    \item \textbf{Descrição:} A aplicação web deve ser compatível com os principais navegadores modernos.
     \item \textbf{Prioridade:} Essencial.
-    \item \textbf{Caso(s) de uso associado(s):} RF010
+    \item \textbf{Caso(s) de uso associado(s):} RF008, RF009, RF010.
 \end{itemize}
 
 \section{Protótipos das interfaces com usuários}
-A figura \ref{fig:prototipo_inicial} ilustra um esboço do layout da pagina de buscas, a ideia foi manter todo o conteúdo necessário em somente uma página, com o componente de formulário de pesquisa sendo o elemento central. Além de uma exibição do documento mais recente.
+A figura \ref{fig:prototipo_inicial} ilustra um esboço do layout da pagina de buscas. 
+
+%a ideia foi manter todo o conteúdo necessário em somente uma página, com o componente de formulário de pesquisa sendo o elemento central. Além de uma exibição do documento mais recente.
 
 \begin{figure}[htbp]
     \centering
@@ -426,7 +462,7 @@ A figura \ref{fig:prototipo_inicial} ilustra um esboço do layout da pagina de b
     \fonte{O Autor (2026).}
 \end{figure}
 
-Já a figura \ref{fig:versao_inicial_op} exibe uma captura da tela em estágio de desenvolvimento, a estrutura segue o que foi definido no esboço inicial e serviu como ponto de partida para refinamento final. Neste estágio o sistema já estava operacional para realização de buscas e exibição de resultados, porém sua estrutura visual ainda não estava preparada para ter responsividade para o acesso através de dispositivos móveis. 
+Na figura \ref{fig:versao_inicial_op} é apresentada uma captura da tela em estágio de desenvolvimento. A estrutura da interface seguiu as diretrizes do esboço inicial e serviu como ponto de partida para refinamento final. Neste estágio o sistema já estava operacional para realização de buscas e exibição de resultados, porém sua estrutura visual ainda não estava preparada para ter responsividade para o acesso através de dispositivos móveis. 
 
 \begin{figure}[htbp]
     \centering
@@ -436,7 +472,7 @@ Já a figura \ref{fig:versao_inicial_op} exibe uma captura da tela em estágio d
     \fonte{O Autor (2026).}
 \end{figure}
 
-Por fim, na captura da figura \ref{fig:versao_final} contém o sistema em estágios finais de desenvolvimento, com refinamentos na exibição de resultados e com responsividade melhorada para permitir o acesso da página através de dispositivos móveis.
+Por fim, a captura da figura \ref{fig:versao_final} contém o sistema em estágios finais de desenvolvimento, com refinamentos na exibição de resultados e com responsividade melhorada para permitir o acesso da página através de dispositivos móveis.
 
 \begin{figure}[htbp]
     \centering
