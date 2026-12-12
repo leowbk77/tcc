@@ -5,7 +5,7 @@ Neste capítulo é descrito o levantamento de requisitos do sistema de indexaç�
 \section{Descrição geral do sistema}
 O sistema proposto tem o objetivo de permitir que usuários possam realizar busca em documentos de diários oficiais municipais que são disponibilizados por diferentes prefeituras.
 
-A arquitetura é composta por três camadas principais: coleta e indexação, backend e interface web. O módulo de coleta desenvolvido em python faz o trabalho de scraping no site da prefeitura e realiza a indexação dos dados dos documentos PDF dos diários oficiais obtidos em uma base de dados SQLite que permite busca textual através o mecanismo FTS (\textit{Full-Text Search})\acused{FTS}, que é implementado diretamente no SQLite pelo módulo FTS5 que oferece recursos de indexação e consulta de texto. No caso deste trabalho o tokenizador e o tratamento de palavras no FTS5 foram configurados para melhor refletir a linguagem portuguesa \cite{SQLiteFTS5}.
+A arquitetura é composta por três camadas principais: coleta e indexação, backend e interface web. O módulo de coleta desenvolvido em python faz o trabalho de scraping no site da prefeitura e realiza a indexação dos dados dos documentos PDF dos diários oficiais obtidos em uma base de dados SQLite que permite busca textual por meio do mecanismo FTS (\textit{Full-Text Search})\acused{FTS}, que é implementado diretamente no SQLite pelo módulo FTS5 que oferece recursos de indexação e consulta de texto. No caso deste trabalho o tokenizador e o tratamento de palavras no FTS5 foram configurados para melhor refletir a linguagem portuguesa \cite{SQLiteFTS5}.
 
 A camada backend é composta por uma API REST desenvolvida em .NET, responsável por consultar o banco de dados indexado pela ferramenta de coleta e devolver os resultados de busca. A terceira camada é uma aplicação web desenvolvida em React que atuará como interface de usuário, permitindo a busca e filtragem dos documentos indexados.
 
@@ -19,7 +19,7 @@ O módulo de scraping e indexação pode trabalhar de forma a receber como entra
 
 Já a API REST do módulo de backend fica responsável por receber as consultas textuais e filtragens, que então serão realizadas no banco de dados indexado e retornará os resultados obtidos. O módulo de frontend ficará responsável por fornecer ao usuário uma interface visual que lhe permita realizar as consultas e filtragens, além de permitir a pré-visualização e seleção dos documentos recuperados.
 
-Os sistemas relacionados ao sistema proposto incluem os portais de diários oficiais municipais, como o portal da Prefeitura de Uberlândia (MG) \cite{domsUberlandia}, o portal da Prefeitura de Patos de Minas (MG) \cite{domsPatosDeMinas} e sistemas de empresas privadas que oferecem este tipo de serviço digital para orgãos públicos, como o sistema Swop \cite{Swop}.
+Os sistemas relacionados ao sistema proposto incluem os portais de diários oficiais municipais, como o portal da Prefeitura de Uberlândia (MG) \cite{domsUberlandia}, o portal da Prefeitura de Patos de Minas (MG) \cite{domsPatosDeMinas} e sistemas de empresas privadas que oferecem este tipo de serviço digital para órgãos públicos, como o sistema Swop \cite{Swop}.
 
 \subsection{Descrição dos usuários}
 O sistema desenvolvido é voltado a usuários que necessitam consultar informações publicadas em diários oficiais municipais de forma rápida e organizada. De modo geral, os usuários possuem familiaridade com navegação na web.
@@ -34,7 +34,7 @@ Jornalistas e pesquisadores utilizam diários oficiais como fontes de informaç�
 Este grupo de usuários pode precisar analisar um grande volume de documentos, além de encontrar termos específicos, nomes, empresas ou processos administrativos. O que acaba sendo dificultado em casos em que a busca e filtragem de documentos não é possível.
 
 \subsubsection{Servidores Públicos e Profissionais do Direito}
-Esses usuários tem maior familiaridade com documentos oficiais, normalmente fazendo o acesso a estes documentos para acompanhamento de processos administrativos, prazos e atos normativos. A falta de mecanismos para busca textual também dificulta que eles possam encontrar informações relevantes de forma ágil suas consultas.
+Esses usuários têm maior familiaridade com documentos oficiais, normalmente fazendo o acesso a estes documentos para acompanhamento de processos administrativos, prazos e atos normativos. A falta de mecanismos para busca textual também dificulta que eles possam encontrar informações relevantes de forma ágil suas consultas.
 
 \section{Estudo de Viabilidade do Sistema}
 
@@ -139,8 +139,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Descrição:} O sistema deve ser capaz de acessar o site da prefeitura e realizar o download dos arquivos PDF do Diário Oficial disponíveis.
    \item \textbf{Ator:} Módulo de scraping
    \item \textbf{Prioridade:} Essencial
-   \item \textbf{Entradas e pré condições:} O site da prefeitura deve estar acessível e/ou o diretório contendo os arquivos para indexação.
-   \item \textbf{Saídas e pós condições:} Base de dados atualizada.
+   \item \textbf{Entradas e pré-condições:} O site da prefeitura deve estar acessível e/ou o diretório contendo os arquivos para indexação.
+   \item \textbf{Saídas e pós-condições:} Base de dados atualizada.
    \item \textbf{Fluxo de eventos principal:}
    \begin{enumerate}
         \item O caso de uso inicia quando o agendador do servidor, ou o administrador, executa o módulo de \textit{scraping} com a opção de \textit{download}, informando a cidade, o ano e o mês desejados.
@@ -181,8 +181,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Descrição:} O sistema deve extrair o conteúdo textual dos arquivos PDF coletados.
    \item \textbf{Ator:} Módulo de scraping
    \item \textbf{Prioridade:} Essencial
-   \item \textbf{Entradas e pré condições:} Documentos devem estar acessíveis para leitura e estruturados de forma que possibilite a extração textual.
-   \item \textbf{Saídas e pós condições:} Base de dados atualizada.
+   \item \textbf{Entradas e pré-condições:} Documentos devem estar acessíveis para leitura e estruturados de forma que possibilite a extração textual.
+   \item \textbf{Saídas e pós-condições:} Base de dados atualizada.
    \item \textbf{Fluxo de eventos principal:}
    \begin{enumerate}
         \item O caso de uso inicia quando um documento PDF é salvo e registrado na base de dados (RF001 e RF004).
@@ -203,8 +203,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Descrição:} O sistema deve armazenar e indexar o texto extraído utilizando um mecanismo de busca textual.
    \item \textbf{Ator:} Módulo de scraping
    \item \textbf{Prioridade:} Essencial
-   \item \textbf{Entradas e pré condições:} O conteúdo textual do documento deve ser obtido.
-   \item \textbf{Saídas e pós condições:} Base de dados atualizada.
+   \item \textbf{Entradas e pré-condições:} O conteúdo textual do documento deve ser obtido.
+   \item \textbf{Saídas e pós-condições:} Base de dados atualizada.
    \item \textbf{Fluxo de eventos principal:}
    \begin{enumerate}
         \item O caso de uso inicia quando o sistema recebe o identificador do documento, o número da página e o texto extraído (RF002).
@@ -224,8 +224,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Descrição:} O sistema deve armazenar informações associadas aos documentos, como data, nome, número de página e origem do documento.
    \item \textbf{Ator:} Módulo de scraping
    \item \textbf{Prioridade:} Essencial
-   \item \textbf{Entradas e pré condições:} O nome e data do documento devem ser obtidos.
-   \item \textbf{Saídas e pós condições:} Base de dados atualizada.
+   \item \textbf{Entradas e pré-condições:} O nome e data do documento devem ser obtidos.
+   \item \textbf{Saídas e pós-condições:} Base de dados atualizada.
    \item \textbf{Fluxo de eventos principal:}
    \begin{enumerate}
         \item O caso de uso inicia após o \textit{download} de um documento (RF001).
@@ -245,8 +245,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Descrição:} O sistema deve disponibilizar uma API REST que permita a consulta dos documentos indexados.
    \item \textbf{Ator:} Módulo de backend
    \item \textbf{Prioridade:} Essencial
-   \item \textbf{Entradas e pré condições:} A base de dados indexada deve estar acessível.
-   \item \textbf{Saídas e pós condições:} Serviço de consulta disponível.
+   \item \textbf{Entradas e pré-condições:} A base de dados indexada deve estar acessível.
+   \item \textbf{Saídas e pós-condições:} Serviço de consulta disponível.
    \item \textbf{Fluxo de eventos principal:}
    \begin{enumerate}
         \item O caso de uso inicia quando um cliente envia uma requisição \ac{HTTP} GET a um dos \textit{endpoints} da \ac{API}.
@@ -267,8 +267,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Descrição:} O sistema deve permitir a busca por palavras-chave no conteúdo dos documentos indexados.
    \item \textbf{Ator:} Módulo de backend
    \item \textbf{Prioridade:} Essencial
-   \item \textbf{Entradas e pré condições:} A base de dados indexada deve estar acessível e as requisições devem estar corretamente formatadas.
-   \item \textbf{Saídas e pós condições:} Listagem de documentos que correspondem a busca realizada.
+   \item \textbf{Entradas e pré-condições:} A base de dados indexada deve estar acessível e as requisições devem estar corretamente formatadas.
+   \item \textbf{Saídas e pós-condições:} Listagem de documentos que correspondem à busca realizada.
    \item \textbf{Fluxo de eventos principal:}
    \begin{enumerate}
         \item O caso de uso inicia quando a \ac{API} recebe uma requisição de busca contendo os termos, a cidade e, opcionalmente, o limite de documentos por página (padrão de 10).
@@ -290,8 +290,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Descrição:} O sistema deve permitir a aplicação de filtros nos resultados de busca, como data, período e edição.
    \item \textbf{Ator:} Módulo de backend
    \item \textbf{Prioridade:} Essencial
-   \item \textbf{Entradas e pré condições:} A base de dados indexada deve estar acessível e as requisições devem estar corretamente formatadas.
-   \item \textbf{Saídas e pós condições:} Listagem de documentos que correspondem a filtragem realizada.
+   \item \textbf{Entradas e pré-condições:} A base de dados indexada deve estar acessível e as requisições devem estar corretamente formatadas.
+   \item \textbf{Saídas e pós-condições:} Listagem de documentos que correspondem à filtragem realizada.
    \item \textbf{Fluxo de eventos principal:}
    \begin{enumerate}
         \item O caso de uso inicia quando a \ac{API} recebe uma requisição de busca contendo data inicial, data final e/ou edição, acompanhadas ou não de termos de busca.
@@ -313,8 +313,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Descrição:} O sistema deve apresentar ao usuário os documentos encontrados contendo o termo pesquisado.
    \item \textbf{Ator:} Módulo de frontend
    \item \textbf{Prioridade:} Essencial
-   \item \textbf{Entradas e pré condições:} A API de busca deve estar acessível.
-   \item \textbf{Saídas e pós condições:} Listagem visual de documentos que correspondem a filtragem realizada.
+   \item \textbf{Entradas e pré-condições:} A API de busca deve estar acessível.
+   \item \textbf{Saídas e pós-condições:} Listagem visual de documentos que à filtragem realizada.
    \item \textbf{Fluxo de eventos principal:}
    \begin{enumerate}
         \item O caso de uso inicia quando o usuário informa termos de busca, edição e/ou datas no calendário e aciona o botão ``Buscar''.
@@ -336,8 +336,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Descrição:} O sistema deve mostrar um trecho do texto em que o termo pesquisado aparece.
    \item \textbf{Ator:} Módulo de frontend
    \item \textbf{Prioridade:} Importante
-   \item \textbf{Entradas e pré condições:} A API de busca deve estar acessível.
-   \item \textbf{Saídas e pós condições:} Listagem textual de conteúdos de documentos que correspondem a busca realizada.
+   \item \textbf{Entradas e pré-condições:} A API de busca deve estar acessível.
+   \item \textbf{Saídas e pós-condições:} Listagem textual de conteúdos de documentos que correspondem à busca realizada.
    \item \textbf{Fluxo de eventos principal:}
    \begin{enumerate}
         \item O caso de uso inicia quando a interface recebe os resultados de uma busca (RF008).
@@ -357,8 +357,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
    \item \textbf{Descrição:} O sistema deve permitir que o usuário acesse ou visualize o documento PDF original correspondente ao resultado da busca.
    \item \textbf{Ator:} Módulo de frontend
    \item \textbf{Prioridade:} Essencial
-   \item \textbf{Entradas e pré condições:} Os documentos devem estar disponíveis no serviço de hospedagem.
-   \item \textbf{Saídas e pós condições:} Acesso aos documentos recuperados pela busca
+   \item \textbf{Entradas e pré-condições:} Os documentos devem estar disponíveis no serviço de hospedagem.
+   \item \textbf{Saídas e pós-condições:} Acesso aos documentos recuperados pela busca
    \item \textbf{Fluxo de eventos principal:}
    \begin{enumerate}
         \item O caso de uso inicia quando o usuário aciona o botão ``Visualizar'' em um resultado da busca ou no diário mais recente exibido na página inicial.
@@ -450,7 +450,7 @@ Esta seção descreve os requisitos não funcionais associados ao \textit{hardwa
 \end{itemize}
 
 \section{Protótipos das interfaces com usuários}
-A figura \ref{fig:prototipo_inicial} ilustra um esboço do layout da pagina de buscas. 
+A figura \ref{fig:prototipo_inicial} ilustra um esboço do layout da página de buscas. 
 
 %a ideia foi manter todo o conteúdo necessário em somente uma página, com o componente de formulário de pesquisa sendo o elemento central. Além de uma exibição do documento mais recente.
 
@@ -472,7 +472,7 @@ Na figura \ref{fig:versao_inicial_op} é apresentada uma captura da tela em est�
     \fonte{O Autor (2026).}
 \end{figure}
 
-Por fim, a captura da figura \ref{fig:versao_final} contém o sistema em estágios finais de desenvolvimento, com refinamentos na exibição de resultados e com responsividade melhorada para permitir o acesso da página através de dispositivos móveis.
+Por fim, a captura da figura \ref{fig:versao_final} apresenta o sistema em estágios finais de desenvolvimento, com refinamentos na exibição de resultados e com responsividade melhorada para permitir o acesso da página através de dispositivos móveis.
 
 \begin{figure}[htbp]
     \centering
