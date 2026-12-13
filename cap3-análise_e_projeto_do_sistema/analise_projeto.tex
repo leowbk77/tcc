@@ -4,27 +4,32 @@ Este capítulo apresenta a análise e projeto do sistema de acordo com os requis
 
 \begin{figure}[htbp]
     \centering
-    \caption{Arquitetura do Sistema de Recuperação}
+    \caption{Arquitetura do Sistema de Busca em Diários OficiaisCons}
     \label{fig:diagrama_arquitetura_sistema_recuperacao}
     \includegraphics[width=0.6\linewidth]{figs/RPBFRjD.png}
     \fonte{O Autor (2026).}
 \end{figure}
 
+A arquitetura é organizada em três módulos principais: O módulo de coleta e indexação, desenvolvido em Python, é composto por três etapas: o \textit{scraper}, que acessa o portal da prefeitura e realiza o \textit{download} dos arquivos PDF dos Diários Oficiais, a leitura dos PDFs, que extrai o conteúdo textual de cada página, e a indexação, que armazena esse conteúdo em uma base de dados SQLite utilizando o mecanismo de busca textual FTS5.
+
+O módulo de \textit{backend} é composto por uma \ac{API} \ac{REST} desenvolvida em .NET, que recebe as requisições de busca, realiza as consultas no índice textual e devolve os resultados. Já o módulo de \textit{frontend} é uma aplicação web desenvolvida em React, por meio dela o usuário informa os termos de busca e os filtros, que são enviados à \ac{API} por meio de requisições \ac{HTTP}.
+
+O sistema opera com dois fluxos independentes: O fluxo de coleta e indexação é executado de forma periódica e alimenta a base de dados, enquanto o fluxo de busca ocorre sob demanda dos usuários do sistema, e a cada consulta apenas lê os dados indexados.
 %<Este capítulo tem como objetivo analisar e projetar a solução do sistema de acordo com os requisitos levantados e validados no capítulo 2. Para isso, deve-se ter uma visão geral da arquitetura do sistema e a modelagem da solução do sistema através de diagramas.>
 
 \section{Modelo de Domínio do Sistema}
 
-O modelo inicial de domínio da figura \ref{fig:diagrama_modelo_dominio_sistema} representa o problema que o sistema busca resolver, demonstrando o fluxo conceitual: uma cidade publica vários diários que são compostos por várias páginas, as páginas são indexadas em um índice textual que é consultado conforme os critérios de busca do usuário para que os documentos sejam recuperados e exibidos de acordo com estes critérios.
+A figura \ref{fig:diagrama_modelo_dominio_sistema} apresenta o modelo de domínio do problema que o sistema busca resolver, demonstrando o fluxo conceitual: um município publica novas edições de seu Diário Oficial periodicamente. Cada edição pode conter múltiplas páginas, que são indexadas em um índice textual que é consultado conforme os critérios de busca do usuário para que os documentos sejam recuperados e exibidos de acordo com estes critérios.
 
 \begin{figure}[htbp]
     \centering
     \caption{Modelo de domínio do sistema}
     \label{fig:diagrama_modelo_dominio_sistema}
-    \includegraphics[width=0.7\linewidth]{figs/diagramas/ModeloDominioDoSistema.png}
+    \includegraphics[width=0.6\linewidth]{figs/diagramas/ModeloDominioDoSistema.png}
     \fonte{O Autor (2026).}
 \end{figure}
 
-A partir deste modelo já é possível ter uma ideia inicial dos módulos que compõem o sistema. Se faz necessário um componente de obtenção e indexação dos documentos, um componente responsável pelas consultas e um componente de exibição dos resultados, no caso deste trabalho, como mostrado no modelo de arquitetura da figura \ref{fig:diagrama_arquitetura_sistema_recuperacao}, o paralelo são os módulos de coleta e indexação, backend e frontend, respectivamente.
+A partir deste modelo é possível conceber os módulos que compõem o sistema: Um componente de obtenção e indexação dos documentos, um componente responsável pelas consultas e um componente de exibição dos resultados. Esses componentes correspondem, respectivamente, aos módulos de coleta e indexação, de \textit{backend} e de \textit{frontend} apresentados na arquitetura da figura \ref{fig:diagrama_arquitetura_sistema_recuperacao}.
 %<Neste item deve ser apresentado o modelo do domínio, que representa um primeiro modelo conceitual do diagrama de classes. Posteriormente, esse diagrama deve ser validado e complementado para compor o diagrama de classes final.>
 
 %\begin{figure}[h]
@@ -34,17 +39,17 @@ A partir deste modelo já é possível ter uma ideia inicial dos módulos que co
 %\end{figure}
 \section{Diagramas de Sequência do Sistema}
 %<Neste item devem ser apresentados os diagramas de seqüência essenciais (mais importates) ao sistema. Um diagrama de seqüência representa interações de objetos organizadas em uma seqüência temporal, apresentando os objetos que participam da interação e a seqüência das mensagens trocadas. O diagrama de seqüência deve validar o diagrama de classes e vice-versa. Pode ser usado como alternativa ao diagrama ed sequência o diagrama de colaboração.>
-A seguir são apresentados os diagramas de sequência mais relevantes do sistema. A figura \ref{fig:diagrama_sequencia_busca} apresenta o diagrama criado inicialmente para representar a sequência da busca textual, partindo da interação do usuário com o frontend enviando uma requisição de busca nos diários indexados e retorno da resposta pela API.
+A seguir são apresentados os diagramas de sequência mais relevantes do sistema. A figura \ref{fig:diagrama_sequencia_busca} apresenta o diagrama criado inicialmente para representar a sequência da busca textual. A sequência se inicia com a interação do usuário no \textit{frontend} que envia uma requisição de busca nos diários indexados e obtém o retorno da resposta pela API.
 
 \begin{figure}[htbp]
     \centering
     \caption{Diagrama de sequência da busca}
     \label{fig:diagrama_sequencia_busca}
-    \includegraphics[width=0.5\linewidth]{figs//diagramas/DiagramaDeSequenciaDeBusca.png}
+    \includegraphics[width=0.6\linewidth]{figs//diagramas/DiagramaDeSequenciaDeBusca.png}
     \fonte{O Autor (2026).}
 \end{figure}
 
-Nos itens seguintes são apresentados os diagramas  referentes ao processo de coleta e indexação, processo de busca e processo de visualização dos documentos, assim como os requisitos funcionais correspondentes a estes processos.
+A seguir, são apresentados os diagramas  referentes ao processo de coleta e indexação, processo de busca e processo de visualização dos documentos, assim como os requisitos funcionais correspondentes a estes processos.
 
 %\subsection{Diagramas de Sequência - RF001 - Nome do Requisto Funcional}
 %\begin{figure}[h]
@@ -56,7 +61,7 @@ Nos itens seguintes são apresentados os diagramas  referentes ao processo de co
 
 \subsection{Diagramas de Sequência - (RF001, RF002, RF003, RF004) - Processo de Coleta e Indexação}
 
-O diagrama do processo de coleta e indexação (figura \ref{fig:diagrama_processo_coleta_index}) abrange os requisitos funcionais RF001, RF002, RF003 e RF004, nele é descrito o processo realizado para coleta e indexação dos documentos, sendo um operador manual ou ferramenta de agendamento de execução que inicia o processo de execução da ferramenta, que cuida da obtenção da lista de documentos, download e indexação no banco SQLite.
+O diagrama do processo de coleta e indexação apresentado na figura \ref{fig:diagrama_processo_coleta_index} abrange os requisitos funcionais RF001, RF002, RF003 e RF004. O processo é iniciado por um operador, de forma manual, ou por uma ferramenta de agendamento, que executa o \textit{scraper}. A partir daí, o \textit{scraper} é responsável por todas as etapas seguintes: obter a lista de diários no portal da prefeitura, realizar o \textit{download} dos arquivos, extrair o seu conteúdo textual e armazená-lo na base de dados SQLite.
 
 \begin{figure}[htbp]
     \centering
@@ -66,11 +71,11 @@ O diagrama do processo de coleta e indexação (figura \ref{fig:diagrama_process
     \fonte{O Autor (2026).}
 \end{figure}
 
-A indexação é feita a partir da leitura de cada página do documento separadamente, que salva na tabela "docs\_fts" o número de página, conteúdo e id de documento correspondente. Após a indexação total das páginas do documento o processo é concluído.
+A indexação é feita a partir da leitura de cada página do documento separadamente, que insere na tabela "docs\_fts" o número de página, conteúdo e id de documento correspondente. Após a indexação total das páginas do documento, o processo é concluído.
 
 \subsection{Diagramas de Sequência - (RF005, RF006, RF007) - Processo de Busca}
 
-Já o diagrama de busca (figura \ref{fig:diagrama_processo_busca}) abrange os requisitos funcionais RF005, RF006 e RF007, nele é descrito o processo de busca desde a requisição feita pelo usuário no frontend web, passando pelos módulos de backend até o retorno da lista de documentos obtidos de acordo com a pesquisa realizada. Neste processo o usuário define termos de busca, filtragem por datas e edição e a partir disto a API REST monta a consulta que será realizada ao banco de dados.
+No diagrama de busca da figura \ref{fig:diagrama_processo_busca}, que abrange os requisitos funcionais RF005, RF006 e RF007, é descrito o processo de busca desde a requisição feita pelo usuário no \textit{frontend web}, passando pelos módulos de backend até o retorno da lista de documentos obtidos de acordo com a pesquisa realizada. Neste processo o usuário define termos de busca, filtragem por datas e edição e a partir disso o \textit{backend} monta a consulta que será realizada ao banco de dados.
 
 \begin{figure}[htbp]
     \centering
@@ -80,11 +85,11 @@ Já o diagrama de busca (figura \ref{fig:diagrama_processo_busca}) abrange os re
     \fonte{O Autor (2026).}
 \end{figure}
 
- A API possui um endpoint de pesquisa ("/search"), que recebe a requisição com os dados de busca definidos pelo usuário e a montagem da consulta é feita a depender de quais dados de busca foram enviados na requisição, sendo possível buscar apenas por consulta de texto, datas e edição, ou o conjunto destas informações. O resultado da consulta realizada é serializado em formato \ac{JSON} e devolvido ao frontend para exibição.
+ O \textit{backend} possui um endpoint de pesquisa ("/search"), que recebe a requisição com os dados de busca definidos pelo usuário e a montagem da consulta é feita a depender de quais dados de busca foram enviados na requisição, sendo possível buscar apenas por consulta de texto, datas e edição, ou o conjunto destas informações. O resultado da consulta realizada é serializado em formato \ac{JSON} e devolvido ao \textit{frontend} para exibição.
 
 \subsection{Diagramas de Sequência - (RF008, RF009, RF010) - Visualização do Documento}
 
-O diagrama de visualização da figura \ref{fig:diagrama_visualizacao_resultados} expande o diagrama do processo de busca da figura \ref{fig:diagrama_processo_busca}, oferecendo uma visão de como é estruturada a busca pelos documentos que o usuário pretende visualizar.
+O diagrama de sequência da figura \ref{fig:diagrama_visualizacao_resultados} apresenta a sequência para a visualização dos resultados. Este diagrama expande o diagrama do processo de busca da figura \ref{fig:diagrama_processo_busca}, oferecendo uma visão de como é estruturada a busca pelos documentos que o usuário pretende visualizar.
 
 \begin{figure}[htbp]
     \centering
@@ -94,12 +99,12 @@ O diagrama de visualização da figura \ref{fig:diagrama_visualizacao_resultados
     \fonte{O Autor (2026).}
 \end{figure}
 
-Depois que o usuário definiu quais termos de busca e filtros serão aplicados, esta informação é repassada para a API que realiza a busca na base de dados usando a consulta definida. Primeiramente é obtida a lista de id's de documentos que resultam da busca realizada, a partir destes id's são obtidos os metadados e as 3 primeiras páginas de cada um destes documentos que contém os trechos pesquisados (no caso de busca textual), caso a busca seja feita somente por data a API retorna somente a primeira página do documento. O frontend recebe a resposta da consulta com estes dados e faz a listagem usando as informações de edição, data e link de acesso ao pdf, além de exibir a prévia das páginas que contém os trechos pesquisados na listagem.
+Após a inserção dos termos de busca definidos pelo usuário, a informação é transmitida para a API que realiza a busca na base de dados usando a consulta definida. Primeiramente, é obtida a lista de id's de documentos que resultam da busca realizada. A partir destes id's são obtidos os metadados e as 3 primeiras páginas de cada documento que contém os trechos pesquisados (no caso de busca textual). Caso a busca seja feita somente por data, a API retorna somente a primeira página do documento. O \textit{frontend}, então, recebe a resposta da consulta com estes dados e faz a listagem usando as informações de edição, data e link de acesso ao PDF original no servidor de arquivos da prefeitura, além de exibir a prévia das páginas que contém os trechos pesquisados na listagem.
 
 \section{Modelagem de Dados do Sistema}
 \subsection{Modelo Lógico de Dados do Sistema}
 
-A figura \ref{fig:diagrama_modelo_entidade} apresenta o modelo de Entidade-Relacionamento construído nas versões iniciais do desenvolvimento e o modelo final após o desenvolvimento do sistema. Como o SQLite não possui um tipo de dado específico para armazenar datas, apenas funções de tempo que realizam operações usando tipos numéricos e de texto, a ideia inicial foi armazenar os valores de ano, mês e dia de forma separada em campos com tipos de dados numéricos.
+A figura \ref{fig:diagrama_modelo_entidade} apresenta o modelo de Entidade-Relacionamento construído nas versões iniciais do desenvolvimento e o modelo final após o desenvolvimento do sistema. Como o SQLite não possui um tipo de dado específico para armazenar datas, mas funções de tempo que realizam operações usando tipos numéricos e de texto, a ideia inicial foi armazenar os valores de ano, mês e dia de forma separada em campos com tipos de dados numéricos.
 
 \begin{figure}[htbp]
     \centering
@@ -109,9 +114,11 @@ A figura \ref{fig:diagrama_modelo_entidade} apresenta o modelo de Entidade-Relac
     \fonte{O Autor (2026).}
 \end{figure}
 
-Com o avanço do desenvolvimento, este modelo foi alterado para que estes valores fossem armazenados em um único campo de texto, utilizando o formato YYYY-MM-DD \cite{iso8601} para representar a data, o que permite que a tabela fique mais simplificada e as consultas que dependem de filtragem por tempo também sejam melhoradas. Além disso, o formato armazenado é reconhecido por diferentes linguagens de programação que possuem funções que trabalham com datas, como por exemplo C\# usado na API backend que possui as classes "DateTime" e "DateOnly". O campo "indexado" também foi removido já que os documentos só aparecem no banco depois de serem indexados, o que tornaria o campo redundante.
+Com o avanço do desenvolvimento, este modelo foi alterado para que estes valores fossem armazenados em um único campo de texto, utilizando o formato YYYY-MM-DD \cite{iso8601} para representar a data, o que simplifica a tabela e as consultas que dependem de filtragem por tempo também sejam melhoradas. Além disso, o formato armazenado é reconhecido por diferentes linguagens de programação que possuem funções que trabalham com datas, como por exemplo C\# usado na API backend que possui as classes "DateTime" e "DateOnly". O campo "indexado" também foi removido já que os documentos só aparecem no banco depois de serem indexados, o que tornaria o campo redundante.
 
-Diferente de outros motores de banco de dados que normalmente precisam de um trabalho de instalação e configuração maior, o SQLite funciona através de um único arquivo, isto permitiu um nível maior de flexibilidade ao lidar com a base de dados. Este projeto foi estruturado de forma que para cada nova cidade cadastrada um novo arquivo de base de dados é criado, ou seja, a separação entre os documentos indexados de diferentes cidades é feita por arquivo de base de dados SQLite. Para realizar a busca e/ou indexação é necessário que a flag que corresponde a cidade seja passada para a API (em casos de consulta) e para o scraper (em caso de execução de indexação), esta flag precisa ser adicionada nos arquivos de configuração dos dois módulos para que as ferramentas possam operar sobre a nova base de dados.
+Diferente de outros motores de banco de dados que normalmente precisam de um trabalho de instalação e configuração maior, o SQLite funciona através de um único arquivo, que permitiu um nível maior de flexibilidade ao lidar com a base de dados. 
+
+Este projeto foi estruturado de forma que, para cada novo município cadastrado, um novo arquivo de base de dados é criado, ou seja, a separação entre os documentos indexados de diferentes municípios é feita por arquivo de base de dados SQLite. Para realizar a busca e/ou indexação é necessário que a \textit{flag} que corresponde ao município seja passada para a API (em casos de consulta) e para o \textit{scraper} (em caso de execução de indexação). Esta \textit{flag} precisa ser adicionada nos arquivos de configuração dos dois módulos para que as ferramentas possam operar sobre a nova base de dados.
 
 %<Neste item deve ser apresentado o modelo lógico da base de dados, que pode ser o modelo entidade-relacionamento ou objetos da base de dados. No caso do modelo entidade-relacionamento o modelo lógico deve passar por todas as regras de normalização. 
 %Como base para geração do modelo lógico pode-se utilizar o diagrama de classes. Geralmente ferramentas CASE geram automaticamente o modelo lógico da base de dados a partir do diagrama de classes.>
@@ -126,7 +133,7 @@ Diferente de outros motores de banco de dados que normalmente precisam de um tra
 \subsection{Modelo Físico de Dados do Sistema}
 %<Neste item deve ser realizada a criação física do banco de dados, ou seja, a criação de scripts.>
 
-Os scripts abaixo representam a criação de tabelas do banco, já utilizando o modelo final definido. O código \ref{sql:criacao_docs} apresenta o script de criação da tabela "docs", que contém os metadados do documento, já o código \ref{sql:criacao_docs_fts} apresenta o script de criação da tabela "docs\_fts", que armazena as páginas indexadas de cada documento.
+Os scripts abaixo são utilizados para criar as tabelas do banco de dados, considerando o modelo final apresentado na figura \ref{fig:diagrama_modelo_entidade}. O código \ref{sql:criacao_docs} apresenta o script de criação da tabela "docs", que contém os metadados do documento, já o código \ref{sql:criacao_docs_fts} apresenta o script de criação da tabela "docs\_fts", que armazena as páginas indexadas de cada documento.
 
 \begin{lstlisting}[caption={Criação da tabela de documentos}, label={sql:criacao_docs}, language=SQL]
 CREATE TABLE IF NOT EXISTS docs(
@@ -137,7 +144,7 @@ CREATE TABLE IF NOT EXISTS docs(
 \end{lstlisting}
 \fonte{O Autor (2026).}
 
-A tabela "docs" apresentada no código \ref{sql:criacao_docs} serve como um indice dos documentos que foram lidos e indexados, ela contém uma chave de id único para cada documento e seus dados básicos que são utilizados pelo frontend para listagem, além do link de acesso direto ao arquivo pdf do diário, armazenado na coluna "caminho".
+A tabela "docs", apresentada no código \ref{sql:criacao_docs}, é utilizada como um indice dos documentos que foram lidos e indexados. Ela contém uma chave de \textit{id} único para cada documento e seus dados são utilizados pelo \textit{frontend} para listagem, além do link de acesso direto ao arquivo pdf do diário, armazenado na coluna "caminho".
 
 \begin{lstlisting}[caption={Criação da tabela de indexação dos documentos}, label={sql:criacao_docs_fts}, language=SQL]
 CREATE VIRTUAL TABLE IF NOT EXISTS docs_fts
@@ -145,7 +152,7 @@ USING fts5(doc_id, pagina, conteudo, tokenize = "unicode61 remove_diacritics 0")
 \end{lstlisting}
 \fonte{O Autor (2026).}
 
-No caso do código \ref{sql:criacao_docs_fts}, referente a criação da tabela de indexação de documentos, além das colunas definidas, também é passado para a função fts5 o parâmetro "tokenize" que permite escolher qual algoritmo será utilizado no processo de indexação textual na tabela, além de propriedades para o algoritmo. No caso deste trabalho foi utilizada a propriedade "remove\_diacritics 0" junto com o algoritmo unicode61, esta propriedade serve para que o algoritmo faça diferenciação de caracteres como "ç" e "c", caso a propriedade não seja definida o algoritmo faz o processo de "tokenização" destes caracteres de forma a considera-los como o mesmo caractere, o que pode refletir em resultados de busca indesejados.
+O código \ref{sql:criacao_docs_fts} apresenta a criação da tabela de indexação de documentos. Além das colunas definidas, também é passado para a função fts5 o parâmetro "tokenize" que permite escolher qual algoritmo será utilizado no processo de indexação textual na tabela, além de propriedades para o algoritmo. Neste trabalho foi utilizada a propriedade "remove\_diacritics 0" junto com o algoritmo unicode61, que serve para que o algoritmo faça diferenciação de caracteres como "ç" e "c". Caso a propriedade não seja definida, o algoritmo faz o processo de \textit{tokenização} destes caracteres de forma a considera-los como o mesmo caractere, o que pode refletir em resultados de busca indesejados.
 
 \subsection{Dicionário de Dados do Sistema }
 
@@ -186,7 +193,7 @@ A segunda é a tabela "docs\_fts", que é uma tabela criada utilizando o mecanis
     \fonte{O Autor (2026).}
 \end{table}
 
-Todo o conteúdo dos documentos é separado por páginas durante a leitura do arquivo no módulo de scraping e cada página é armazenada separadamente na tabela. No SQLite, internamente todo conteúdo das tabelas criadas usando este mecanismo é tratado e otimizado como texto, por isso suas colunas não possuem tipo como foi possível visualizar anteriormente no código \ref{sql:criacao_docs_fts}, os dados armazenados são parte de um índice invertido e são "tokenizados" para otimização de busca textual.
+Todo o conteúdo dos documentos é separado por páginas durante a leitura do arquivo no módulo de scraping e cada página é armazenada separadamente na tabela. No SQLite, internamente todo conteúdo das tabelas criadas usando este mecanismo é tratado e otimizado como texto, por isso suas colunas não possuem tipo como foi possível visualizar anteriormente no código \ref{sql:criacao_docs_fts}, os dados armazenados são parte de um índice invertido e são \textit{tokenizados} para otimização de busca textual.
 
 %<Neste item deve ser criado o dicionário de dados do banco de dados, com o obejtivo de documentar todas as tabelas, atributos, triggers e stored procedures.>
 
@@ -202,7 +209,7 @@ A figura \ref{fig:diagrama_classes_api_back} contém o diagrama de classes da AP
     \fonte{O Autor (2026).}
 \end{figure}
 
- O pacote de requests contém a classe "SearchRequest" que é o modelo de dados que a API espera receber para realizar a busca, nela está definido os campos de termos da busca, datas para a filtragem, edição, ultimo id de documento buscado, limite de documentos na resposta e cidade correspondente. No pacote de Responses a classe "SearchResponse" representa o modelo de retorno da busca, contendo uma lista de resultados encontrados, sendo estes os diários e o conteúdo das páginas que correspondem com os termos pesquisados para exibição de prévia no frontend.
+ O pacote de requests contém a classe "SearchRequest" que é o modelo de dados que a API espera receber para realizar a busca, nela está definido os campos de termos da busca, datas para a filtragem, edição, ultimo id de documento buscado, limite de documentos na resposta e cidade correspondente. No pacote de Responses a classe "SearchResponse" representa o modelo de retorno da busca, contendo uma lista de resultados encontrados, sendo estes os diários e o conteúdo das páginas que correspondem com os termos pesquisados para exibição de prévia no \textit{frontend}.
 %<Neste item deve ser apresentado o diagrama de classes completo do sistema. Fzer uma breve descição deste diagrama.>
 %\begin{figure}[h]
 %    \centering
@@ -223,9 +230,9 @@ A figura \ref{fig:diagrama_fluxos_sistema} demonstra o diagrama de fluxo de busc
     \fonte{O Autor (2026).}
 \end{figure}
 
-No fluxo de coleta e indexação, o software foi pensado para receber uma lista de parâmetros (flags) para dar início ao seu fluxo de execução, neste trabalho foram desenvolvidos dois fluxos, o principal, que faz a busca e indexação dos documentos presentes no site da prefeitura de Uberlândia, neste caso é informado ao programa as flags de download, cidade, ano e mês. A execução de busca no site da prefeitura, download e indexação dos documentos e seus metadados é realizada automaticamente. O segundo fluxo é o de indexação local, onde é possível utilizar arquivos salvos localmente para serem indexados, neste caso é necessário informar o documento, a cidade, \ac{URI} de acesso ao documento, além do ano, mês e dia correspondente ao diário sendo indexado.
+No fluxo de coleta e indexação, o software foi projetado para receber uma lista de parâmetros para dar início ao seu fluxo de execução. neste trabalho foram desenvolvidos dois fluxos: O fluxo principal, que faz a busca e indexação dos documentos presentes no site da prefeitura de Uberlândia, e requer os parâmetros de download, cidade, ano e mês, nele, a execução de busca no site da prefeitura, download e indexação dos documentos e seus metadados é realizada automaticamente. O segundo fluxo é o de indexação local, onde é possível utilizar arquivos salvos localmente para serem indexados. Nesse caso os parâmetros são: Documento, a cidade, \ac{URI} de acesso ao documento, além do ano, mês e dia correspondente ao diário sendo indexado.
 
-Já no fluxo de busca, o primeiro passo é a entrada dos termos de busca e filtros de data informados pelo usuário no frontend, os termos e filtros são então enviados para a API REST, que recebe a requisição e realiza a montagem das consultas que serão realizadas no banco de dados SQLite a partir de quais filtros e termos foram informados pelo usuário, a API então realiza a consulta monta uma resposta com a listagem dos documentos obtidos e suas páginas com conteúdo correspondente para pré visualização. Por fim o frontend recebe a resposta e exibe a listagem de documentos obtidos e uma prévia das páginas que contém o conteúdo textual pesquisado.
+Já no fluxo de busca, o primeiro passo é a entrada dos termos de busca e filtros de data informados pelo usuário no \textit{frontend}. Esses dados são enviados à \ac{API} \ac{REST}, que monta as consultas ao banco de dados SQLite de acordo com os termos e filtros informados. Em seguida, a \ac{API} executa as consultas e monta a resposta, composta pela lista de documentos encontrados e pelas páginas que contêm o conteúdo pesquisado, utilizadas na pré-visualização. Por fim, o \textit{frontend} recebe a resposta e exibe a lista de documentos, com uma prévia das páginas em que o conteúdo pesquisado aparece.
 
 %<Neste item deve ser apresentado o diagrama de atividades, que representa o detalhamento de tarefas e o fluxo de uma atividade para outra de um sistema.  Nem todos os sistemas necessitam da elaboração do diagrama de atividades, pois nem todas as tarefas do sistema necessitam de um detalhamento. Com isso, deve-se analisar a real necessidade e no que este diagrama irá auxiliar na implementação do sistema, como: detalhamento de workflow, de métodos, entre outros.>
 
@@ -238,9 +245,9 @@ Já no fluxo de busca, o primeiro passo é a entrada dos termos de busca e filtr
 
 \section{Diagrama de Implantação do Sistema}
 
-Durante o desenvolvimento, foi utilizado um servidor VPS para a implantação e testes em um ambiente de execução mais próximo do real. A figura \ref{fig:diagrama_implantacao_sistema} representa o diagrama de implantação do sistema a partir desta implantação feita em desenvolvimento.
+Durante o desenvolvimento, foi utilizado um servidor VPS para a implantação e testes em um ambiente de execução mais próximo do real. A figura \ref{fig:diagrama_implantacao_sistema} representa o diagrama de implantação do sistema que descreve a estrutura que foi utilizada no servidor de desenvolvimento.
 
-Um único servidor foi utilizado para a execução de todos os recursos desenvolvidos, no caso da API REST e do fronted web o gerenciamento é feito usando a ferramenta Docker Compose, usada para a definição da estrutura onde dois conteineres executam as aplicações separadamente, sendo um deles um container rodando o servidor web Nginx que opera para acesso ao frontend e também como proxy reverso para a API.
+Todos os componentes do sistema são executados em um único servidor. A \ac{API} \ac{REST} e o \textit{frontend} web são gerenciados pela ferramenta Docker Compose, que define a estrutura de execução das aplicações em dois contêineres separados. O primeiro executa a \ac{API}, enquanto o segundo executa o servidor web Nginx, que disponibiliza os arquivos do \textit{frontend} e atua como \textit{proxy} reverso, encaminhando à \ac{API} as requisições recebidas.
 
 \begin{figure}[htbp]
     \centering
@@ -250,9 +257,9 @@ Um único servidor foi utilizado para a execução de todos os recursos desenvol
     \fonte{O Autor (2026).}
 \end{figure}
 
- Já o serviço python de coleta e indexação opera diretamente no sistema operacional do servidor. A API tem acesso ao banco de dados que é compartilhado entre o sistema operacional do servidor e o container através de um volume compartilhado que é definido no arquivo YML de estrutura operado pelo Docker Compose, isto permite que o scraper e a API possam acessar a base de dados para realizar as operações de indexação e busca.
+ Já o serviço de coleta e indexação opera diretamente no sistema operacional do servidor. O \textit{backend} tem acesso ao banco de dados que é compartilhado com o \textit{scraper}. O compartilhamento é feito utilizando um volume do Docker Compose.
 
- No caso do servidor de desenvolvimento, o acesso através da internet aos serviços hospedados foi possível graças ao uso da ferramenta Cloudflare Tunnel, que possibilita a criação de um "tunnel" protegido entre o servidor e a rede da Cloudflare, facilitando a exposição do sistema na web.
+ No caso do servidor de desenvolvimento, o acesso através da internet aos serviços hospedados foi possível graças ao uso da ferramenta Cloudflare Tunnel, que possibilita a criação de um túnel protegido entre o servidor e a rede da Cloudflare, facilitando a exposição do sistema na web.
 
 %<Neste item deve ser apresentado o diagrama de implantação que representa a arquitetura física de um sistema, mostrando como os componentes de software são alocados em hardware real. Ele visualiza a estrutura de execução de um sistema, incluindo nós (hardware e software) e o middleware que os conecta.>
 
@@ -264,10 +271,10 @@ Um único servidor foi utilizado para a execução de todos os recursos desenvol
 %\end{figure}
 
 \section{Considerações Sobre o Capítulo}
-Este capítulo apresentou a análise e o projeto do sistema de recuperação de diários, contendo a modelagem de processos, estrutura de dados, componentes de software e a arquitetura de implantação utilizada. Os diagramas apresentados demonstram a interação entre os componentes do sistema e principais fluxos de execução, passando pela coleta de dados e indexação, até a realização de buscas e apresentação de resultados ao usuário.
+Este capítulo apresentou a análise e o projeto do sistema de recuperação de diários, contendo a modelagem de processos, estrutura de dados, componentes de software e a arquitetura de implantação utilizada. Os diagramas apresentados demonstraram a interação entre os componentes do sistema e principais fluxos de execução, passando pela coleta de dados e indexação, até a realização de buscas e apresentação de resultados ao usuário.
 
-A modelagem definiu a separação dos metadados dos documentos obtidos e o conteúdo textual extraído, utilizando o SQLite como ferramenta central utilizando do seu mecanismo de busca textual para a recuperação dos documentos.
+A modelagem definiu a separação dos metadados dos documentos obtidos e o conteúdo textual extraído, utilizando o SQLite como banco de dados, fazendo uso do seu mecanismo de busca textual para a recuperação dos documentos.
 
-Por fim, o diagrama de implantação apresenta a organização dos componentes em ambiente de execução, demonstrando a base de estrutura do sistema e como seus componentes são integrados. O capítulo seguinte aborda aspectos da implementação e funcionamento da solução desenvolvida.
+Por fim, o diagrama de implantação apresentou a organização dos componentes em ambiente de execução, demonstrando a base de estrutura do sistema e como seus componentes são integrados. O capítulo seguinte aborda aspectos da implementação e funcionamento da solução desenvolvida.
 
 %<Neste item deve ser apresentado as considerações sobre o capítulo, incluindo uma avaliação do que fio apresentado.>
