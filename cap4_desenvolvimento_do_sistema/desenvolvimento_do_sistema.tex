@@ -2,15 +2,15 @@
 %---------------------------------------------------------------------------
 \section{Processo de Desenvolvimento}
 
-O desenvolvimento se iniciou a partir do módulo de scraping feito em python, foram feitos scripts iniciais que serviram de prova de conceito para a execução das tarefas de scraping do site da prefeitura de Uberlândia. Após a criação dos primeiros scripts e a obtenção dos documentos se mostrar possível, foi realizada a estruturação da base de dados SQLite que serve como base de busca textual.
+O desenvolvimento se iniciou a partir do módulo de \textit{scraping} desenvolvido em Python, onde foram feitos scripts iniciais que serviram de prova de conceito para a execução das tarefas de \textit{scraping} do site da prefeitura de Uberlândia. Após a criação dos primeiros scripts e a obtenção dos documentos se mostrar possível, foi realizada a estruturação da base de dados SQLite que serve como base de busca textual.
 
-Desta forma, com os documentos obtidos através das primeiras versões dos scripts python de scraping e a versão inicial do banco de dados, foram criados os primeiros scripts que fazem a extração do conteúdo textual dos documentos e armazena no banco de dados. O que já permitiu a realização de consultas textuais a partir do módulo de full text search do SQLite.
+Depois, com os documentos obtidos através das primeiras versões dos scripts python de \textit{scraping} e a versão inicial do banco de dados, foram criados os primeiros scripts que fazem a extração do conteúdo textual dos documentos e os armazenam no banco de dados. Isso permitiu, naquele momento, a realização de consultas textuais a partir do módulo de full text search do SQLite.
 
-A parte final do desenvolvimento do módulo de scraping se resumiu em refinar e organizar os scripts que até aqui atuavam separadamente de forma a trabalharem em conjunto em um fluxo que permitisse uma execução única e mais automatizada.
+A parte final do desenvolvimento do módulo de \textit{scraping} consistiu em refinar e organizar os \textit{scripts}, que até aqui atuavam separadamente, para trabalharem em conjunto, com o objetivo de permitir uma execução única e mais automatizada.
 
-Com isto, foi construída uma base para que os outros dois módulos pudessem operar, com a estrutura de banco de dados definida e o módulo de scraping e indexação já funcionando para obter um conjunto inicial de documentos a partir do site da prefeitura de Uberlândia foi possível iniciar a construção da API que fica responsável por consumir a base de dados indexada.
+Com isso, foi construída a base para a operação dos outros dois módulos. Com a estrutura do banco de dados definida e o módulo de \textit{scraping} e indexação já obtendo um conjunto inicial de documentos do portal da Prefeitura de Uberlândia, foi possível iniciar o desenvolvimento da \ac{API}, responsável por consumir a base de dados indexada.
 
-O desenvolvimento da API, assim como da aplicação web de frontend foi executado em menor tempo devido a maior familiaridade com as tecnologias escolhidas, além de que com a estruturação feita durante o desenvolvimento do módulo de indexação foi possível agilizar o desenvolvimento de ambas as ferramentas. Após a conclusão das versões iniciais já funcionais foi realizado algumas etapas de refinamento de código em todos os módulos para correções de bugs e melhorias nas estruturas de projeto e funcionamento geral do sistema.
+O desenvolvimento do \textit{backend} e do \textit{frontend} foi feito em menor tempo devido a familiaridade do autor com as tecnologias escolhidas. Após a conclusão das versões iniciais já funcionais foram realizadas algumas etapas de refinamento de código em todos os módulos para correções de bugs e melhorias nas estruturas de projeto e funcionamento geral do sistema.
 %---------------------------------------------------------------------------
 \section{Arquitetura do Sistema}
 O sistema foi desenvolvido utilizando uma arquitetura cliente-servidor de três camadas, composta pela camada de apresentação, camada de serviços e camada de dados. Essa separação permite a organização de responsabilidades entre os componentes do sistema, que possui camadas bem definidas que interoperam.
@@ -19,54 +19,15 @@ A camada de apresentação é composta por uma aplicação web desenvolvida usan
 
 A camada de serviços é constituída por uma API REST desenvolvida em .NET 9, responsável pelo processamento de requisições vindas da aplicação web, aplicação de regras de negócio e acesso aos dados armazenados. A API disponibiliza endpoints para pesquisa textual, recuperação de diários por id e obtenção de documentos mais recentes.
 
-Já a camada de dados utiliza o banco SQLite que é responsável por armazenar os dados extraídos dos documentos dos Diários Oficiais Municipais, o sistema foi construído de forma que cada cidade indexada possui uma instância de banco sqlite separada, quando uma requisição é feita para buscas de documentos a API recebe por parâmetro qual cidade deve ser acessada, o mesmo ocorre durante o processo de indexação. No caso deste trabalho apenas a cidade de Uberlândia foi utilizada no desenvolvimento, por isso ela é a única presente como possibilidade de seleção no módulo de frontend no estado atual do sistema.
+Já a camada de dados utiliza o SQLite, responsável por armazenar o conteúdo extraído dos Diários Oficiais Municipais. O sistema foi construído de forma que cada cidade indexada possua um arquivo de banco de dados próprio. Assim, a cidade a ser acessada é informada como parâmetro tanto nas requisições de busca feitas à \ac{API}, que a utiliza para selecionar a conexão com o banco de dados correspondente, quanto na execução do processo de indexação. Neste trabalho, apenas o município de Uberlândia foi utilizado no desenvolvimento, por isso ela é a única presente como possibilidade de seleção no módulo de frontend no estado atual do sistema.
 
-O processo de coleta e indexação é realizado por um web scraper desenvolvido em Python. O módulo de scraping também se limita ao script para o site da prefeitura de Uberlândia em seu estágio atual, mas seu desenvolvimento foi pensado de forma modular para possibilitar a adição de scripts de scraping para os sites de outras prefeituras. O scraper é executado de forma automatizada ou manualmente através de linha de comando e pode buscar arquivos na web ou indexar arquivos que já estejam salvos localmente.
+O processo de coleta e indexação é realizado por um web scraper desenvolvido em Python. O módulo de \textit{scraping} também se limita ao script para o site da prefeitura de Uberlândia em seu estágio atual, mas sua arquitetura é modular para possibilitar a adição de scripts de \textit{scraping} para os sites de outras prefeituras. O scraper é executado de forma automatizada ou manualmente através de linha de comando, e pode buscar arquivos na web ou indexar arquivos que já estejam salvos localmente.
 
-Durante o desenvolvimento, a infraestrutura da aplicação foi implantada em um servidor Ubuntu Server. A API .NET e um servidor web Nginx foram executados em contêineres Docker gerenciados pelo Docker Compose, enquanto o web scraper é executado diretamente no sistema operacional do servidor. O banco de dados SQLite também permanece no sistema de arquivos do próprio servidor e é compartilhado entre a API por meio de um diretório montado como volume no contêiner da API.
+Durante o desenvolvimento, a infraestrutura da aplicação foi implantada em um servidor Ubuntu Server. O \textit{backend} e um servidor web Nginx foram executados em contêineres Docker gerenciados pelo Docker Compose, enquanto o web scraper é executado diretamente no sistema operacional do servidor. O banco de dados SQLite também permanece no sistema de arquivos do próprio servidor e é compartilhado entre o \textit{scraper} e o \textit{backend} por meio de um diretório montado como volume no contêiner da API.
 
-O servidor Nginx é responsável por disponibilizar os arquivos estáticos gerados na construção da aplicação React e também por atuar como proxy reverso recebendo as requisições destinadas para a API. O acesso externo é feito através do Cloudflare Tunnel, que estabelece uma conexão segura entre o servidor e a infraestrutura da Cloudflare, permitindo que o serviço seja acessado na web e elimina a necessidade de exposição direta de portas na rede.
+O servidor Nginx é responsável por disponibilizar os arquivos estáticos gerados na construção da aplicação React e também por atuar como proxy reverso recebendo as requisições destinadas para a API. O acesso externo é feito através do Cloudflare Tunnel, que estabelece uma conexão segura entre o servidor e a infraestrutura da Cloudflare, permitindo que o serviço seja acessado na web e eliminando a necessidade de exposição direta de portas na rede.
 
 Como requisitos mínimos de infraestrutura para execução do sistema, usando como base a infraestrutura usada durante o desenvolvimento, recomenda-se um servidor com sistema operacional Linux, processador de dois núcleos, 2 GB de memória \ac{RAM} e aproximadamente 5 GB de espaço livre em disco para armazenamento da aplicação e do banco de dados, além do acesso a internet.
-
-\section{Tecnologias Utilizadas no Desenvolvimento}
-
-A escolha das ferramentas para desenvolvimento do sistema foi focada na facilidade que cada ferramenta oferece para atingir o objetivo de operação de cada camada, além da familiaridade do autor com as mesmas. 
-
-No caso da camada de scraping e indexação (dados), o desenvolvimento foi feito usando Python 3.14, sendo as três principais bibliotecas utilizadas, a "pypdf", para leitura e extração textual dos documentos, a "Requests", para obtenção das páginas web, e a "BeautifulSoup", para \textit{parsing} dos \ac{HTML} obtidos. Além delas foram utilizadas bibliotecas padrão da linguagem, que contém ferramentas para trabalho com diretórios, arquivos e também acesso ao banco de dados SQLite.
-
-Já na camada de backend (serviços), foi utilizado o framework .NET Core 9, usando linguagem C\#, com as principais bibliotecas utilizadas além da biblioteca padrão do framework sendo a "Microsoft.Data.Sqlite", para conexão com a base de dados, "Serilog", para geração de logs, "Scalar", para geração de documentação da API e as bibliotecas "Moq" e "xunit", que são utilizadas nos testes unitários.
-
-Na camada de frontend (apresentação), foi utilizado Typescript através do ReactJs em conjunto com a ferramenta de construção vite para criação da interface de usuário web. Foram usadas duas bibliotecas principais, sendo elas a "tanstack/react-query" para gerenciamento de dados e a "zustand" para gerenciamento de estados.
-
-O banco de dados SQLite é a ferramenta central, já que o recurso de FTS (Full Text Search) do próprio SQLite é o que permite a busca textual dos arquivos nele indexados. A utilização da ferramenta é bastante facilitada por não exigir instalação de nenhuma ferramenta/ambiente para criação e/ou gerenciamento da base de dados, este trabalho pode ser feito diretamente a partir do código das aplicações que utilizam o SQLite como persistência de dados. Outra vantagem é que o espaço de armazenamento é bastante reduzido, o banco existe em apenas um arquivo ".db" que consome pouco espaço em disco mesmo após a inserção de dados. Para exemplificação, durante os testes realizados em desenvolvimento, o espaço ocupado pelos arquivos pdf dos diários oficiais obtidos a partir do site da prefeitura de Uberlândia correspondentes ao período de 01/06/2026 até 23/07/2026 foi de 84,9 MB, já o espaço ocupado pelo banco de dados (arquivo "udi.db") com o conteúdo textual dos documentos pdf já indexados ocupa apenas 14,6 MB.
-%<Neste item devem ser apresentados os softwares de desenvolvimento (linguagem de programação, banco de dados, ferramentas, etc.), equipamentos de hardware e redes que sejam essenciais para o desenvolvimento do sistema, Frameworks, Bibliotecas, .>
-
-\subsection{Linguagens de desenvolvimento}
-%<Listar, definir referenciar e descrever as linguagens de desenvolvimento utilizadas.>
-Para o desenvolvimento das aplicações que compõem o sistema foram utilizadas três linguagens de programação: Python, C\# e TypeScript.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Linguagens de desenvolvimento}
-    \label{tab:tabela_linguagens_dsv}
-    \begin{tabularx}{\textwidth}{l l X}
-        \toprule
-        Linguagem & Versão & Descrição \\
-        \midrule
-        Python & 3.14 &Linguagem de script de alto nível. Usada no módulo de scraping para obtenção e indexação dos documentos. \\
-        C\# & 13.0 &Linguagem orientada a objetos pertencente ao ecossistema .NET. Usada no módulo de backend para desenvolvimento da API REST que serve ao frontend web. \\
-        TypeScript & 6.0.2 &Linguagem de script que é uma extensão do JavaScript, adicionando tipagem. Usada no módulo de frontend para o desenvolvimento da pagina web de buscas. \\
-        \bottomrule
-    \end{tabularx}
-    \fonte{O Autor (2026).}
-\end{table}
-
-As linguagens foram escolhidas levando em consideração dois fatores principais, sendo eles, o conhecimento prévio do autor no uso da linguagem e a facilidade de implementação dos recursos necessários em cada módulo. O objetivo foi facilitar ao máximo o desenvolvimento e manutenção dos diferentes módulos da aplicação.
-
-A escolha do Python para o módulo de scraping se deu por ser uma linguagem interpretada e de fácil execução, com ampla quantidade de bibliotecas já existentes que facilitam o trabalho com requisições web (para obtenção dos documentos) e manipulação de arquivos (para leitura e indexação na base de dados), além de possuir o módulo de suporte ao banco de dados SQLite dentro da biblioteca padrão da linguagem.
-
-No caso do módulo de backend, a familiaridade do autor com o ambiente .NET foi o principal fator de escolha, o que permitiu maior agilidade no desenvolvimento deste módulo. Por fim, no módulo de frontend, o TypeScript foi escolhido por ser uma ferramenta amplamente utilizada no contexto do desenvolvimento web moderno.
 
 \section{Padrões de Projetos Utilizados}
 
@@ -84,25 +45,71 @@ Como já citado, a implementação faz uso do padrão de organização em camada
 
 %<Neste item devm ser descritos os padrões de projeto utilizados no desenvolvimento que soluções genéricas e comprovadas para problemas de design que surgem com frequência no desenvolvimento de software. Eles são descrições de alto nível de como resolver um problema específico, facilitando o desenvolvimento, a manutenção e a escalabilidade dos projetos.>
 
-\subsection{Bibliotecas}
+%-----
 
-Para as bibliotecas utilizadas nas aplicações desenvolvidas, além das bibliotecas padrão de cada ferramenta utilizada para o desenvolvimento, algumas bibliotecas externas foram utilizadas para obtenção de melhores resultados.
-Em todas as ferramentas desenvolvidas neste trabalho foram utilizadas bibliotecas auxiliares, as mais notáveis estão listadas na tabela \ref{tab:tabela_bibliotecas_utilizadas}: 
+\section{Tecnologias Utilizadas no Desenvolvimento}
+
+A escolha das ferramentas para desenvolvimento do sistema foi focada na facilidade que cada ferramenta oferece para atingir o objetivo de operação de cada camada, além da familiaridade do autor com as mesmas. 
+
+No caso da camada de \textit{scraping} e indexação (dados), o desenvolvimento foi feito usando Python 3.14, sendo as três principais bibliotecas utilizadas, a \textit{pypdf}, para leitura e extração textual dos documentos, a "Requests", para obtenção das páginas web, e a \textit{BeautifulSoup}, para \textit{parsing} dos \ac{HTML} obtidos. Além delas foram utilizadas bibliotecas padrão da linguagem, que contém ferramentas para trabalho com diretórios, arquivos e também acesso ao banco de dados SQLite.
+
+Já na camada de backend (serviços), foi utilizado o \textit{framework} .NET 9, usando linguagem C\#, com as principais bibliotecas utilizadas sendo a \textit{Microsoft.Data.Sqlite}, para conexão com a base de dados, \textit{Serilog}, para geração de logs, \textit{Scalar}, para geração de documentação da API e as bibliotecas \textit{Moq} e \textit{xunit}, que são utilizadas nos testes unitários.
+
+Na camada de frontend (apresentação), foi utilizado Typescript através do ReactJs em conjunto com a ferramenta de construção Vite para criação da interface de usuário web. Foram usadas duas bibliotecas principais, sendo elas a \textit{tanstack/react-query} para gerenciamento de dados e a \textit{zustand} para gerenciamento de estados.
+
+O banco de dados SQLite é a ferramenta central, já que o recurso de FTS (Full Text Search) do próprio SQLite é o que permite a busca textual dos arquivos nele indexados. A utilização da ferramenta é bastante facilitada por não exigir instalação de nenhuma ferramenta/ambiente para criação e/ou gerenciamento da base de dados. A criação e o gerenciamento da base podem ser realizados diretamente pelo código das aplicações que utilizam o SQLite para a persistência dos dados. Outra vantagem é o armazenamento reduzido: toda a base de dados, incluindo o índice textual, fica contida em um único arquivo, que ocupa pouco espaço em disco mesmo após a indexação dos documentos. Durante os testes realizados em desenvolvimento, por exemplo, os arquivos PDF dos Diários Oficiais de Uberlândia publicados entre 01/06/2026 e 23/07/2026 ocupavam 84,9 MB, enquanto o banco de dados com o conteúdo textual desses mesmos documentos já indexado (arquivo \texttt{udi.db}) ocupava apenas 14,6 MB, cerca de 17\% do espaço dos arquivos originais.
+%<Neste item devem ser apresentados os softwares de desenvolvimento (linguagem de programação, banco de dados, ferramentas, etc.), equipamentos de hardware e redes que sejam essenciais para o desenvolvimento do sistema, Frameworks, Bibliotecas, .>
+
+\subsection{Linguagens de desenvolvimento}
+%<Listar, definir referenciar e descrever as linguagens de desenvolvimento utilizadas.>
+Para o desenvolvimento das aplicações que compõem o sistema foram utilizadas três linguagens de programação: Python, C\# e TypeScript.
 
 \begin{table}[htbp]
+    \centering
+    \caption{Linguagens de desenvolvimento}
+    \label{tab:tabela_linguagens_dsv}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        Linguagem & Versão & Descrição \\
+        \midrule
+        Python & 3.14 &Linguagem de script de alto nível. Usada no módulo de \textit{scraping} para obtenção e indexação dos documentos. \\
+        C\# & 13.0 &Linguagem orientada a objetos pertencente ao ecossistema .NET. Usada no módulo de backend para desenvolvimento da API REST que serve ao frontend web. \\
+        TypeScript & 6.0.2 &Linguagem de script que é uma extensão do JavaScript, adicionando tipagem. Usada no módulo de frontend para o desenvolvimento da pagina web de buscas. \\
+        \bottomrule
+    \end{tabularx}
+    \fonte{O Autor (2026).}
+\end{table}
+
+As linguagens foram escolhidas levando em consideração dois fatores principais, sendo eles, o conhecimento prévio do autor no uso da linguagem e a facilidade de implementação dos recursos necessários em cada módulo. O objetivo foi facilitar ao máximo o desenvolvimento e manutenção dos diferentes módulos da aplicação.
+
+A escolha do Python para o módulo de \textit{scraping} se deu por ser uma linguagem interpretada e de fácil execução, com ampla quantidade de bibliotecas já existentes que facilitam o trabalho com requisições web (para obtenção dos documentos) e manipulação de arquivos (para leitura e indexação na base de dados), além de possuir o módulo de suporte ao banco de dados SQLite dentro da biblioteca padrão da linguagem.
+
+No caso do módulo de backend, a familiaridade do autor com o ambiente .NET foi o principal fator de escolha, o que permitiu maior agilidade no desenvolvimento deste módulo. Por fim, no módulo de frontend, o TypeScript foi escolhido por ser uma ferramenta amplamente utilizada no contexto do desenvolvimento web moderno.
+
+
+
+\subsection{Bibliotecas}
+
+Além das bibliotecas padrão de cada linguagem, os módulos do sistema utilizam bibliotecas externas que oferecem recursos prontos para tarefas específicas, como a extração de texto de arquivos PDF, a realização de requisições \ac{HTTP}, o acesso à base de dados e o gerenciamento de estado da interface. As principais bibliotecas utilizadas são apresentadas na tabela \ref{tab:tabela_bibliotecas_utilizadas}.
+
+\begin{table}[H]
     \centering
     \caption{Bibliotecas utilizadas}
     \label{tab:tabela_bibliotecas_utilizadas}
     \begin{tabularx}{\textwidth}{l l X}
         \toprule
-        Ferramenta & Módulo & Função \\
+        Biblioteca & Módulo & Função \\
         \midrule
-        pypdf & Scraping &  Manipulação de arquivos PDF \\ 
-        BeautifulSoup & Scraping &  Extração de dados de arquivos HTML \\ 
-        Microsoft.Data.Sqlite & API Backend &  Interação com base de dados SQLite no sistema .NET \\
-        Scalar & API Backend &  Criação de documentação interativa \\ 
-        react-query & Frontend & Gerenciamento de estado assíncrono e busca de dados na API \\
-        zustand & Frontend &   Gerenciamento de estado global de dados \\
+        Requests & \textit{Scraping} & Realização das requisições \ac{HTTP} ao portal da prefeitura \\
+        BeautifulSoup & \textit{Scraping} & Extração de dados das páginas \ac{HTML} obtidas \\
+        pypdf & \textit{Scraping} & Leitura e extração do texto dos arquivos PDF \\
+        Microsoft.Data.Sqlite & \textit{Backend} & Conexão e execução de consultas na base de dados SQLite \\
+        Serilog & \textit{Backend} & Geração de \textit{logs} da aplicação \\
+        Scalar & \textit{Backend} & Geração da documentação interativa da \ac{API} \\
+        xUnit & \textit{Backend} & Estrutura para escrita e execução dos testes unitários \\
+        Moq & \textit{Backend} & Criação de objetos simulados (\textit{mocks}) para os testes unitários \\
+        TanStack Query & \textit{Frontend} & Requisições à \ac{API} e gerenciamento dos dados assíncronos \\
+        Zustand & \textit{Frontend} & Gerenciamento do estado global da interface \\
         \bottomrule
     \end{tabularx}
     \fonte{O Autor (2026).}
@@ -111,16 +118,22 @@ Em todas as ferramentas desenvolvidas neste trabalho foram utilizadas biblioteca
 %<Listar, definir referenciar e descrever as bibliotecas utilizadas no desenvolvimento.>
 \subsection{Ferramentas Auxiliares}
 
-As principais ferramentas auxiliares utilizadas foram o Visual Studio, que é uma \ac{IDE} (Ambiente de Desenvolvimento Integrado)
-voltada para o desenvolvimento de aplicações do ecossistema .NET, usada para o desenvolvimento da API do módulo de backend, e o Visual Studio Code, que é um editor de texto voltado para o desenvolvimento de software com capacidade para oferecer suporte a diferentes linguagens e ambientes de desenvolvimento, nele foram desenvolvidos os módulos de scraping e frontend.
+As ferramentas auxiliares utilizadas no desenvolvimento do sistema foram:
 
-Além dos editores, é possível listar também a ferramenta git, usada para o versionamento de código dos projetos.
+\begin{itemize}
+    \item \textbf{Visual Studio:} \ac{IDE} voltado ao desenvolvimento de aplicações do ecossistema .NET, utilizado no desenvolvimento da \ac{API} do módulo de \textit{backend};
+    \item \textbf{Visual Studio Code:} editor de código-fonte com suporte a diferentes linguagens por meio de extensões, utilizado no desenvolvimento dos módulos de \textit{scraping} e de \textit{frontend};
+    \item \textbf{Git:} sistema de controle de versão, utilizado para o versionamento do código-fonte dos três módulos;
+    \item \textbf{Docker e Docker Compose:} ferramentas de conteinerização, utilizadas para empacotar e executar a \ac{API} e o \textit{frontend} no servidor;
+    \item \textbf{PlantUML:} ferramenta para geração de diagramas a partir de descrições textuais, utilizada na elaboração dos diagramas \ac{UML} apresentados neste trabalho.
+\end{itemize}
+
 
 %<Listar, definir referenciar e descrever as ferramentas auxiliares utilizadas no desenvolvimento.>
 
 \subsection{Sistemas e componentes externos utilizados}
 
-O uso de sistemas e componentes complementares ficou mais direcionado na implantação do sistema em um servidor próprio que foi utilizado durante o desenvolvimento. Dentre estes, os mais relevantes a serem citados são: Docker, Nginx, Ubuntu Server e Cloudflare Tunnels.
+Os sistemas e componentes externos estão relacionados principalmente à obtenção dos documentos e à implantação do sistema no servidor próprio utilizado durante o desenvolvimento. Os principais são o Docker, o Nginx, o Ubuntu Server e o Cloudflare Tunnel, descritos na tabela \ref{tab:tabela_sistemas_e_componentes_externos}.
 
 \begin{table}[htbp]
     \centering
@@ -130,10 +143,12 @@ O uso de sistemas e componentes complementares ficou mais direcionado na implant
         \toprule
         Componente & Descrição \\
         \midrule
-        Docker & Plataforma utilizada para executar a API .NET e o servidor web Nginx em contêineres isolados \\
+        Docker & Plataforma utilizada para executar a API .NET e o servidor web Nginx em contêineres isolados. \\
         Nginx & Servidor web responsável por disponibilizar os arquivos estáticos do frontend React e atuar como proxy reverso, encaminhando as requisições destinadas à API para o contêiner correspondente. \\
         Ubuntu Server & Sistema operacional do servidor utilizado para hospedar a aplicação, executar os contêineres Docker e disponibilizar o ambiente necessário para a execução do processo de coleta e indexação dos documentos. \\
         Cloudflare Tunnels & Serviço utilizado para estabelecer uma conexão segura entre o servidor de origem e a infraestrutura da Cloudflare, permitindo disponibilizar a aplicação externamente por meio de um domínio público sem exigir a exposição direta das portas do servidor à Internet. \\
+        Portal da Prefeitura de Uberlândia & Sistema externo de onde o módulo de \textit{scraping} obtém a listagem e os arquivos PDF dos diários oficiais, e para onde a interface direciona o usuário ao acessar o documento original. \\
+        systemd & Gerenciador de serviços do Linux, utilizado para agendar a execução diária do processo de coleta e indexação por meio de um \textit{timer}. \\
         \bottomrule
     \end{tabularx}
     \fonte{O Autor (2026).}
@@ -144,7 +159,7 @@ O uso de sistemas e componentes complementares ficou mais direcionado na implant
 %---------------------------------------------------------------------------
 \section{Instalação e Configurações}
 
-Nesta seção é descrita o processo de instalação e configuração das aplicações envolvidas no sistema de indexação e busca de diários, o sistema funciona como uma aplicação web e sua implementação é composta em quatro partes:
+Nesta seção é descrita o processo de instalação e configuração das aplicações envolvidas no sistema de indexação e busca de diários. O sistema funciona como uma aplicação web e sua implementação é composta em quatro partes:
 
 \begin{enumerate}
     \item Scraper em Python: responsável pela coleta e extração do conteúdo dos arquivos.
@@ -153,9 +168,9 @@ Nesta seção é descrita o processo de instalação e configuração das aplica
     \item Configuração do ambiente de execução.
 \end{enumerate}
 
-A persistência dos dados é feita através do SQLite, com utilização do mecanismo SQLite FTS (Full-Text Search) para as consultas textuais. Durante o desenvolvimento, a aplicação foi hospedada em um servidor Ubuntu utilizando Docker para executar os componentes da API REST e o frontend React, já o scraper é executado diretamente no sistema operacional do servidor, onde um script de execução foi configurado para que o processo de busca e indexação aconteça de forma automatizada durante o período de testes da aplicação. Os componentes do sistema de busca possuem arquivos de configuração separados, durante a implantação se faz necessário ajustar estes arquivos de acordo com o ambiente em que o sistema está sendo executado, a principal razão disto é que os diferentes módulos do sistema compartilham o diretório de dados onde os arquivos SQLite são armazenados.
+A persistência dos dados é feita através do SQLite, com utilização do mecanismo SQLite FTS (Full-Text Search) para as consultas textuais. Durante o desenvolvimento, a aplicação foi hospedada em um servidor Ubuntu utilizando Docker para executar os componentes da API REST e o \textit{frontend} React. O scraper é executado diretamente no sistema operacional do servidor, onde um script de execução foi configurado para que o processo de busca e indexação aconteça de automaticamente durante o período de testes da aplicação. Cada componente do sistema possui seus próprios arquivos de configuração, que devem ser ajustados durante a implantação de acordo com o ambiente de execução. Esse ajuste é necessário principalmente porque os módulos compartilham o diretório de dados em que os arquivos SQLite são armazenados e, portanto, precisam apontar para o mesmo caminho.
 
-As descrições de instalação e configuração deste trabalho são feitas a partir do processo de implantação que foi realizado durante o desenvolvimento e testes do sistema de buscas em um servidor próprio, é possível executar as aplicações individualmente diretamente no sistema operacional sem a necessidade do processo aqui descrito utilizando Docker e Nginx, porém, a descrição apresentada nas seções seguintes buscam se aproximar de um ambiente real de execução do sistema, utilizando Docker e Nginx para a execução das aplicações e distribuição web.
+As instruções de instalação e configuração apresentadas nas seções seguintes são baseadas na implantação realizada em servidor próprio durante o desenvolvimento e os testes do sistema. Embora as aplicações também possam ser executadas individualmente, diretamente no sistema operacional, optou-se por descrever a implantação com Docker e Nginx, por se aproximar de um ambiente real de execução e de disponibilização do sistema na web.
 
 %<Neste item devem ser descritos os requisitos necessários para instalação e configuração do sistema.>
 \subsection{Pré-requisitos do Sistema}
@@ -185,35 +200,26 @@ O processo de coleta dos documentos requer a instalação do Python e um ambient
 
 O servidor precisa ter, no mínimo, para a implantação do sistema, a capacidade de execução do Docker e Docker Compose, Python 3 e ambiente virtual, espaço em disco suficiente para armazenamento dos arquivos e banco de dados dos Diários Oficiais, permissão de leitura e escrita no diretório utilizado pelo banco de dados e acesso a internet para o acesso aos portais municipais e disponibilização do sistema externamente.
 
-Já para o ambiente de desenvolvimento/compilação dos componentes do sistema de busca são necessários algumas ferramentas, sendo elas:
+Para o ambiente de desenvolvimento e compilação dos componentes, cada módulo exige um conjunto próprio de ferramentas. Cada projeto declara as bibliotecas que têm dependência em um arquivo próprio. Com isso, as dependências podem ser instaladas automaticamente pelo gerenciador de pacotes de cada linguagem.
 
 \begin{itemize}
-    \item Frontend
-        \begin{itemize}
-            \item Node.js
-            \item npm
-            \item dependências do projeto
-            \item Vite
-        \end{itemize}
+    \item \textbf{\textit{Frontend}:} requer o Node.js e o seu gerenciador de pacotes, o npm. As dependências do projeto, como React, TanStack Query, Zustand e o próprio Vite, estão declaradas no arquivo \texttt{package.json} e são instaladas com o comando \texttt{npm install};
+    \item \textbf{\textit{Backend}:} requer o \ac{SDK} do .NET 9. As dependências são pacotes NuGet, como Microsoft.Data.Sqlite, Serilog, Scalar, xUnit e Moq, declarados nos arquivos de projeto (\texttt{.csproj}). Elas são restauradas automaticamente na compilação ou com o comando \texttt{dotnet restore};
+    \item \textbf{\textit{Scraper}:} requer o Python 3 e o gerenciador de pacotes pip. Recomenda-se a criação de um ambiente virtual (\texttt{venv}), que isola as bibliotecas do \textit{scraper} das demais instaladas no sistema operacional. As dependências estão listadas, com suas versões fixadas, no arquivo \texttt{requirements.txt}, apresentado no código \ref{lst:requirements}, e são instaladas no ambiente virtual com o comando \texttt{pip install -r requirements.txt}.
 \end{itemize}
 
-\begin{itemize}
-    \item Backend
-        \begin{itemize}
-            \item .NET \ac{SDK} 9
-            \item dependências NuGet do projeto
-        \end{itemize}
-\end{itemize}
-
-\begin{itemize}
-    \item Scraper
-        \begin{itemize}
-            \item Python 3
-            \item pip
-            \item ambiente virtual Python
-            \item dependências listadas no requirements.txt
-        \end{itemize}
-\end{itemize}
+\begin{lstlisting}[style=treestyle, caption={Arquivo requirements.txt do \textit{scraper}}, label={lst:requirements}]
+beautifulsoup4==4.14.3
+certifi==2025.11.12
+charset-normalizer==3.4.4
+idna==3.11
+requests==2.32.5
+soupsieve==2.8
+typing_extensions==4.15.0
+urllib3==2.6.2
+pypdf==6.19.0
+\end{lstlisting}
+\fonte{O Autor (2026).}
 
 Para o usuário final, não são necessários componentes adicionais instalados. O acesso ao sistema pode ser feito através de um navegador web pela internet, uma vez que os componentes de processamento são executados no servidor.
 
@@ -236,7 +242,7 @@ js_diarios_ui/dist/
     \item O diretório contendo os arquivos da aplicação é copiado para o servidor em um diretório que é posteriormente acessado pelo Nginx para disponibilização da aplicação na web.
 \end{enumerate}
 
-Portanto, o ambiente no servidor não executa código React diretamente. Os arquivos Typescript são transformados em arquivos estáticos que são disponibilizados pelo servidor web. O contêiner do Nginx ("diarios-ui") recebe o diretório com os arquivos estáticos montado em um volume somente leitura no contêiner, dessa forma o Nginx disponibiliza diretamente os arquivos gerados pelo comando de construção do frontend, essa estrutura permite que ao gerar novas versões da aplicação, os novos arquivos resultantes do processo de construção apenas substituam os arquivos antigos no diretório do servidor, assim o Nginx passa a servir os novos arquivos na web.
+Portanto, o ambiente do servidor não executa o código React diretamente. Em vez disso, os arquivos TypeScript são compilados em arquivos estáticos, posteriormente distribuídos pelo servidor web. Para isso, o contêiner Nginx ("diarios-ui") recebe o diretório correspondente montado como um volume somente leitura, passando a servir diretamente o conteúdo gerado pelo processo de build do front-end. Essa arquitetura garante que, a cada nova versão da aplicação, os artefatos recém-gerados substituam os anteriores no diretório do servidor, permitindo que o Nginx passe a disponibilizá-los imediatamente na web.
 
 \subsubsection{Backend}
 Para o backend, o desenvolvimento fica contido à IDE do Visual Studio, onde a aplicação é desenvolvida e testada localmente em um ambiente integrado. Partindo para o processo de implantação, sua publicação é semelhante ao processo do frontend:
@@ -257,7 +263,7 @@ dotnet_diarios_api/Diarios.Api/bin/Release/net9.0/publish/
 O diretório gerado pela construção contém o assembly principal da aplicação, este diretório é compartilhado em um volume com o contêiner da API onde a aplicação é executada, este contêiner não fica exposto na web, o contêiner do Nginx redireciona chamadas feitas para a API pela web para a aplicação. No caso da API, uma configuração adicional é necessária após a implantação pois a aplicação precisa acessar o diretório onde está armazenada a base de dados SQLite, esta configuração é descrita nas seções seguintes.
 
 \subsubsection{Scraper}
-Para o módulo do scraper o processo é um pouco diferente dos dois módulos anteriores, o scraper utiliza um ambiente virtual próprio para evitar que suas dependências sejam instaladas globalmente no sistema operacional, isto vale tanto para o ambiente de desenvolvimento como para o ambiente de implantação. Por se tratar de uma linguagem interpretada, não é necessário que seja feita a compilação dos arquivos de código da aplicação, a execução pode ser feita diretamente ao passar o arquivo de script principal do scraper para o interpretador da linguagem Python. O repositório do código do scraper possui um arquivo "requirements.txt" que permite a ferramenta "pip" do Python obter as dependências necessárias do projeto dentro do ambiente virtual criado.
+Para o módulo de \textit{scraping} o processo é um pouco diferente dos dois módulos anteriores, o scraper utiliza um ambiente virtual próprio para evitar que suas dependências sejam instaladas globalmente no sistema operacional, isto vale tanto para o ambiente de desenvolvimento como para o ambiente de implantação. Por se tratar de uma linguagem interpretada, não é necessário que seja feita a compilação dos arquivos de código da aplicação, a execução pode ser feita diretamente ao passar o arquivo de script principal do scraper para o interpretador da linguagem Python. O repositório do código do scraper possui um arquivo "requirements.txt" que permite a ferramenta "pip" do Python obter as dependências necessárias do projeto dentro do ambiente virtual criado.
 
 Após a criação do ambiente virtual e obtenção das dependências do projeto, o scraper deve ser executado utilizando do interpretador Python presente no diretório do ambiente virtual, permitindo que o projeto tenha acesso as dependências previamente definidas. Além disso, uma configuração adicional é necessária no arquivo de configuração presente no diretório do projeto do scraper, para certificação de que o scraper está acessando o mesmo diretório de base dados que a API, já que o banco de dados é compartilhado entre os dois módulos do sistema de buscas. Esta configuração é demonstrada nas seções seguintes.
 
@@ -270,7 +276,7 @@ No servidor, o projeto foi disponibilizado no diretório:
 
 Onde também está presente o ambiente virtual do Python, que é criado com o comando:
 \begin{lstlisting}[caption={}, label={run:python_scraper_venv_create}, language=bash]
-python3 -m venv venv
+python3 -m venv .venv
 \end{lstlisting}\noindent
 
 Após a criação do ambiente virtual, as dependências do projeto são instaladas com os comandos:
@@ -626,10 +632,11 @@ Além dos testes funcionais, foram implementados testes unitários para a API do
 %Por conter todos os testes do sistema, este plano poderá ser um anexo na documentação do sistema. Alguns tipos de testes a serem realizados são: teste de funcionalidades, teste de usabilidade, teste de desempenho, teste de carga, teste de stress, teste de volume, teste de segurança e controle de acesso, teste de tolerância a falhas e recuperação, teste de configuração, teste de instalação, etc..>
 
 \subsection{Execução do Plano de Testes }
+\label{sec:execucao_testes}
 
 Os casos de testes funcionais foram executados manualmente sobre o sistema implantado no servidor de desenvolvimento, utilizando a base de dados com os diários obtidos do site da prefeitura de Uberlândia. Todos os casos de teste apresentaram resultado esperado.
 
-Em relação ao caso de teste 8 (CT08), o tokenizador do FTS5 foi configurado com a opção \texttt{remove\_diacritics 0}, que mantém a diferenciação entre caracteres acentuados e não acentuados. Desta forma sendo necessário que o usuário informe o termo de busca com acentuação correta. Este comportamento pode impactar na experiência de busca.
+Em relação ao caso de teste 8 (CT08), o tokenizador do FTS5 foi configurado com a opção \texttt{remove\_diacritics 0}, que mantém a diferenciação entre caracteres acentuados e não acentuados. Desta forma sendo necessário que o usuário informe o termo de busca com acentuação correta. Essa configuração foi adotada para priorizar a precisão dos resultados: sem ela, palavras com significados distintos, como ``secretaria'' (órgão) e ``secretária'' (cargo), ou ``país'' e ``pais'', seriam tratadas como o mesmo termo, aumentando a quantidade de resultados que não correspondem à busca pretendida. Além disso, a configuração mantém a coerência com a prévia exibida na interface, que localiza e destaca o termo pesquisado comparando o texto de forma literal. Caso o índice ignorasse a acentuação, documentos seriam retornados sem que o termo pudesse ser destacado no trecho exibido ao usuário.  Como contrapartida, buscas digitadas sem acento deixam de encontrar palavras acentuadas, limitação que pode ser tratada em trabalhos futuros, por exemplo, permitindo ao usuário escolher entre os dois modos de busca.
 
 Para os testes unitários, as 35 execuções foram aprovadas sem falha, com a cobertura apresentada na tabela \ref{tab:cobertura-codigo}.
 
@@ -651,7 +658,7 @@ Para os testes unitários, as 35 execuções foram aprovadas sem falha, com a co
   \fonte{O Autor (2026).}
 \end{table}
 
-A avaliação de usabilidade foi realizada entre 3 e 16 de novembro de 2026, por meio de um formulário online respondido após o uso do sistema. Participaram 8 usuários, que acessaram o sistema pela internet e realizaram buscas livres.  A tabela \ref{tab:perfil_participantes} apresenta o perfil dos participantes.
+A avaliação de usabilidade, cujos resultados são apresentados na seção \ref{sec:resultados_alcancados_sistema}, foi realizada entre 3 e 16 de novembro de 2026, por meio de um formulário online respondido após o uso do sistema. Participaram 8 usuários, que acessaram o sistema pela internet e realizaram buscas livres.  A tabela \ref{tab:perfil_participantes} apresenta o perfil dos participantes.
 
 \begin{table}[htbp]
     \centering
@@ -769,6 +776,7 @@ Com a separação de módulos, é possível a alteração ou até mesmo substitu
 
 %---------------------------------------------------------------------------
 \section{Resultados Alcançados com o Sistema}
+\label{sec:resultados_alcancados_sistema}
 
 Ao final do desenvolvimento, o sistema foi implantado no servidor de testes como descrito neste capítulo e operou de forma contínua durante o período de testes com usuários reais. Para o período de testes foram indexados 1917 diários oficiais do município de Uberlândia, correspondentes às publicações de 10/06/2019 a 30/09/2026, todos disponíveis para consulta textual, filtragem por data e por edição através da interface web.
 
