@@ -33,7 +33,7 @@ Como requisitos mínimos de infraestrutura para execução do sistema, usando co
 
 No desenvolvimento do sistema foram utilizadas abordagens e padrões de projeto com o objetivo de organizar e facilitar a manutenção das aplicações envolvidas nos diferentes módulos, organizando a estrutura de código e separando responsabilidades. Os principais padrões utilizados estão relacionados à API do módulo backend, com separação de camadas, regras de negócio e acesso à base de dados.
 
-O padrão Repository foi utilizado na camada de acesso aos dados, esta abordagem concentra as operações de leitura e manipulação do banco de dados em classes específicas, evitando que as outras camadas da aplicação tenham acesso direto aos mecanismos relacionados a persistência dos dados.
+O padrão Repository foi utilizado na camada de acesso aos dados, esta abordagem concentra as operações de leitura e manipulação do banco de dados em classes específicas, evitando que as outras camadas da aplicação tenham acesso direto aos mecanismos relacionados à persistência dos dados.
 
 A aplicação também utiliza uma camada de serviços, operada por uma classe de serviço que é responsável por intermediar a comunicação entre os controladores (que são responsáveis pelas requisições) e a camada de repositório. Esta abordagem permite concentrar a aplicação das regras de operação em uma camada específica.
 
@@ -74,7 +74,7 @@ Para o desenvolvimento das aplicações que compõem o sistema foram utilizadas 
         \midrule
         Python & 3.14 &Linguagem de script de alto nível. Usada no módulo de \textit{scraping} para obtenção e indexação dos documentos. \\
         C\# & 13.0 &Linguagem orientada a objetos pertencente ao ecossistema .NET. Usada no módulo de backend para desenvolvimento da API REST que serve ao frontend web. \\
-        TypeScript & 6.0.2 &Linguagem de script que é uma extensão do JavaScript, adicionando tipagem. Usada no módulo de frontend para o desenvolvimento da pagina web de buscas. \\
+        TypeScript & 6.0.2 &Linguagem de script que é uma extensão do JavaScript, adicionando tipagem. Usada no módulo de frontend para o desenvolvimento da página web de buscas. \\
         \bottomrule
     \end{tabularx}
     \fonte{O Autor (2026).}
@@ -159,7 +159,7 @@ Os sistemas e componentes externos estão relacionados principalmente à obtenç
 %---------------------------------------------------------------------------
 \section{Instalação e Configurações}
 
-Nesta seção é descrita o processo de instalação e configuração das aplicações envolvidas no sistema de indexação e busca de diários. O sistema funciona como uma aplicação web e sua implementação é composta em quatro partes:
+Esta seção descreve o processo de instalação e configuração das aplicações envolvidas no sistema de indexação e busca de diários. O sistema funciona como uma aplicação web e sua implementação é composta em quatro partes:
 
 \begin{enumerate}
     \item Scraper em Python: responsável pela coleta e extração do conteúdo dos arquivos.
@@ -175,7 +175,7 @@ As instruções de instalação e configuração apresentadas nas seções segui
 %<Neste item devem ser descritos os requisitos necessários para instalação e configuração do sistema.>
 \subsection{Pré-requisitos do Sistema}
 
-A execução do sistema requer uma infraestrutura capaz de hospedar os componentes que fazem parte do sistema de busca. O ambiente de implantação deste trabalho utiliza um servidor com sistema operacional Ubuntu Server, Docker e Docker compose para execução dos componentes web da aplicação. Além destes, é possivel também listar algumas outras ferramentas utilizadas:
+A execução do sistema requer uma infraestrutura capaz de hospedar os componentes que fazem parte do sistema de busca. O ambiente de implantação deste trabalho utiliza um servidor com sistema operacional Ubuntu Server, Docker e Docker compose para execução dos componentes web da aplicação. Além destes, é possível também listar algumas outras ferramentas utilizadas:
 
 \begin{table}[htbp]
     \centering
@@ -265,7 +265,7 @@ O diretório gerado pela construção contém o assembly principal da aplicaçã
 \subsubsection{Scraper}
 Para o módulo de \textit{scraping} o processo é um pouco diferente dos dois módulos anteriores, o scraper utiliza um ambiente virtual próprio para evitar que suas dependências sejam instaladas globalmente no sistema operacional, isto vale tanto para o ambiente de desenvolvimento como para o ambiente de implantação. Por se tratar de uma linguagem interpretada, não é necessário que seja feita a compilação dos arquivos de código da aplicação, a execução pode ser feita diretamente ao passar o arquivo de script principal do scraper para o interpretador da linguagem Python. O repositório do código do scraper possui um arquivo "requirements.txt" que permite a ferramenta "pip" do Python obter as dependências necessárias do projeto dentro do ambiente virtual criado.
 
-Após a criação do ambiente virtual e obtenção das dependências do projeto, o scraper deve ser executado utilizando do interpretador Python presente no diretório do ambiente virtual, permitindo que o projeto tenha acesso as dependências previamente definidas. Além disso, uma configuração adicional é necessária no arquivo de configuração presente no diretório do projeto do scraper, para certificação de que o scraper está acessando o mesmo diretório de base dados que a API, já que o banco de dados é compartilhado entre os dois módulos do sistema de buscas. Esta configuração é demonstrada nas seções seguintes.
+Após a criação do ambiente virtual e obtenção das dependências do projeto, o scraper deve ser executado utilizando do interpretador Python presente no diretório do ambiente virtual, permitindo que o projeto tenha acesso às dependências previamente definidas. Além disso, uma configuração adicional é necessária no arquivo de configuração presente no diretório do projeto do scraper, para certificação de que o scraper está acessando o mesmo diretório de base de dados que a API, já que o banco de dados é compartilhado entre os dois módulos do sistema de buscas. Esta configuração é demonstrada nas seções seguintes.
 
 Outra peculiaridade sobre o scraper é que ele teve sua execução automatizada, permitindo que o processo de coleta e indexação seja executado periodicamente sem a necessidade de intervenção manual. Para a implantação do scraper é feito um processo em duas etapas, a primeira é a configuração do ambiente virtual e instalação das dependências do projeto e a segunda é a configuração do serviço de execução automatizada, que neste trabalho é feita usando o systemd, que é um gerenciador de serviços do Linux.
 
@@ -301,7 +301,7 @@ Antes deste processo, a preparação no servidor começa pela criação dos cont
 
 O contêiner da API utiliza a imagem oficial disponibilizada pela Microsoft para a execução de aplicações .NET, já o contêiner do frontend utiliza a imagem oficial de build do Nginx, isso permite que a execução seja feita sem a necessidade de construção de uma imagem específica da aplicação, o arquivo de configuração contendo a definição desta estrutura é mostrado no bloco de código \ref{cfg:config_docker} mais adiante.
 
-O código \ref{dir:estrutura_servidor} demonstra a estrutura de diretórios que foi criada para o sistema no servidor durante o desenvolvimento do trabalho. Os diretórios "backend" e "frontend" que contém os arquivos gerados da compilação dos aplicações serão montados em volumes nos contêineres, assim como o diretório "data" que também é montado no contêiner da API permitindo que a base de dados SQLite possa ser acessada pela aplicação.
+O código \ref{dir:estrutura_servidor} demonstra a estrutura de diretórios que foi criada para o sistema no servidor durante o desenvolvimento do trabalho. Os diretórios "backend" e "frontend" que contém os arquivos gerados da compilação das aplicações serão montados em volumes nos contêineres, assim como o diretório "data" que também é montado no contêiner da API permitindo que a base de dados SQLite possa ser acessada pela aplicação.
 
 \begin{lstlisting}[style=treestyle, caption={Estrutura de diretórios no servidor}, label={dir:estrutura_servidor}]
 /opt/diariosapp/
@@ -369,7 +369,7 @@ Ambos os arquivos de configuração estão especificados mais adiante nos blocos
         {}[parser{}].MenorAno & Scraper & config.ini & Define o ano limite que o scraper pode buscar. \\ 
         {}[parser.cidades{}] & Scraper & config.ini & Lista de cidades configuradas para indexação de documentos. \\
         {}[logs{}].Path & Scraper & config.ini & Caminho onde o script de logs do scraper deve acessar para armazenar os registros. \\
-        {}[data{}].DownloadsDir & Scraper & config.ini & Caminho onde o scraper deve acessar para armazenar os arquivos pdf dos diarios. \\
+        {}[data{}].DownloadsDir & Scraper & config.ini & Caminho onde o scraper deve acessar para armazenar os arquivos pdf dos diários. \\
         {}[data{}].DataBaseDir & Scraper & config.ini & Caminho onde o scraper deve armazenar a base de dados indexada \\
         ConnectionStrings & API & appsettings.env.json & Caminho onde a API deve encontrar o arquivo de base de dados de determinada cidade. \\
         \bottomrule
@@ -380,7 +380,7 @@ Ambos os arquivos de configuração estão especificados mais adiante nos blocos
 
 \subsection{Arquivos de Configuração}
 
-A maior parte dos arquivos de configuração está relacionada a implantação do sistema no servidor, os blocos de código \ref{cfg:config_python} à \ref{sh:run_scraper_sh} apresentam o conteúdo destes arquivos com trechos de exemplo de configuração.
+A maior parte dos arquivos de configuração está relacionada à implantação do sistema no servidor, os blocos de código \ref{cfg:config_python} à \ref{sh:run_scraper_sh} apresentam o conteúdo destes arquivos com trechos de exemplo de configuração.
 
 \begin{lstlisting}[caption={config.ini}, label={cfg:config_python}, language=Python]
 [parser]
@@ -498,7 +498,7 @@ WantedBy=timers.target
 \end{lstlisting}
 \noindent\fonte{O Autor (2026).}
 
-Os blocos de código \ref{cfg:config_srvc_diarios_scraper} e \ref{cfg:config_srvc_diarios_scraper_timer} apresentam os arquivos de configuração que definem o agendamento da execução do script que gera o comando de busca por diários, no exemplo apresentado esta execução é realizada diariamente após às 23:55.
+Os blocos de código \ref{cfg:config_srvc_diarios_scraper} e \ref{cfg:config_srvc_diarios_scraper_timer} apresentam os arquivos de configuração que definem o agendamento da execução do script que gera o comando de busca por diários, no exemplo apresentado esta execução é realizada diariamente após as 23:55.
 
 \begin{lstlisting}[caption={run-scraper.sh}, label={sh:run_scraper_sh}, language=bash]
 #!/bin/bash
@@ -578,7 +578,7 @@ Além da busca textual, o usuário pode restringir os resultados por meio da fil
 
 \subsubsection{Acesso ao documento original (RF010)}
 
-A partir de qualquer resultado da busca, o usuário pode clicar no botão de visualização do PDF, que abre o arquivo original em uma nova aba do navegador. Onde o documento fica disponível na integra para visualização ou pode ser baixado.
+A partir de qualquer resultado da busca, o usuário pode clicar no botão de visualização do PDF, que abre o arquivo original em uma nova aba do navegador na qual o documento fica disponível na íntegra para visualização ou pode ser baixado.
 
 \begin{figure}[htbp]
     \centering
@@ -617,7 +617,7 @@ A tabela \ref{tab:plano_testes_funcionais} apresenta os casos de teste funcionai
         Nº & Descrição & Resultado esperado & RF \\
         \midrule
         CT01 & Executar o scraper para coletar um grande volume de diários & Arquivos PDF baixados para o diretório de downloads & RF001 \\
-        CT02 & Indexar os diário com texto extraível & Uma linha por página na tabela \texttt{docs\_fts} com o texto da página & RF002, RF003 \\
+        CT02 & Indexar os diários com texto extraível & Uma linha por página na tabela \texttt{docs\_fts} com o texto da página & RF002, RF003 \\
         CT03 & Verificar os metadados de um diário indexado & Registro em \texttt{docs} com edição, data (YYYY-MM-DD) e caminho corretos & RF004 \\
         CT04 & Executar novamente o scraper para um mês já indexado & Nenhum diário duplicado na base de dados & RF001, RF004 \\
         CT05 & Enviar uma requisição válida ao endpoint \texttt{/search} & Resposta em JSON com a lista de diários encontrados & RF005 \\
@@ -641,7 +641,7 @@ Para avaliar a usabilidade do sistema (RNF001), foi planejado um teste com usuá
 O SUS é um questionário de 10 perguntas com respostas em escala Likert de 1 (discordo totalmente) a 5 (concordo totalmente), que
 alternam entre aspectos positivos e negativos do sistema. A partir das respostas dos usuários é calculada uma pontuação de 0 a 100. Para os itens positivos é subtraído 1 da resposta, enquanto para os itens negativos é subtraído de 5 o valor da resposta. A soma dos valores obtidos é multiplicada por 2,5. Além do SUS, o formulário incluiu perguntas sobre o perfil do participante e quatro perguntas abertas sobre a experiência de uso do sistema, permitindo que os usuários descrevam suas impressões e sugestões de melhoria.
 
-Para a interpretação do questionário SUS, foram adotadas duas referências: a média de 68 pontos, observada por \cite{SauroLewis2016} a partir da análise de estudos que aplicaram o SUS, de forma que valores acima deste valor indicam usabilidade acima da média, e a escala de adjetivos proposta por \cite{Bangor2009}, que faz associação de faixas de pontuação a classificações quantitativas, como "bom", "excelente" e "melhor possível".
+Para a interpretação do questionário SUS, foram adotadas duas referências: a média de 68 pontos, observada por \citeonline{SauroLewis2016} a partir da análise de estudos que aplicaram o SUS, de forma que valores acima deste valor indicam usabilidade acima da média, e a escala de adjetivos proposta por \citeonline{Bangor2009}, que faz associação de faixas de pontuação a classificações qualitativas, como ``bom'', ``excelente'' e ``melhor possível''.
 
 Além dos testes funcionais, foram implementados testes unitários para a API do backend, utilizando as bibliotecas xUnit e Moq. Os testes servem para isolar as camadas da aplicação e verificar se o comportamento está dentro do esperado. Ao todo foram implementados 35 testes unitários com o auxílio de IA generativa para acelerar o desenvolvimento, que cobrem:
 
@@ -810,7 +810,7 @@ Ao final do desenvolvimento, o sistema foi implantado no servidor de testes como
 
 Todos os requisitos funcionais definidos no capítulo 2 foram implementados, sendo verificados pelos casos de teste apresentados na tabela \ref{tab:plano_testes_funcionais}. Na API, os 35 testes unitários implementados foram executados com sucesso.
 
-Na avaliação de usabilidade, o sistema obteve pontuação média de 90,6 no questionário SUS, valor bem acima da média de referência de 68 pontos \cite{SauroLewis2016}. Segunda a escala de adjetivos de \cite{Bangor2009}, a pontuação obtida supera o valor associado  à classificação "excelente". Destacam-se as respostas do item 3, em que 87,5\% dos participantes concordam totalmente com a afirmação de que o sistema é fácil de ser usado, e item 10, em que 87,5\% dos participantes discordaram que fosse necessário maior aprendizado para utilização do sistema. Apesar do resultado positivo, deve-se levar em consideração que a amostra de 8 participantes é reduzida, o que serve de indicativo mas não como validação estatística.
+Na avaliação de usabilidade, o sistema obteve pontuação média de 90,6 no questionário SUS, valor bem acima da média de referência de 68 pontos \cite{SauroLewis2016}. Segunda a escala de adjetivos de \citeonline{Bangor2009}, a pontuação obtida supera o valor associado  à classificação "excelente". Destacam-se as respostas do item 3, em que 87,5\% dos participantes concordam totalmente com a afirmação de que o sistema é fácil de ser usado, e item 10, em que 87,5\% dos participantes discordaram que fosse necessário maior aprendizado para utilização do sistema. Apesar do resultado positivo, deve-se levar em consideração que a amostra de 8 participantes é reduzida, o que serve de indicativo mas não como validação estatística.
 
 A figura \ref{fig:sus_respostas} apresenta a distribuição das respostas nos 10 itens do questionário SUS, agrupados entre itens positivos (ímpares) e negativos (pares). Nos itens positivos a concordância do usuário indica que foi uma avaliação favorável, enquanto nos itens negativos a avaliação favorável corresponde as respostas com discordância.
 
@@ -953,7 +953,7 @@ A partir das respostas foi calculada a pontuação SUS, apresentada na figura \r
     \fonte{O autor (2026).}
 \end{figure}
 
-As respostas abertas confirmaram facilidade de uso, a maioria dos participantes não relatou dificuldades, sendo as funcionalidades mais úteis citadas: a pesquisa, o acesso aos PDFs e filtro por datas. Entre as sugestões de melhoria estão a mudança de cor do realce dos termos pesquisados na exibição de diários encontrados, orientação sobre o formato dos termos de busca e adição de uma descrição sobre a finalidade da ferramenta.
+As respostas abertas confirmaram facilidade de uso, a maioria dos participantes não relatou dificuldades, sendo as funcionalidades mais úteis citadas: a pesquisa, o acesso aos arquivos PDF e filtro por datas. Entre as sugestões de melhoria estão a mudança de cor do realce dos termos pesquisados na exibição de diários encontrados, orientação sobre o formato dos termos de busca e adição de uma descrição sobre a finalidade da ferramenta.
 
 %---------------------------------------------------------------------------
 \section{Considerações Sobre o Capítulo}

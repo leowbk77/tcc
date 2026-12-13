@@ -152,7 +152,7 @@ USING fts5(doc_id, pagina, conteudo, tokenize = "unicode61 remove_diacritics 0")
 \end{lstlisting}
 \fonte{O Autor (2026).}
 
-O código \ref{sql:criacao_docs_fts} apresenta a criação da tabela de indexação de documentos. Além das colunas definidas, também é passado para a função fts5 o parâmetro "tokenize" que permite escolher qual algoritmo será utilizado no processo de indexação textual na tabela, além de propriedades para o algoritmo. Neste trabalho foi utilizada a propriedade "remove\_diacritics 0" junto com o algoritmo unicode61, que serve para que o algoritmo faça diferenciação de caracteres como "ç" e "c". Caso a propriedade não seja definida, o algoritmo faz o processo de \textit{tokenização} destes caracteres de forma a considera-los como o mesmo caractere, o que pode refletir em resultados de busca indesejados.
+O código \ref{sql:criacao_docs_fts} apresenta a criação da tabela de indexação de documentos. Além das colunas definidas, também é passado para a função fts5 o parâmetro "tokenize" que permite escolher qual algoritmo será utilizado no processo de indexação textual na tabela, além de propriedades para o algoritmo. Neste trabalho foi utilizada a propriedade "remove\_diacritics 0" junto com o algoritmo unicode61, que serve para que o algoritmo faça diferenciação de caracteres como "ç" e "c". Caso a propriedade não seja definida, o algoritmo faz o processo de \textit{tokenização} destes caracteres de forma a considerá-los como o mesmo caractere, o que pode refletir em resultados de busca indesejados.
 
 \subsection{Dicionário de Dados do Sistema }
 
@@ -185,8 +185,8 @@ A segunda é a tabela "docs\_fts", que é uma tabela criada utilizando o mecanis
         \toprule
         Campo & Tipo & Chave & Descrição \\
         \midrule
-        doc\_id & INTEGER & FK & Campo usado como chave estrangeira que aponta para a chave primaria da tabela docs \\
-         pagina & INTEGER &  &  Campo que armazena o número da página indexada\\
+        doc\_id & INTEGER & FK & Campo usado como chave estrangeira que aponta para a chave primária da tabela docs \\
+         página & INTEGER &  &  Campo que armazena o número da página indexada\\
          conteudo & TEXT &  & Campo que armazena o texto extraído da página \\
         \bottomrule
     \end{tabularx}
@@ -209,7 +209,7 @@ A figura \ref{fig:diagrama_classes_api_back} contém o diagrama de classes da AP
     \fonte{O Autor (2026).}
 \end{figure}
 
- O pacote de requests contém a classe "SearchRequest" que é o modelo de dados que a API espera receber para realizar a busca, nela está definido os campos de termos da busca, datas para a filtragem, edição, último id de documento buscado, limite de documentos na resposta e cidade correspondente. No pacote de Responses a classe "SearchResponse" representa o modelo de retorno da busca, contendo uma lista de resultados encontrados, sendo estes os diários e o conteúdo das páginas que correspondem com os termos pesquisados para exibição de prévia no \textit{frontend}.
+ O pacote de requests contém a classe "SearchRequest" que é o modelo de dados que a API espera receber para realizar a busca, nela estão definidos os campos de termos da busca, datas para a filtragem, edição, último ID de documento buscado, limite de documentos na resposta e cidade correspondente. No pacote de Responses a classe "SearchResponse" representa o modelo de retorno da busca, contendo uma lista de resultados encontrados, sendo estes os diários e o conteúdo das páginas que correspondem com os termos pesquisados para exibição de prévia no \textit{frontend}.
 
  A classe ``LastDiarioInfo'' contém o identificador e a data do último documento retornado, utilizados para a paginação dos resultados. Já a classe ``IndexStatusResponse'' representa a resposta da consulta ao estado da indexação, com a quantidade de diários indexados e as datas do diário mais antigo e do mais recente.
 %<Neste item deve ser apresentado o diagrama de classes completo do sistema. Fzer uma breve descição deste diagrama.>
