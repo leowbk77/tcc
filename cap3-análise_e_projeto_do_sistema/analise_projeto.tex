@@ -205,11 +205,13 @@ A figura \ref{fig:diagrama_classes_api_back} contém o diagrama de classes da AP
     \centering
     \caption{Diagrama de classes da API backend}
     \label{fig:diagrama_classes_api_back}
-    \includegraphics[width=0.7\linewidth]{figs//diagramas/DiagramaClassesApi.png}
+    \includegraphics[width=0.8\linewidth]{figs/diagramas/DiagramaClassesApiV2.png}
     \fonte{O Autor (2026).}
 \end{figure}
 
- O pacote de requests contém a classe "SearchRequest" que é o modelo de dados que a API espera receber para realizar a busca, nela está definido os campos de termos da busca, datas para a filtragem, edição, ultimo id de documento buscado, limite de documentos na resposta e cidade correspondente. No pacote de Responses a classe "SearchResponse" representa o modelo de retorno da busca, contendo uma lista de resultados encontrados, sendo estes os diários e o conteúdo das páginas que correspondem com os termos pesquisados para exibição de prévia no \textit{frontend}.
+ O pacote de requests contém a classe "SearchRequest" que é o modelo de dados que a API espera receber para realizar a busca, nela está definido os campos de termos da busca, datas para a filtragem, edição, último id de documento buscado, limite de documentos na resposta e cidade correspondente. No pacote de Responses a classe "SearchResponse" representa o modelo de retorno da busca, contendo uma lista de resultados encontrados, sendo estes os diários e o conteúdo das páginas que correspondem com os termos pesquisados para exibição de prévia no \textit{frontend}.
+
+ A classe ``LastDiarioInfo'' contém o identificador e a data do último documento retornado, utilizados para a paginação dos resultados. Já a classe ``IndexStatusResponse'' representa a resposta da consulta ao estado da indexação, com a quantidade de diários indexados e as datas do diário mais antigo e do mais recente.
 %<Neste item deve ser apresentado o diagrama de classes completo do sistema. Fzer uma breve descição deste diagrama.>
 %\begin{figure}[h]
 %    \centering
