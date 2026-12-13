@@ -357,7 +357,7 @@ Ambos os arquivos de configuração estão especificados mais adiante nos blocos
 
  A tabela \ref{tab:tabela_variaveis_de_ambiente} lista as principais variáveis de configuração e quais módulos e arquivos elas pertencem:
  
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Variáveis de ambiente e de configuração}
     \label{tab:tabela_variaveis_de_ambiente}
@@ -401,8 +401,7 @@ DataBaseDir = /opt/diariosapp/data/
 \begin{lstlisting}[caption={appsettings.env.json}, label={cfg:config_dotnet}, language=csh]
 {
   "ConnectionStrings": {
-    "udi": "Data Source=/data/udi.db",
-    "monte": "Data Source=/data/monte.db"
+    "udi": "Data Source=/data/udi.db"
   },
 }
 \end{lstlisting}
@@ -553,11 +552,27 @@ Ao final da execução, cada diário coletado passa a ter um registro na tabela 
 
 \subsubsection{Busca textual e exibição dos resultados (RF005, RF006, RF008 e RF009)}
 
+\begin{figure}[htbp]
+    \centering
+    \caption{Exemplo de busca textual e exibição de resultados}
+    \label{fig:busca_textual_resultados}
+    \includegraphics[width=1\linewidth]{figs/prints/busca_textual_resultados.png}
+    \fonte{O Autor (2026).}
+\end{figure}
+
 Para realizar a busca, o usuário deve digitar um ou mais termos no campo de pesquisa e clicar no botão de busca. A interface do sistema então envia uma requisição para a API, que realiza a consulta na base de dados e retorna os resultados encontrados. Cada resultado é exibido em um cartão contendo número de edição, data de publicação, link para acesso ao arquivo PDF do diário e uma prévia do conteúdo das páginas onde o termo buscado foi encontrado.
 
 A prévia do conteúdo atende ao requisito de exibir o trecho onde o termo buscado foi encontrado, permitindo que o usuário verifique se o diário encontrado é relevante para sua pesquisa antes de abrir o arquivo PDF original.
 
 \subsubsection{Filtragem dos resultados (RF007)}
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Exemplo de filtragem de resultados por data}
+    \label{fig:filtragem_data}
+    \includegraphics[width=1\linewidth]{figs/prints/filtragem_data.png}
+    \fonte{O Autor (2026).}
+\end{figure}
 
 Além da busca textual, o usuário pode restringir os resultados por meio da filtragem por data e número de edição. Os filtros podem ser usados em conjunto com os termos de busca ou de forma isolada, neste segundo caso, o sistema lista os diários encontrados exibindo a primeira página de cada um.
 
@@ -565,6 +580,19 @@ Além da busca textual, o usuário pode restringir os resultados por meio da fil
 
 A partir de qualquer resultado da busca, o usuário pode clicar no botão de visualização do PDF, que abre o arquivo original em uma nova aba do navegador. Onde o documento fica disponível na integra para visualização ou pode ser baixado.
 
+\begin{figure}[htbp]
+    \centering
+    \caption{Acesso ao documento original a partir do botão ``Visualizar''}
+    \label{fig:acesso_documento_original}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{cc}
+        \fbox{\includegraphics[height=7.2cm]{figs/prints/bt_visualizar.png}} &
+        \fbox{\includegraphics[height=7.2cm]{figs/prints/bt_visu_aberto.png}} \\[2pt]
+        \small (a) Botão ``Visualizar'' na interface &
+        \small (b) Documento PDF aberto no navegador \\
+    \end{tabular}
+    \fonte{O Autor (2026).}
+\end{figure}
 
 %---------------------------------------------------------------------------
 \section{Testes do Sistema}
