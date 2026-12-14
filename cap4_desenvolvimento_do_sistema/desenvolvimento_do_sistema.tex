@@ -146,7 +146,7 @@ Os sistemas e componentes externos estão relacionados principalmente à obtenç
         Docker & Plataforma utilizada para executar a API .NET e o servidor web Nginx em contêineres isolados. \\
         Nginx & Servidor web responsável por disponibilizar os arquivos estáticos do frontend React e atuar como proxy reverso, encaminhando as requisições destinadas à API para o contêiner correspondente. \\
         Ubuntu Server & Sistema operacional do servidor utilizado para hospedar a aplicação, executar os contêineres Docker e disponibilizar o ambiente necessário para a execução do processo de coleta e indexação dos documentos. \\
-        Cloudflare Tunnels & Serviço utilizado para estabelecer uma conexão segura entre o servidor de origem e a infraestrutura da Cloudflare, permitindo disponibilizar a aplicação externamente por meio de um domínio público sem exigir a exposição direta das portas do servidor à Internet. \\
+        Cloudflare Tunnel & Serviço utilizado para estabelecer uma conexão segura entre o servidor de origem e a infraestrutura da Cloudflare, permitindo disponibilizar a aplicação externamente por meio de um domínio público sem exigir a exposição direta das portas do servidor à Internet. \\
         Portal da Prefeitura de Uberlândia & Sistema externo de onde o módulo de \textit{scraping} obtém a listagem e os arquivos PDF dos diários oficiais, e para onde a interface direciona o usuário ao acessar o documento original. \\
         systemd & Gerenciador de serviços do Linux, utilizado para agendar a execução diária do processo de coleta e indexação por meio de um \textit{timer}. \\
         \bottomrule
@@ -168,7 +168,7 @@ Esta seção descreve o processo de instalação e configuração das aplicaçõ
     \item Configuração do ambiente de execução.
 \end{enumerate}
 
-A persistência dos dados é feita através do SQLite, com utilização do mecanismo SQLite FTS (Full-Text Search) para as consultas textuais. Durante o desenvolvimento, a aplicação foi hospedada em um servidor Ubuntu utilizando Docker para executar os componentes da API REST e o \textit{frontend} React. O scraper é executado diretamente no sistema operacional do servidor, onde um script de execução foi configurado para que o processo de busca e indexação aconteça de automaticamente durante o período de testes da aplicação. Cada componente do sistema possui seus próprios arquivos de configuração, que devem ser ajustados durante a implantação de acordo com o ambiente de execução. Esse ajuste é necessário principalmente porque os módulos compartilham o diretório de dados em que os arquivos SQLite são armazenados e, portanto, precisam apontar para o mesmo caminho.
+A persistência dos dados é feita através do SQLite, com utilização do mecanismo SQLite FTS (Full-Text Search) para as consultas textuais. Durante o desenvolvimento, a aplicação foi hospedada em um servidor Ubuntu utilizando Docker para executar os componentes da API REST e o \textit{frontend} React. O scraper é executado diretamente no sistema operacional do servidor, onde um script de execução foi configurado para que o processo de busca e indexação aconteça automaticamente durante o período de testes da aplicação. Cada componente do sistema possui seus próprios arquivos de configuração, que devem ser ajustados durante a implantação de acordo com o ambiente de execução. Esse ajuste é necessário principalmente porque os módulos compartilham o diretório de dados em que os arquivos SQLite são armazenados e, portanto, precisam apontar para o mesmo caminho.
 
 As instruções de instalação e configuração apresentadas nas seções seguintes são baseadas na implantação realizada em servidor próprio durante o desenvolvimento e os testes do sistema. Embora as aplicações também possam ser executadas individualmente, diretamente no sistema operacional, optou-se por descrever a implantação com Docker e Nginx, por se aproximar de um ambiente real de execução e de disponibilização do sistema na web.
 
@@ -285,14 +285,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 \end{lstlisting}\noindent
 
-Após a configuração do ambiente virtual e instalação das dependências, o scraper pode ser executado, resta configurar o diretório de base de dados onde o scraper deve acessar para indexação dos documentos, esta configuração é feita no arquivo "config.ini" que é apresentado no bloco de código \ref{cfg:config_python} mais adiante. O arquivo de configuração contém o caminho do diretório onde o scraper deve acessar para armazenar os arquivos pdf dos diários (representado pela variável `DownloadsDir`) e também o caminho do diretório onde o scraper deve acessar para armazenar a base de dados indexada (representado pela variável `DatabaseDir`), este último é o mesmo diretório que é montado como volume no contêiner da API.
+Após a configuração do ambiente virtual e instalação das dependências, o scraper pode ser executado, resta configurar o diretório de base de dados onde o scraper deve acessar para indexação dos documentos, esta configuração é feita no arquivo "config.ini" que é apresentado no bloco de código \ref{cfg:config_python} mais adiante. O arquivo de configuração contém o caminho do diretório onde o scraper deve acessar para armazenar os arquivos pdf dos diários (representado pela variável \texttt{DownloadsDir}) e também o caminho do diretório onde o scraper deve acessar para armazenar a base de dados indexada (representado pela variável \texttt{DatabaseDir}), este último é o mesmo diretório que é montado como volume no contêiner da API.
 
 Outras variáveis ainda podem ser configuradas, como o diretório de logs gerados pelo scraper, o ano limite que o scraper deve buscar documentos e a lista de cidades configuradas para indexação de documentos. Como este trabalho se limitou a criação do script de obtenção de documentos no site da prefeitura de Uberlândia então apenas a cidade de Uberlândia foi configurada no arquivo config.ini.
 
 Após isso os arquivos de configuração do serviço de execução automatizada são copiados para o diretório "/etc/systemd/system/" e os comandos de ativação do serviço são executados, permitindo que o scraper seja executado periodicamente sem a necessidade de intervenção manual, esse passo é descrito mais detalhadamente na seção seguinte.
 
 \subsubsection{Servidor}
-Antes deste processo, a preparação no servidor começa pela criação dos contêiners que vão executar os componentes web da aplicação. A arquitetura possui dois contêiners principais:
+Antes deste processo, a preparação no servidor começa pela criação dos contêineres que vão executar os componentes web da aplicação. A arquitetura possui dois contêineres principais:
 
 \begin{enumerate}
     \item diarios-api
@@ -380,7 +380,7 @@ Ambos os arquivos de configuração estão especificados mais adiante nos blocos
 
 \subsection{Arquivos de Configuração}
 
-A maior parte dos arquivos de configuração está relacionada à implantação do sistema no servidor, os blocos de código \ref{cfg:config_python} à \ref{sh:run_scraper_sh} apresentam o conteúdo destes arquivos com trechos de exemplo de configuração.
+A maior parte dos arquivos de configuração está relacionada à implantação do sistema no servidor, os blocos de código \ref{cfg:config_python} a \ref{sh:run_scraper_sh} apresentam o conteúdo destes arquivos com trechos de exemplo de configuração.
 
 \begin{lstlisting}[caption={config.ini}, label={cfg:config_python}, language=Python]
 [parser]
@@ -500,7 +500,7 @@ WantedBy=timers.target
 
 Os blocos de código \ref{cfg:config_srvc_diarios_scraper} e \ref{cfg:config_srvc_diarios_scraper_timer} apresentam os arquivos de configuração que definem o agendamento da execução do script que gera o comando de busca por diários, no exemplo apresentado esta execução é realizada diariamente após as 23:55.
 
-\begin{lstlisting}[caption={run-scraper.sh}, label={sh:run_scraper_sh}, language=bash]
+\begin{lstlisting}[caption={run\_scraper.sh}, label={sh:run_scraper_sh}, language=bash]
 #!/bin/bash
 
 ANO=$(date +%Y)
@@ -648,7 +648,7 @@ Além dos testes funcionais, foram implementados testes unitários para a API do
 \begin{itemize}
     \item Controlador: mapeamento das respostas e dos erros para códigos \ac{HTTP}.
     \item Serviço: regras de negócio da busca, paginação e tratamento de ausência de dados.
-    \item Consultas: geração do \ac{SQL} com parâmetrização de busca, filtros e paginação.
+    \item Consultas: geração do \ac{SQL} com parametrização de busca, filtros e paginação.
 \end{itemize}
 
 %<Neste item deve ser criado o plano de testes do sistema, permitindo a validação do sistema por parte do desenvolvedor, através da verificação dos requisitos do sistema desenvolvido. Inicialmente, identificam-se os requisitos técnicos e funcionais do sistema, e listam-se todas as situações que podem ocorrer com o sistema (essas situações podem ser elaboradas através do diagrama de caso de uso e dos diagramas de seqüência). Deve-se realizar testes de consistência de campos, funcionalidades, desempenho, etc. O Plano de Testes do Sistema deverá conter, no mínimo: 
@@ -810,7 +810,7 @@ Ao final do desenvolvimento, o sistema foi implantado no servidor de testes como
 
 Todos os requisitos funcionais definidos no capítulo 2 foram implementados, sendo verificados pelos casos de teste apresentados na tabela \ref{tab:plano_testes_funcionais}. Na API, os 35 testes unitários implementados foram executados com sucesso.
 
-Na avaliação de usabilidade, o sistema obteve pontuação média de 90,6 no questionário SUS, valor bem acima da média de referência de 68 pontos \cite{SauroLewis2016}. Segunda a escala de adjetivos de \citeonline{Bangor2009}, a pontuação obtida supera o valor associado  à classificação "excelente". Destacam-se as respostas do item 3, em que 87,5\% dos participantes concordam totalmente com a afirmação de que o sistema é fácil de ser usado, e item 10, em que 87,5\% dos participantes discordaram que fosse necessário maior aprendizado para utilização do sistema. Apesar do resultado positivo, deve-se levar em consideração que a amostra de 8 participantes é reduzida, o que serve de indicativo mas não como validação estatística.
+Na avaliação de usabilidade, o sistema obteve pontuação média de 90,6 no questionário SUS, valor bem acima da média de referência de 68 pontos \cite{SauroLewis2016}. Segundo a escala de adjetivos de \citeonline{Bangor2009}, a pontuação obtida supera o valor associado  à classificação ``excelente''. Destacam-se as respostas do item 3, em que 87,5\% dos participantes concordam totalmente com a afirmação de que o sistema é fácil de ser usado, e item 10, em que 87,5\% dos participantes discordaram que fosse necessário maior aprendizado para utilização do sistema. Apesar do resultado positivo, deve-se levar em consideração que a amostra de 8 participantes é reduzida, o que serve de indicativo mas não como validação estatística.
 
 A figura \ref{fig:sus_respostas} apresenta a distribuição das respostas nos 10 itens do questionário SUS, agrupados entre itens positivos (ímpares) e negativos (pares). Nos itens positivos a concordância do usuário indica que foi uma avaliação favorável, enquanto nos itens negativos a avaliação favorável corresponde as respostas com discordância.
 

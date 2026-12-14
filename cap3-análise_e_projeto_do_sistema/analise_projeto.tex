@@ -4,7 +4,7 @@ Este capítulo apresenta a análise e projeto do sistema de acordo com os requis
 
 \begin{figure}[htbp]
     \centering
-    \caption{Arquitetura do Sistema de Busca em Diários OficiaisCons}
+    \caption{Arquitetura do Sistema de Busca em Diários Oficiais}
     \label{fig:diagrama_arquitetura_sistema_recuperacao}
     \includegraphics[width=0.6\linewidth]{figs/RPBFRjD.png}
     \fonte{O Autor (2026).}
@@ -93,7 +93,7 @@ O diagrama de sequência da figura \ref{fig:diagrama_visualizacao_resultados} ap
 
 \begin{figure}[htbp]
     \centering
-    \caption{Visualizacao dos Resultados}
+    \caption{Visualização dos Resultados}
     \label{fig:diagrama_visualizacao_resultados}
     \includegraphics[width=0.8\linewidth]{figs//diagramas/SeqVisualizacaoDosResultados.png}
     \fonte{O Autor (2026).}
@@ -186,7 +186,7 @@ A segunda é a tabela "docs\_fts", que é uma tabela criada utilizando o mecanis
         Campo & Tipo & Chave & Descrição \\
         \midrule
         doc\_id & INTEGER & FK & Campo usado como chave estrangeira que aponta para a chave primária da tabela docs \\
-         página & INTEGER &  &  Campo que armazena o número da página indexada\\
+         pagina & INTEGER &  &  Campo que armazena o número da página indexada\\
          conteudo & TEXT &  & Campo que armazena o texto extraído da página \\
         \bottomrule
     \end{tabularx}
@@ -232,7 +232,7 @@ A figura \ref{fig:diagrama_fluxos_sistema} demonstra o diagrama de fluxo de busc
     \fonte{O Autor (2026).}
 \end{figure}
 
-No fluxo de coleta e indexação, o software foi projetado para receber uma lista de parâmetros para dar início ao seu fluxo de execução. neste trabalho foram desenvolvidos dois fluxos: O fluxo principal, que faz a busca e indexação dos documentos presentes no site da prefeitura de Uberlândia, e requer os parâmetros de download, cidade, ano e mês, nele, a execução de busca no site da prefeitura, download e indexação dos documentos e seus metadados é realizada automaticamente. O segundo fluxo é o de indexação local, onde é possível utilizar arquivos salvos localmente para serem indexados. Nesse caso os parâmetros são: Documento, a cidade, \ac{URI} de acesso ao documento, além do ano, mês e dia correspondente ao diário sendo indexado.
+No fluxo de coleta e indexação, o software foi projetado para receber uma lista de parâmetros para dar início ao seu fluxo de execução. Neste trabalho foram desenvolvidos dois fluxos: O fluxo principal, que faz a busca e indexação dos documentos presentes no site da prefeitura de Uberlândia, e requer os parâmetros de download, cidade, ano e mês, nele, a execução de busca no site da prefeitura, download e indexação dos documentos e seus metadados é realizada automaticamente. O segundo fluxo é o de indexação local, onde é possível utilizar arquivos salvos localmente para serem indexados. Nesse caso os parâmetros são: Documento, a cidade, \ac{URI} de acesso ao documento, além do ano, mês e dia correspondente ao diário sendo indexado.
 
 Já no fluxo de busca, o primeiro passo é a entrada dos termos de busca e filtros de data informados pelo usuário no \textit{frontend}. Esses dados são enviados à \ac{API} \ac{REST}, que monta as consultas ao banco de dados SQLite de acordo com os termos e filtros informados. Em seguida, a \ac{API} executa as consultas e monta a resposta, composta pela lista de documentos encontrados e pelas páginas que contêm o conteúdo pesquisado, utilizadas na pré-visualização. Por fim, o \textit{frontend} recebe a resposta e exibe a lista de documentos, com uma prévia das páginas em que o conteúdo pesquisado aparece.
 
