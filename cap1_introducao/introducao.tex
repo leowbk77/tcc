@@ -5,7 +5,7 @@ Os diários oficiais dos municípios são instrumentos importantes de transparê
 
 A Recuperação da Informação é a área da computação que cobre o armazenamento, organização e recuperação de documentos e conteúdos textuais. A área é de grande importância pois facilita o acesso à informação de maior interesse \cite{Baeza-Yates2013}. O surgimento da \textit{World Wide Web} impulsionou o crescimento da área, uma vez que a web se tornou um vasto repositório de informações que precisa ser organizadas para possibilitar sua recuperação. Nesse contexto, as técnicas de recuperação da informação são amplamente utilizadas em mecanismos de busca e sistemas de gerenciamento de documentos. No caso dos Diários Oficiais Municipais, a aplicação dessas técnicas pode facilitar o acesso a informações de interesse público disponibilizadas em formato digital.
 
-O acompanhamento do uso de tecnologias digitais no setor público é objeto de pesquisas como a TIC Governo\acused{TIC} \cite{TICGoverno2025}, que investiga a incorporação de tecnologias digitais no setor público brasileiro. A pesquisa TIC Governo 2025 aponta que 96\% das 3.253 prefeituras que responderam à pesquisa tinham \textit{website}, e destas, 89\% disponibilizavam serviço de download de documentos e formulários.
+O acompanhamento do uso de tecnologias digitais no setor público é objeto de pesquisas como a TIC Governo, que trata do uso de Tecnologias da Informação e Comunicação (TIC)\acused{TIC} no setor público \cite{TICGoverno2025}. A pesquisa TIC Governo 2025 aponta que 96\% das 3.253 prefeituras que responderam à pesquisa tinham \textit{website}, e destas, 89\% disponibilizavam serviço de \textit{download} de documentos e formulários.
 
 Até outubro de 2026, o município de Uberlândia (MG)\acused{MG} disponibilizava os documentos dos Diários Oficiais em formato digital, mas não oferecia uma ferramenta de busca textual, o que obrigava os interessados a realizar consultas manualmente nos documentos. Essa limitação tornava o processo lento e pouco intuitivo, motivando a proposta deste trabalho: desenvolver um sistema de indexação e recuperação de documentos voltado para Diários Oficiais Municipais, permitindo que os usuários possam fazer buscas textuais de maneira mais ágil e facilitada.
 
@@ -30,16 +30,16 @@ Um sistema de organização e recuperação de informação tem como composiçã
 
 Considerando este processo realizado por sistemas de organização e recuperação é possível traçar um paralelo com o objetivo geral deste trabalho, que é a criação de uma ferramenta que permita a busca textual em diários oficiais municipais de forma mais amigável e eficiente, que possa ser utilizada por diferentes municípios, aumentando o acesso à informação e promovendo maior transparência pública.
 
-Mais especificamente, uma ferramenta que faça a coleta de documentos, indexação textual e busca em diários oficiais de municípios permitindo que os usuários localizem informações de forma estruturada e intuitiva. A solução é composta por três módulos principais: um módulo responsável pela coleta e indexação dos documentos, um módulo de backend para processamento e acesso aos dados e um de frontend responsável pela interface de interação dos usuários. Este conjunto de módulos faz a composição da ferramenta que permitirá que usuários realizem consultas rápidas e mais eficientes em documentos previamente carregados e processados.
+Mais especificamente, uma ferramenta que faça a coleta de documentos, indexação textual e busca em diários oficiais de municípios permitindo que os usuários localizem informações de forma estruturada e intuitiva. A solução é composta por três módulos principais: um módulo responsável pela coleta e indexação dos documentos, um módulo de \textit{backend} para processamento e acesso aos dados e um de \textit{frontend} responsável pela interface de interação dos usuários. Este conjunto de módulos faz a composição da ferramenta que permitirá que usuários realizem consultas rápidas e mais eficientes em documentos previamente carregados e processados.
 
 A partir disto, como objetivos específicos, o trabalho buscou:
 \begin{enumerate}
     \item Identificar municípios que disponibilizam PDFs com texto extraível.
-    \item Implementar um módulo de scraping que faz o download dos arquivos PDF.
-    \item Processar estes arquivos, realizando a indexação de conteúdo, extraindo seus textos, relacionando trechos às páginas, datas e URLs\acused{URL} de origem para a criação de um índice de busca textual.
-    \item Construir um backend web capaz de realizar consultas ao índice textual e disponibilizar endpoints via \ac{API} no padrão \ac{REST}.
-    \item Construir um frontend web que permita buscas e apresente os resultados.
-    \item Aplicar testes e coletar feedback sobre a ferramenta.
+    \item Implementar um módulo de \textit{scraping} que faz o \textit{download} dos arquivos PDF.
+    \item Processar estes arquivos, realizando a indexação de conteúdo, extraindo seus textos, relacionando trechos às páginas, datas e Localizadores Uniformes de Recursos (URLs)\acused{URL} de origem para a criação de um índice de busca textual.
+    \item Construir um \textit{backend} web capaz de realizar consultas ao índice textual e disponibilizar \textit{endpoints} via \ac{API} no padrão \ac{REST}.
+    \item Construir um \textit{frontend} web que permita buscas e apresente os resultados.
+    \item Aplicar testes e coletar \textit{feedback} sobre a ferramenta.
 \end{enumerate}
 
 \section{Contribuições Esperadas}

@@ -5,19 +5,19 @@ Neste capítulo é descrito o levantamento de requisitos do sistema de indexaç�
 \section{Descrição geral do sistema}
 O sistema proposto tem o objetivo de permitir que usuários possam realizar busca em documentos de diários oficiais municipais que são disponibilizados por diferentes prefeituras.
 
-A arquitetura é composta por três camadas principais: coleta e indexação, backend e interface web. O módulo de coleta desenvolvido em python faz o trabalho de scraping no site da prefeitura e realiza a indexação dos dados dos documentos PDF dos diários oficiais obtidos em uma base de dados SQLite que permite busca textual por meio do mecanismo FTS (\textit{Full-Text Search})\acused{FTS}, que é implementado diretamente no SQLite pelo módulo FTS5 que oferece recursos de indexação e consulta de texto. No caso deste trabalho o tokenizador e o tratamento de palavras no FTS5 foram configurados para melhor refletir a linguagem portuguesa \cite{SQLiteFTS5}.
+A arquitetura é composta por três camadas principais: coleta e indexação, \textit{backend} e interface web. O módulo de coleta desenvolvido em Python faz o trabalho de \textit{scraping} no site da prefeitura e realiza a indexação dos dados dos documentos PDF dos diários oficiais obtidos em uma base de dados SQLite que permite busca textual por meio do mecanismo FTS (\textit{Full-Text Search})\acused{FTS}, que é implementado diretamente no SQLite pelo módulo FTS5 que oferece recursos de indexação e consulta de texto. No caso deste trabalho o tokenizador e o tratamento de palavras no FTS5 foram configurados para melhor refletir a linguagem portuguesa \cite{SQLiteFTS5}.
 
-A camada backend é composta por uma API REST desenvolvida em .NET, responsável por consultar o banco de dados indexado pela ferramenta de coleta e devolver os resultados de busca. A terceira camada é uma aplicação web desenvolvida em React que atuará como interface de usuário, permitindo a busca e filtragem dos documentos indexados.
+A camada \textit{backend} é composta por uma API REST desenvolvida em .NET, responsável por consultar o banco de dados indexado pela ferramenta de coleta e devolver os resultados de busca. A terceira camada é uma aplicação web desenvolvida em React que atuará como interface de usuário, permitindo a busca e filtragem dos documentos indexados.
 
 \subsection{Abrangência e sistemas relacionados}
 
 O escopo do sistema se delimita à busca textual em documentos de diários oficiais municipais, com foco na disponibilização de uma interface web amigável e eficiente para os usuários. O sistema não abrange a criação ou modificação dos documentos originais, nem a gestão administrativa dos diários oficiais. A utilização pressupõe que os documentos estejam disponíveis em formato PDF com texto extraível, e que as prefeituras forneçam acesso a esses arquivos de forma consistente.
 
-A arquitetura é concebida de forma modular. Os módulos de coleta e indexação, backend e frontend operam de maneira independente, possuindo responsabilidades distintas e se comunicam por meio de interfaces bem definidas.
+A arquitetura é concebida de forma modular. Os módulos de coleta e indexação, \textit{backend} e \textit{frontend} operam de maneira independente, possuindo responsabilidades distintas e se comunicam por meio de interfaces bem definidas.
 
-O módulo de scraping e indexação pode trabalhar de forma a receber como entrada comandos para realizar o download dos DOMs em formato PDF do site da prefeitura ou indexar documentos já presentes no sistema de arquivos.
+O módulo de \textit{scraping} e indexação pode trabalhar de forma a receber como entrada comandos para realizar o \textit{download} dos DOMs em formato PDF do site da prefeitura ou indexar documentos já presentes no sistema de arquivos.
 
-Já a API REST do módulo de backend fica responsável por receber as consultas textuais e filtragens, que então serão realizadas no banco de dados indexado e retornará os resultados obtidos. O módulo de frontend ficará responsável por fornecer ao usuário uma interface visual que lhe permita realizar as consultas e filtragens, além de permitir a pré-visualização e seleção dos documentos recuperados.
+Já a API REST do módulo de \textit{backend} fica responsável por receber as consultas textuais e filtragens, que então serão realizadas no banco de dados indexado e retornará os resultados obtidos. O módulo de \textit{frontend} ficará responsável por fornecer ao usuário uma interface visual que lhe permita realizar as consultas e filtragens, além de permitir a pré-visualização e seleção dos documentos recuperados.
 
 Os sistemas relacionados ao sistema proposto incluem os portais de diários oficiais municipais, como o portal da Prefeitura de Uberlândia (MG) \cite{domsUberlandia}, o portal da Prefeitura de Patos de Minas (MG) \cite{domsPatosDeMinas} e sistemas de empresas privadas que oferecem este tipo de serviço digital para órgãos públicos, como o sistema Swop \cite{Swop}.
 
@@ -40,9 +40,9 @@ Esses usuários têm maior familiaridade com documentos oficiais, normalmente fa
 
 Por se tratar, essencialmente, de uma aplicação web voltada à realização de buscas textuais, o desenvolvimento do sistema apresenta viabilidade técnica favorável, especialmente em razão da disponibilidade de ferramentas e tecnologias modernas que simplificam sua implementação.
 
-Para sua execução, é necessário dispor de um servidor web responsável pela hospedagem do site e da API de backend, além de espaço de armazenamento para o banco de dados SQLite, utilizado para armazenar as informações dos documentos indexados. O processo de indexação pode ser executado manualmente ou por meio de mecanismos de agendamento automatizado, permitindo a atualização periódica da base de dados.
+Para sua execução, é necessário dispor de um servidor web responsável pela hospedagem do site e da API de \textit{backend}, além de espaço de armazenamento para o banco de dados SQLite, utilizado para armazenar as informações dos documentos indexados. O processo de indexação pode ser executado manualmente ou por meio de mecanismos de agendamento automatizado, permitindo a atualização periódica da base de dados.
 
-Em um cenário de utilização real, por exemplo, por uma prefeitura, o módulo de scraping poderia ser utilizado exclusivamente como um módulo de indexação. Isso porque a própria administração municipal já teria acesso aos documentos dos Diários Oficiais, dispensando a necessidade de obtê-los por meio de mecanismos de coleta automatizada. Nesse caso, os documentos seriam submetidos diretamente ao processo de indexação no banco de dados, tornando seu conteúdo disponível para consultas textuais.
+Em um cenário de utilização real, por exemplo, por uma prefeitura, o módulo de \textit{scraping} poderia ser utilizado exclusivamente como um módulo de indexação. Isso porque a própria administração municipal já teria acesso aos documentos dos Diários Oficiais, dispensando a necessidade de obtê-los por meio de mecanismos de coleta automatizada. Nesse caso, os documentos seriam submetidos diretamente ao processo de indexação no banco de dados, tornando seu conteúdo disponível para consultas textuais.
 
 %<O estudo de Viabilidade deve fornece uma descrição da viabilidade do sistema definindo os principais benefícios e definições de custo e prazo para desenvolvimento do sistema.>
 
@@ -78,7 +78,7 @@ As tabelas \ref{tab:custos_software} e \ref{tab:custos_infra} apresentam estimat
         \hline
         Recurso & Custo \\
         \hline
-        Hospedagem VPS & R\$ 20 a R\$ 50/mês \\
+        Hospedagem \ac{VPS} & R\$ 20 a R\$ 50/mês \\
         Domínio & R\$ 40/ano \\
         \hline
     \end{tabular}
@@ -94,7 +94,7 @@ O cronograma geral de desenvolvimento dos módulos do sistema é apresentado na 
     \caption{Cronograma de desenvolvimento}
     \label{fig:cronograma_desenvolvimento}
     \includegraphics[width=1\linewidth]{figs/cronogramaDesenvolvimento.png}
-    \fonte{O autor (2026).}
+    \fonte{O Autor (2026).}
 \end{figure}
 
 O cronograma foi baseado na divisão de módulos do sistema. Como a busca depende dos documentos já coletados e indexados, o desenvolvimento começou pelo módulo de \textit{scraping} e indexação. Esse foi o módulo que exigiu mais tempo, por duas razões. A primeira é a necessidade de um período de estudo para definir como o módulo deveria operar e quais bibliotecas permitiriam obter e indexar os documentos de forma satisfatória. A segunda foi a adaptação do \textit{scraper} à estrutura do portal da Prefeitura de Uberlândia, utilizado como base para a construção da ferramenta.
@@ -136,8 +136,8 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
 
 \subsubsection{[RF001] Realizar coleta de documentos}
 \begin{itemize}
-   \item \textbf{Descrição:} O sistema deve ser capaz de acessar o site da prefeitura e realizar o download dos arquivos PDF do Diário Oficial disponíveis.
-   \item \textbf{Ator:} Módulo de scraping
+   \item \textbf{Descrição:} O sistema deve ser capaz de acessar o site da prefeitura e realizar o \textit{download} dos arquivos PDF do Diário Oficial disponíveis.
+   \item \textbf{Ator:} Módulo de \textit{scraping}
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré-condições:} O site da prefeitura deve estar acessível e/ou o diretório contendo os arquivos para indexação.
    \item \textbf{Saídas e pós-condições:} Base de dados atualizada.
@@ -179,7 +179,7 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
 \subsubsection{[RF002] Extrair texto dos documentos}
 \begin{itemize}
    \item \textbf{Descrição:} O sistema deve extrair o conteúdo textual dos arquivos PDF coletados.
-   \item \textbf{Ator:} Módulo de scraping
+   \item \textbf{Ator:} Módulo de \textit{scraping}
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré-condições:} Documentos devem estar acessíveis para leitura e estruturados de forma que possibilite a extração textual.
    \item \textbf{Saídas e pós-condições:} Base de dados atualizada.
@@ -201,7 +201,7 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
 \subsubsection{[RF003] Indexar o conteúdo textual}
 \begin{itemize}
    \item \textbf{Descrição:} O sistema deve armazenar e indexar o texto extraído utilizando um mecanismo de busca textual.
-   \item \textbf{Ator:} Módulo de scraping
+   \item \textbf{Ator:} Módulo de \textit{scraping}
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré-condições:} O conteúdo textual do documento deve ser obtido.
    \item \textbf{Saídas e pós-condições:} Base de dados atualizada.
@@ -222,7 +222,7 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
 \subsubsection{[RF004] Armazenar metadados dos documentos}
 \begin{itemize}
    \item \textbf{Descrição:} O sistema deve armazenar informações associadas aos documentos, como data, nome, número de página e origem do documento.
-   \item \textbf{Ator:} Módulo de scraping
+   \item \textbf{Ator:} Módulo de \textit{scraping}
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré-condições:} O nome e data do documento devem ser obtidos.
    \item \textbf{Saídas e pós-condições:} Base de dados atualizada.
@@ -243,7 +243,7 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
 \subsubsection{[RF005] Disponibilizar API de consulta}
 \begin{itemize}
    \item \textbf{Descrição:} O sistema deve disponibilizar uma API REST que permita a consulta dos documentos indexados.
-   \item \textbf{Ator:} Módulo de backend
+   \item \textbf{Ator:} Módulo de \textit{backend}
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré-condições:} A base de dados indexada deve estar acessível.
    \item \textbf{Saídas e pós-condições:} Serviço de consulta disponível.
@@ -265,7 +265,7 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
 \subsubsection{[RF006] Realizar busca textual}
 \begin{itemize}
    \item \textbf{Descrição:} O sistema deve permitir a busca por palavras-chave no conteúdo dos documentos indexados.
-   \item \textbf{Ator:} Módulo de backend
+   \item \textbf{Ator:} Módulo de \textit{backend}
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré-condições:} A base de dados indexada deve estar acessível e as requisições devem estar corretamente formatadas.
    \item \textbf{Saídas e pós-condições:} Listagem de documentos que correspondem à busca realizada.
@@ -288,7 +288,7 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
  \subsubsection{[RF007] Filtrar resultados de busca}
 \begin{itemize}
    \item \textbf{Descrição:} O sistema deve permitir a aplicação de filtros nos resultados de busca, como data, período e edição.
-   \item \textbf{Ator:} Módulo de backend
+   \item \textbf{Ator:} Módulo de \textit{backend}
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré-condições:} A base de dados indexada deve estar acessível e as requisições devem estar corretamente formatadas.
    \item \textbf{Saídas e pós-condições:} Listagem de documentos que correspondem à filtragem realizada.
@@ -311,7 +311,7 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
  \subsubsection{[RF008] Exibir resultados da busca}
 \begin{itemize}
    \item \textbf{Descrição:} O sistema deve apresentar ao usuário os documentos encontrados contendo o termo pesquisado.
-   \item \textbf{Ator:} Módulo de frontend
+   \item \textbf{Ator:} Módulo de \textit{frontend}
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré-condições:} A API de busca deve estar acessível.
    \item \textbf{Saídas e pós-condições:} Listagem visual de documentos que correspondem à filtragem realizada.
@@ -334,7 +334,7 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
   \subsubsection{[RF009] Exibir contexto do resultado}
 \begin{itemize}
    \item \textbf{Descrição:} O sistema deve mostrar um trecho do texto em que o termo pesquisado aparece.
-   \item \textbf{Ator:} Módulo de frontend
+   \item \textbf{Ator:} Módulo de \textit{frontend}
    \item \textbf{Prioridade:} Importante
    \item \textbf{Entradas e pré-condições:} A API de busca deve estar acessível.
    \item \textbf{Saídas e pós-condições:} Listagem textual de conteúdos de documentos que correspondem à busca realizada.
@@ -355,7 +355,7 @@ Nas seções seguintes são descritos os casos de uso do sistema, seguindo o mod
 \subsubsection{[RF010] Permitir acesso ao documento original}
 \begin{itemize}
    \item \textbf{Descrição:} O sistema deve permitir que o usuário acesse ou visualize o documento PDF original correspondente ao resultado da busca.
-   \item \textbf{Ator:} Módulo de frontend
+   \item \textbf{Ator:} Módulo de \textit{frontend}
    \item \textbf{Prioridade:} Essencial
    \item \textbf{Entradas e pré-condições:} Os documentos devem estar disponíveis no serviço de hospedagem.
    \item \textbf{Saídas e pós-condições:} Acesso aos documentos recuperados pela busca

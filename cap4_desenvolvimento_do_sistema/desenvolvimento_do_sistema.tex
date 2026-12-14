@@ -2,36 +2,36 @@
 %---------------------------------------------------------------------------
 \section{Processo de Desenvolvimento}
 
-O desenvolvimento se iniciou a partir do módulo de \textit{scraping} desenvolvido em Python, onde foram feitos scripts iniciais que serviram de prova de conceito para a execução das tarefas de \textit{scraping} do site da prefeitura de Uberlândia. Após a criação dos primeiros scripts e a obtenção dos documentos se mostrar possível, foi realizada a estruturação da base de dados SQLite que serve como base de busca textual.
+O desenvolvimento se iniciou a partir do módulo de \textit{scraping} desenvolvido em Python, onde foram feitos \textit{scripts} iniciais que serviram de prova de conceito para a execução das tarefas de \textit{scraping} do site da prefeitura de Uberlândia. Após a criação dos primeiros \textit{scripts} e a obtenção dos documentos se mostrar possível, foi realizada a estruturação da base de dados SQLite que serve como base de busca textual.
 
-Depois, com os documentos obtidos através das primeiras versões dos scripts python de \textit{scraping} e a versão inicial do banco de dados, foram criados os primeiros scripts que fazem a extração do conteúdo textual dos documentos e os armazenam no banco de dados. Isso permitiu, naquele momento, a realização de consultas textuais a partir do módulo de full text search do SQLite.
+Depois, com os documentos obtidos através das primeiras versões dos \textit{scripts} Python de \textit{scraping} e a versão inicial do banco de dados, foram criados os primeiros \textit{scripts} que fazem a extração do conteúdo textual dos documentos e os armazenam no banco de dados. Isso permitiu, naquele momento, a realização de consultas textuais a partir do módulo de full text search do SQLite.
 
 A parte final do desenvolvimento do módulo de \textit{scraping} consistiu em refinar e organizar os \textit{scripts}, que até aqui atuavam separadamente, para trabalharem em conjunto, com o objetivo de permitir uma execução única e mais automatizada.
 
 Com isso, foi construída a base para a operação dos outros dois módulos. Com a estrutura do banco de dados definida e o módulo de \textit{scraping} e indexação já obtendo um conjunto inicial de documentos do portal da Prefeitura de Uberlândia, foi possível iniciar o desenvolvimento da \ac{API}, responsável por consumir a base de dados indexada.
 
-O desenvolvimento do \textit{backend} e do \textit{frontend} foi feito em menor tempo devido a familiaridade do autor com as tecnologias escolhidas. Após a conclusão das versões iniciais já funcionais foram realizadas algumas etapas de refinamento de código em todos os módulos para correções de bugs e melhorias nas estruturas de projeto e funcionamento geral do sistema.
+O desenvolvimento do \textit{backend} e do \textit{frontend} foi feito em menor tempo devido a familiaridade do autor com as tecnologias escolhidas. Após a conclusão das versões iniciais já funcionais foram realizadas algumas etapas de refinamento de código em todos os módulos para correções de \textit{bugs} e melhorias nas estruturas de projeto e funcionamento geral do sistema.
 %---------------------------------------------------------------------------
 \section{Arquitetura do Sistema}
 O sistema foi desenvolvido utilizando uma arquitetura cliente-servidor de três camadas, composta pela camada de apresentação, camada de serviços e camada de dados. Essa separação permite a organização de responsabilidades entre os componentes do sistema, que possui camadas bem definidas que interoperam.
 
 A camada de apresentação é composta por uma aplicação web desenvolvida usando React e Vite, ela é responsável pela interação do usuário através de uma interface gráfica e seu acesso é feito através de um navegador web.
 
-A camada de serviços é constituída por uma API REST desenvolvida em .NET 9, responsável pelo processamento de requisições vindas da aplicação web, aplicação de regras de negócio e acesso aos dados armazenados. A API disponibiliza endpoints para pesquisa textual, recuperação de diários por id e obtenção de documentos mais recentes.
+A camada de serviços é constituída por uma API REST desenvolvida em .NET 9, responsável pelo processamento de requisições vindas da aplicação web, aplicação de regras de negócio e acesso aos dados armazenados. A API disponibiliza \textit{endpoints} para pesquisa textual, recuperação de diários por id e obtenção de documentos mais recentes.
 
-Já a camada de dados utiliza o SQLite, responsável por armazenar o conteúdo extraído dos Diários Oficiais Municipais. O sistema foi construído de forma que cada cidade indexada possua um arquivo de banco de dados próprio. Assim, a cidade a ser acessada é informada como parâmetro tanto nas requisições de busca feitas à \ac{API}, que a utiliza para selecionar a conexão com o banco de dados correspondente, quanto na execução do processo de indexação. Neste trabalho, apenas o município de Uberlândia foi utilizado no desenvolvimento, por isso ela é a única presente como possibilidade de seleção no módulo de frontend no estado atual do sistema.
+Já a camada de dados utiliza o SQLite, responsável por armazenar o conteúdo extraído dos Diários Oficiais Municipais. O sistema foi construído de forma que cada cidade indexada possua um arquivo de banco de dados próprio. Assim, a cidade a ser acessada é informada como parâmetro tanto nas requisições de busca feitas à \ac{API}, que a utiliza para selecionar a conexão com o banco de dados correspondente, quanto na execução do processo de indexação. Neste trabalho, apenas o município de Uberlândia foi utilizado no desenvolvimento, por isso ela é a única presente como possibilidade de seleção no módulo de \textit{frontend} no estado atual do sistema.
 
-O processo de coleta e indexação é realizado por um web scraper desenvolvido em Python. O módulo de \textit{scraping} também se limita ao script para o site da prefeitura de Uberlândia em seu estágio atual, mas sua arquitetura é modular para possibilitar a adição de scripts de \textit{scraping} para os sites de outras prefeituras. O scraper é executado de forma automatizada ou manualmente através de linha de comando, e pode buscar arquivos na web ou indexar arquivos que já estejam salvos localmente.
+O processo de coleta e indexação é realizado por um web \textit{scraper} desenvolvido em Python. O módulo de \textit{scraping} também se limita ao script para o site da prefeitura de Uberlândia em seu estágio atual, mas sua arquitetura é modular para possibilitar a adição de \textit{scripts} de \textit{scraping} para os sites de outras prefeituras. O \textit{scraper} é executado de forma automatizada ou manualmente através de linha de comando, e pode buscar arquivos na web ou indexar arquivos que já estejam salvos localmente.
 
-Durante o desenvolvimento, a infraestrutura da aplicação foi implantada em um servidor Ubuntu Server. O \textit{backend} e um servidor web Nginx foram executados em contêineres Docker gerenciados pelo Docker Compose, enquanto o web scraper é executado diretamente no sistema operacional do servidor. O banco de dados SQLite também permanece no sistema de arquivos do próprio servidor e é compartilhado entre o \textit{scraper} e o \textit{backend} por meio de um diretório montado como volume no contêiner da API.
+Durante o desenvolvimento, a infraestrutura da aplicação foi implantada em um servidor Ubuntu Server. O \textit{backend} e um servidor web Nginx foram executados em contêineres Docker gerenciados pelo Docker Compose, enquanto o \textit{web scraper} é executado diretamente no sistema operacional do servidor. O banco de dados SQLite também permanece no sistema de arquivos do próprio servidor e é compartilhado entre o \textit{scraper} e o \textit{backend} por meio de um diretório montado como volume no contêiner da API.
 
-O servidor Nginx é responsável por disponibilizar os arquivos estáticos gerados na construção da aplicação React e também por atuar como proxy reverso recebendo as requisições destinadas para a API. O acesso externo é feito através do Cloudflare Tunnel, que estabelece uma conexão segura entre o servidor e a infraestrutura da Cloudflare, permitindo que o serviço seja acessado na web e eliminando a necessidade de exposição direta de portas na rede.
+O servidor Nginx é responsável por disponibilizar os arquivos estáticos gerados na construção da aplicação React e também por atuar como \textit{proxy} reverso recebendo as requisições destinadas para a API. O acesso externo é feito através do Cloudflare Tunnel, que estabelece uma conexão segura entre o servidor e a infraestrutura da Cloudflare, permitindo que o serviço seja acessado na web e eliminando a necessidade de exposição direta de portas na rede.
 
 Como requisitos mínimos de infraestrutura para execução do sistema, usando como base a infraestrutura usada durante o desenvolvimento, recomenda-se um servidor com sistema operacional Linux, processador de dois núcleos, 2 GB de memória \ac{RAM} e aproximadamente 5 GB de espaço livre em disco para armazenamento da aplicação e do banco de dados, além do acesso a internet.
 
 \section{Padrões de Projetos Utilizados}
 
-No desenvolvimento do sistema foram utilizadas abordagens e padrões de projeto com o objetivo de organizar e facilitar a manutenção das aplicações envolvidas nos diferentes módulos, organizando a estrutura de código e separando responsabilidades. Os principais padrões utilizados estão relacionados à API do módulo backend, com separação de camadas, regras de negócio e acesso à base de dados.
+No desenvolvimento do sistema foram utilizadas abordagens e padrões de projeto com o objetivo de organizar e facilitar a manutenção das aplicações envolvidas nos diferentes módulos, organizando a estrutura de código e separando responsabilidades. Os principais padrões utilizados estão relacionados à API do módulo \textit{backend}, com separação de camadas, regras de negócio e acesso à base de dados.
 
 O padrão Repository foi utilizado na camada de acesso aos dados, esta abordagem concentra as operações de leitura e manipulação do banco de dados em classes específicas, evitando que as outras camadas da aplicação tenham acesso direto aos mecanismos relacionados à persistência dos dados.
 
@@ -39,7 +39,7 @@ A aplicação também utiliza uma camada de serviços, operada por uma classe de
 
 O padrão de Injeção de dependência é utilizado para controlar as dependências entre os componentes da API. Este padrão permite que as classes não precisem criar diretamente suas dependências, este trabalho é feito pelo mecanismo de injeção de dependência do ASP.NET Core.
 
-Outro padrão utilizado foi o de uso de modelos de transferência de dados, que é a criação de modelos específicos para representar os dados recebidos e enviados pela API, separando as estruturas de requisição e resposta, além da entidade de dados dos diários. Permitindo o controle de quais informações são recebidas e disponibilizadas nos endpoints da aplicação.
+Outro padrão utilizado foi o de uso de modelos de transferência de dados, que é a criação de modelos específicos para representar os dados recebidos e enviados pela API, separando as estruturas de requisição e resposta, além da entidade de dados dos diários. Permitindo o controle de quais informações são recebidas e disponibilizadas nos \textit{endpoints} da aplicação.
 
 Como já citado, a implementação faz uso do padrão de organização em camadas, separando as responsabilidades entre controllers, services e repositories. Os controladores são responsáveis pelo recebimento das requisições e retorno de respostas, a camada de serviço cuida das operações e regras do sistema e a camada de repositório do acesso aos dados. Esta organização permite reduzir o acoplamento entre partes da aplicação e facilita o desenvolvimento e manutenção, permitindo que uma camada seja modificada ou evolua de maneira independente.
 
@@ -51,13 +51,13 @@ Como já citado, a implementação faz uso do padrão de organização em camada
 
 A escolha das ferramentas para desenvolvimento do sistema foi focada na facilidade que cada ferramenta oferece para atingir o objetivo de operação de cada camada, além da familiaridade do autor com as mesmas. 
 
-No caso da camada de \textit{scraping} e indexação (dados), o desenvolvimento foi feito usando Python 3.14, sendo as três principais bibliotecas utilizadas, a \textit{pypdf}, para leitura e extração textual dos documentos, a "Requests", para obtenção das páginas web, e a \textit{BeautifulSoup}, para \textit{parsing} dos \ac{HTML} obtidos. Além delas foram utilizadas bibliotecas padrão da linguagem, que contém ferramentas para trabalho com diretórios, arquivos e também acesso ao banco de dados SQLite.
+No caso da camada de \textit{scraping} e indexação (dados), o desenvolvimento foi feito usando Python 3.14, sendo as três principais bibliotecas utilizadas, a \textit{pypdf}, para leitura e extração textual dos documentos, a ``Requests'', para obtenção das páginas web, e a \textit{BeautifulSoup}, para \textit{parsing} dos \ac{HTML} obtidos. Além delas foram utilizadas bibliotecas padrão da linguagem, que contém ferramentas para trabalho com diretórios, arquivos e também acesso ao banco de dados SQLite.
 
-Já na camada de backend (serviços), foi utilizado o \textit{framework} .NET 9, usando linguagem C\#, com as principais bibliotecas utilizadas sendo a \textit{Microsoft.Data.Sqlite}, para conexão com a base de dados, \textit{Serilog}, para geração de logs, \textit{Scalar}, para geração de documentação da API e as bibliotecas \textit{Moq} e \textit{xunit}, que são utilizadas nos testes unitários.
+Já na camada de \textit{backend} (serviços), foi utilizado o \textit{framework} .NET 9, usando linguagem C\#, com as principais bibliotecas utilizadas sendo a \textit{Microsoft.Data.Sqlite}, para conexão com a base de dados, \textit{Serilog}, para geração de \textit{logs}, \textit{Scalar}, para geração de documentação da API e as bibliotecas \textit{Moq} e \textit{xUnit}, que são utilizadas nos testes unitários.
 
-Na camada de frontend (apresentação), foi utilizado Typescript através do ReactJs em conjunto com a ferramenta de construção Vite para criação da interface de usuário web. Foram usadas duas bibliotecas principais, sendo elas a \textit{tanstack/react-query} para gerenciamento de dados e a \textit{zustand} para gerenciamento de estados.
+Na camada de \textit{frontend} (apresentação), foi utilizado TypeScript através do React em conjunto com a ferramenta de construção Vite para criação da interface de usuário web. Foram usadas duas bibliotecas principais, sendo elas a \textit{tanstack/react-query} para gerenciamento de dados e a \textit{zustand} para gerenciamento de estados.
 
-O banco de dados SQLite é a ferramenta central, já que o recurso de FTS (Full Text Search) do próprio SQLite é o que permite a busca textual dos arquivos nele indexados. A utilização da ferramenta é bastante facilitada por não exigir instalação de nenhuma ferramenta/ambiente para criação e/ou gerenciamento da base de dados. A criação e o gerenciamento da base podem ser realizados diretamente pelo código das aplicações que utilizam o SQLite para a persistência dos dados. Outra vantagem é o armazenamento reduzido: toda a base de dados, incluindo o índice textual, fica contida em um único arquivo, que ocupa pouco espaço em disco mesmo após a indexação dos documentos. Durante os testes realizados em desenvolvimento, por exemplo, os arquivos PDF dos Diários Oficiais de Uberlândia publicados entre 01/06/2026 e 23/07/2026 ocupavam 84,9 MB, enquanto o banco de dados com o conteúdo textual desses mesmos documentos já indexado (arquivo \texttt{udi.db}) ocupava apenas 14,6 MB, cerca de 17\% do espaço dos arquivos originais.
+O banco de dados SQLite é a ferramenta central, já que o recurso de FTS do próprio SQLite é o que permite a busca textual dos arquivos nele indexados. A utilização da ferramenta é bastante facilitada por não exigir instalação de nenhuma ferramenta/ambiente para criação e/ou gerenciamento da base de dados. A criação e o gerenciamento da base podem ser realizados diretamente pelo código das aplicações que utilizam o SQLite para a persistência dos dados. Outra vantagem é o armazenamento reduzido: toda a base de dados, incluindo o índice textual, fica contida em um único arquivo, que ocupa pouco espaço em disco mesmo após a indexação dos documentos. Durante os testes realizados em desenvolvimento, por exemplo, os arquivos PDF dos Diários Oficiais de Uberlândia publicados entre 01/06/2026 e 23/07/2026 ocupavam 84,9 MB, enquanto o banco de dados com o conteúdo textual desses mesmos documentos já indexado (arquivo \texttt{udi.db}) ocupava apenas 14,6 MB, cerca de 17\% do espaço dos arquivos originais.
 %<Neste item devem ser apresentados os softwares de desenvolvimento (linguagem de programação, banco de dados, ferramentas, etc.), equipamentos de hardware e redes que sejam essenciais para o desenvolvimento do sistema, Frameworks, Bibliotecas, .>
 
 \subsection{Linguagens de desenvolvimento}
@@ -73,8 +73,8 @@ Para o desenvolvimento das aplicações que compõem o sistema foram utilizadas 
         Linguagem & Versão & Descrição \\
         \midrule
         Python & 3.14 &Linguagem de script de alto nível. Usada no módulo de \textit{scraping} para obtenção e indexação dos documentos. \\
-        C\# & 13.0 &Linguagem orientada a objetos pertencente ao ecossistema .NET. Usada no módulo de backend para desenvolvimento da API REST que serve ao frontend web. \\
-        TypeScript & 6.0.2 &Linguagem de script que é uma extensão do JavaScript, adicionando tipagem. Usada no módulo de frontend para o desenvolvimento da página web de buscas. \\
+        C\# & 13.0 &Linguagem orientada a objetos pertencente ao ecossistema .NET. Usada no módulo de \textit{backend} para desenvolvimento da API REST que serve ao \textit{frontend} web. \\
+        TypeScript & 6.0.2 &Linguagem de script que é uma extensão do JavaScript, adicionando tipagem. Usada no módulo de \textit{frontend} para o desenvolvimento da página web de buscas. \\
         \bottomrule
     \end{tabularx}
     \fonte{O Autor (2026).}
@@ -84,7 +84,7 @@ As linguagens foram escolhidas levando em consideração dois fatores principais
 
 A escolha do Python para o módulo de \textit{scraping} se deu por ser uma linguagem interpretada e de fácil execução, com ampla quantidade de bibliotecas já existentes que facilitam o trabalho com requisições web (para obtenção dos documentos) e manipulação de arquivos (para leitura e indexação na base de dados), além de possuir o módulo de suporte ao banco de dados SQLite dentro da biblioteca padrão da linguagem.
 
-No caso do módulo de backend, a familiaridade do autor com o ambiente .NET foi o principal fator de escolha, o que permitiu maior agilidade no desenvolvimento deste módulo. Por fim, no módulo de frontend, o TypeScript foi escolhido por ser uma ferramenta amplamente utilizada no contexto do desenvolvimento web moderno.
+No caso do módulo de \textit{backend}, a familiaridade do autor com o ambiente .NET foi o principal fator de escolha, o que permitiu maior agilidade no desenvolvimento deste módulo. Por fim, no módulo de \textit{frontend}, o TypeScript foi escolhido por ser uma ferramenta amplamente utilizada no contexto do desenvolvimento web moderno.
 
 
 
@@ -144,7 +144,7 @@ Os sistemas e componentes externos estão relacionados principalmente à obtenç
         Componente & Descrição \\
         \midrule
         Docker & Plataforma utilizada para executar a API .NET e o servidor web Nginx em contêineres isolados. \\
-        Nginx & Servidor web responsável por disponibilizar os arquivos estáticos do frontend React e atuar como proxy reverso, encaminhando as requisições destinadas à API para o contêiner correspondente. \\
+        Nginx & Servidor web responsável por disponibilizar os arquivos estáticos do \textit{frontend} React e atuar como \textit{proxy} reverso, encaminhando as requisições destinadas à API para o contêiner correspondente. \\
         Ubuntu Server & Sistema operacional do servidor utilizado para hospedar a aplicação, executar os contêineres Docker e disponibilizar o ambiente necessário para a execução do processo de coleta e indexação dos documentos. \\
         Cloudflare Tunnel & Serviço utilizado para estabelecer uma conexão segura entre o servidor de origem e a infraestrutura da Cloudflare, permitindo disponibilizar a aplicação externamente por meio de um domínio público sem exigir a exposição direta das portas do servidor à Internet. \\
         Portal da Prefeitura de Uberlândia & Sistema externo de onde o módulo de \textit{scraping} obtém a listagem e os arquivos PDF dos diários oficiais, e para onde a interface direciona o usuário ao acessar o documento original. \\
@@ -162,20 +162,20 @@ Os sistemas e componentes externos estão relacionados principalmente à obtenç
 Esta seção descreve o processo de instalação e configuração das aplicações envolvidas no sistema de indexação e busca de diários. O sistema funciona como uma aplicação web e sua implementação é composta em quatro partes:
 
 \begin{enumerate}
-    \item Scraper em Python: responsável pela coleta e extração do conteúdo dos arquivos.
-    \item API REST em .NET: responsável por disponibilizar os dados indexados e executar as consultas realizadas pelo frontend web.
-    \item Frontend em React + TypeScript: responsável pela interface de busca e apresentação de resultados.
+    \item \textit{Scraper} em Python: responsável pela coleta e extração do conteúdo dos arquivos.
+    \item API REST em .NET: responsável por disponibilizar os dados indexados e executar as consultas realizadas pelo \textit{frontend} web.
+    \item \textit{Frontend} em React + TypeScript: responsável pela interface de busca e apresentação de resultados.
     \item Configuração do ambiente de execução.
 \end{enumerate}
 
-A persistência dos dados é feita através do SQLite, com utilização do mecanismo SQLite FTS (Full-Text Search) para as consultas textuais. Durante o desenvolvimento, a aplicação foi hospedada em um servidor Ubuntu utilizando Docker para executar os componentes da API REST e o \textit{frontend} React. O scraper é executado diretamente no sistema operacional do servidor, onde um script de execução foi configurado para que o processo de busca e indexação aconteça automaticamente durante o período de testes da aplicação. Cada componente do sistema possui seus próprios arquivos de configuração, que devem ser ajustados durante a implantação de acordo com o ambiente de execução. Esse ajuste é necessário principalmente porque os módulos compartilham o diretório de dados em que os arquivos SQLite são armazenados e, portanto, precisam apontar para o mesmo caminho.
+A persistência dos dados é feita através do SQLite, com utilização do mecanismo SQLite FTS para as consultas textuais. Durante o desenvolvimento, a aplicação foi hospedada em um servidor Ubuntu utilizando Docker para executar os componentes da API REST e o \textit{frontend} React. O \textit{scraper} é executado diretamente no sistema operacional do servidor, onde um script de execução foi configurado para que o processo de busca e indexação aconteça automaticamente durante o período de testes da aplicação. Cada componente do sistema possui seus próprios arquivos de configuração, que devem ser ajustados durante a implantação de acordo com o ambiente de execução. Esse ajuste é necessário principalmente porque os módulos compartilham o diretório de dados em que os arquivos SQLite são armazenados e, portanto, precisam apontar para o mesmo caminho.
 
 As instruções de instalação e configuração apresentadas nas seções seguintes são baseadas na implantação realizada em servidor próprio durante o desenvolvimento e os testes do sistema. Embora as aplicações também possam ser executadas individualmente, diretamente no sistema operacional, optou-se por descrever a implantação com Docker e Nginx, por se aproximar de um ambiente real de execução e de disponibilização do sistema na web.
 
 %<Neste item devem ser descritos os requisitos necessários para instalação e configuração do sistema.>
 \subsection{Pré-requisitos do Sistema}
 
-A execução do sistema requer uma infraestrutura capaz de hospedar os componentes que fazem parte do sistema de busca. O ambiente de implantação deste trabalho utiliza um servidor com sistema operacional Ubuntu Server, Docker e Docker compose para execução dos componentes web da aplicação. Além destes, é possível também listar algumas outras ferramentas utilizadas:
+A execução do sistema requer uma infraestrutura capaz de hospedar os componentes que fazem parte do sistema de busca. O ambiente de implantação deste trabalho utiliza um servidor com sistema operacional Ubuntu Server, Docker e Docker Compose para execução dos componentes web da aplicação. Além destes, é possível também listar algumas outras ferramentas utilizadas:
 
 \begin{table}[htbp]
     \centering
@@ -187,16 +187,16 @@ A execução do sistema requer uma infraestrutura capaz de hospedar os component
         \midrule
         Sistema Operacional & Ubuntu Server & Hospedagem do sistema\\ 
         Contêinerização & Docker + Docker Compose & Execução da API e Nginx\\
-        Servidor web & Nginx & Frontend e proxy reverso \\ 
-        Coleta & Python 3 & Scraping dos Diários\\ 
-        Automação & systemd & Execução automática do scraper \\
+        Servidor web & Nginx & \textit{Frontend} e \textit{proxy} reverso \\ 
+        Coleta & Python 3 & \textit{Scraping} dos Diários\\ 
+        Automação & systemd & Execução automática do \textit{scraper} \\
         Acesso externo & Cloudflare Tunnel & Publicação do sistema na Internet \\
         \bottomrule
     \end{tabularx}
     \fonte{O Autor (2026).}
 \end{table}
 
-O processo de coleta dos documentos requer a instalação do Python e um ambiente virtual destinado ao isolamento das dependências utilizadas pelo scraper diretamente no servidor, o processo de configuração e os scripts de automação através do systemd são descritos mais adiante. Além disso, o acesso a internet é necessário para que o serviço de coleta possa buscar os documentos nos repositórios do site da prefeitura.
+O processo de coleta dos documentos requer a instalação do Python e um ambiente virtual destinado ao isolamento das dependências utilizadas pelo \textit{scraper} diretamente no servidor, o processo de configuração e os \textit{scripts} de automação através do systemd são descritos mais adiante. Além disso, o acesso a internet é necessário para que o serviço de coleta possa buscar os documentos nos repositórios do site da prefeitura.
 
 O servidor precisa ter, no mínimo, para a implantação do sistema, a capacidade de execução do Docker e Docker Compose, Python 3 e ambiente virtual, espaço em disco suficiente para armazenamento dos arquivos e banco de dados dos Diários Oficiais, permissão de leitura e escrita no diretório utilizado pelo banco de dados e acesso a internet para o acesso aos portais municipais e disponibilização do sistema externamente.
 
@@ -228,7 +228,7 @@ Para o usuário final, não são necessários componentes adicionais instalados.
 O processo de instalação/execução é dividido em partes, seguindo a separação dos módulos do sistema, cada aplicação é compilada/construída separadamente, depois os fragmentos que resultam do processo de compilação são enviados ao servidor onde as demais configurações necessárias são realizadas.
 
 \subsubsection{Frontend}
-Para o frontend, durante o desenvolvimento, a aplicação utiliza o servidor de desenvolvimento do Vite. Para a implantação, no entanto, não é necessário que o servidor possua Node.js ou Vite sendo executado. O processo de publicação é realizado da seguinte maneira:
+Para o \textit{frontend}, durante o desenvolvimento, a aplicação utiliza o servidor de desenvolvimento do Vite. Para a implantação, no entanto, não é necessário que o servidor possua Node.js ou Vite sendo executado. O processo de publicação é realizado da seguinte maneira:
 
 \begin{enumerate}
     \item O processo de construção é feito na máquina de desenvolvimento com o comando:
@@ -242,10 +242,10 @@ js_diarios_ui/dist/
     \item O diretório contendo os arquivos da aplicação é copiado para o servidor em um diretório que é posteriormente acessado pelo Nginx para disponibilização da aplicação na web.
 \end{enumerate}
 
-Portanto, o ambiente do servidor não executa o código React diretamente. Em vez disso, os arquivos TypeScript são compilados em arquivos estáticos, posteriormente distribuídos pelo servidor web. Para isso, o contêiner Nginx ("diarios-ui") recebe o diretório correspondente montado como um volume somente leitura, passando a servir diretamente o conteúdo gerado pelo processo de build do front-end. Essa arquitetura garante que, a cada nova versão da aplicação, os artefatos recém-gerados substituam os anteriores no diretório do servidor, permitindo que o Nginx passe a disponibilizá-los imediatamente na web.
+Portanto, o ambiente do servidor não executa o código React diretamente. Em vez disso, os arquivos TypeScript são compilados em arquivos estáticos, posteriormente distribuídos pelo servidor web. Para isso, o contêiner Nginx (``diarios-ui'') recebe o diretório correspondente montado como um volume somente leitura, passando a servir diretamente o conteúdo gerado pelo processo de \textit{build} do front-end. Essa arquitetura garante que, a cada nova versão da aplicação, os artefatos recém-gerados substituam os anteriores no diretório do servidor, permitindo que o Nginx passe a disponibilizá-los imediatamente na web.
 
 \subsubsection{Backend}
-Para o backend, o desenvolvimento fica contido à IDE do Visual Studio, onde a aplicação é desenvolvida e testada localmente em um ambiente integrado. Partindo para o processo de implantação, sua publicação é semelhante ao processo do frontend:
+Para o \textit{backend}, o desenvolvimento fica contido à IDE do Visual Studio, onde a aplicação é desenvolvida e testada localmente em um ambiente integrado. Partindo para o processo de implantação, sua publicação é semelhante ao processo do \textit{frontend}:
 
 \begin{enumerate}
     \item O processo de construção é feito na máquina de desenvolvimento com o comando:
@@ -260,14 +260,14 @@ dotnet_diarios_api/Diarios.Api/bin/Release/net9.0/publish/
     \item O arquivo de configuração da aplicação é ajustado conforme a estrutura de diretórios da implantação.
 \end{enumerate}
 
-O diretório gerado pela construção contém o assembly principal da aplicação, este diretório é compartilhado em um volume com o contêiner da API onde a aplicação é executada, este contêiner não fica exposto na web, o contêiner do Nginx redireciona chamadas feitas para a API pela web para a aplicação. No caso da API, uma configuração adicional é necessária após a implantação pois a aplicação precisa acessar o diretório onde está armazenada a base de dados SQLite, esta configuração é descrita nas seções seguintes.
+O diretório gerado pela construção contém o \textit{assembly} principal da aplicação, este diretório é compartilhado em um volume com o contêiner da API onde a aplicação é executada, este contêiner não fica exposto na web, o contêiner do Nginx redireciona chamadas feitas para a API pela web para a aplicação. No caso da API, uma configuração adicional é necessária após a implantação pois a aplicação precisa acessar o diretório onde está armazenada a base de dados SQLite, esta configuração é descrita nas seções seguintes.
 
 \subsubsection{Scraper}
-Para o módulo de \textit{scraping} o processo é um pouco diferente dos dois módulos anteriores, o scraper utiliza um ambiente virtual próprio para evitar que suas dependências sejam instaladas globalmente no sistema operacional, isto vale tanto para o ambiente de desenvolvimento como para o ambiente de implantação. Por se tratar de uma linguagem interpretada, não é necessário que seja feita a compilação dos arquivos de código da aplicação, a execução pode ser feita diretamente ao passar o arquivo de script principal do scraper para o interpretador da linguagem Python. O repositório do código do scraper possui um arquivo "requirements.txt" que permite a ferramenta "pip" do Python obter as dependências necessárias do projeto dentro do ambiente virtual criado.
+Para o módulo de \textit{scraping} o processo é um pouco diferente dos dois módulos anteriores, o \textit{scraper} utiliza um ambiente virtual próprio para evitar que suas dependências sejam instaladas globalmente no sistema operacional, isto vale tanto para o ambiente de desenvolvimento como para o ambiente de implantação. Por se tratar de uma linguagem interpretada, não é necessário que seja feita a compilação dos arquivos de código da aplicação, a execução pode ser feita diretamente ao passar o arquivo de script principal do \textit{scraper} para o interpretador da linguagem Python. O repositório do código do \textit{scraper} possui um arquivo ``requirements.txt'' que permite a ferramenta ``pip'' do Python obter as dependências necessárias do projeto dentro do ambiente virtual criado.
 
-Após a criação do ambiente virtual e obtenção das dependências do projeto, o scraper deve ser executado utilizando do interpretador Python presente no diretório do ambiente virtual, permitindo que o projeto tenha acesso às dependências previamente definidas. Além disso, uma configuração adicional é necessária no arquivo de configuração presente no diretório do projeto do scraper, para certificação de que o scraper está acessando o mesmo diretório de base de dados que a API, já que o banco de dados é compartilhado entre os dois módulos do sistema de buscas. Esta configuração é demonstrada nas seções seguintes.
+Após a criação do ambiente virtual e obtenção das dependências do projeto, o \textit{scraper} deve ser executado utilizando do interpretador Python presente no diretório do ambiente virtual, permitindo que o projeto tenha acesso às dependências previamente definidas. Além disso, uma configuração adicional é necessária no arquivo de configuração presente no diretório do projeto do \textit{scraper}, para certificação de que o \textit{scraper} está acessando o mesmo diretório de base de dados que a API, já que o banco de dados é compartilhado entre os dois módulos do sistema de buscas. Esta configuração é demonstrada nas seções seguintes.
 
-Outra peculiaridade sobre o scraper é que ele teve sua execução automatizada, permitindo que o processo de coleta e indexação seja executado periodicamente sem a necessidade de intervenção manual. Para a implantação do scraper é feito um processo em duas etapas, a primeira é a configuração do ambiente virtual e instalação das dependências do projeto e a segunda é a configuração do serviço de execução automatizada, que neste trabalho é feita usando o systemd, que é um gerenciador de serviços do Linux.
+Outra peculiaridade sobre o \textit{scraper} é que ele teve sua execução automatizada, permitindo que o processo de coleta e indexação seja executado periodicamente sem a necessidade de intervenção manual. Para a implantação do \textit{scraper} é feito um processo em duas etapas, a primeira é a configuração do ambiente virtual e instalação das dependências do projeto e a segunda é a configuração do serviço de execução automatizada, que neste trabalho é feita usando o systemd, que é um gerenciador de serviços do Linux.
 
 No servidor, o projeto foi disponibilizado no diretório:
 \begin{lstlisting}[caption={}, label={run:python_scraper_dir}, language=bash]
@@ -285,11 +285,11 @@ source .venv/bin/activate
 pip install -r requirements.txt
 \end{lstlisting}\noindent
 
-Após a configuração do ambiente virtual e instalação das dependências, o scraper pode ser executado, resta configurar o diretório de base de dados onde o scraper deve acessar para indexação dos documentos, esta configuração é feita no arquivo "config.ini" que é apresentado no bloco de código \ref{cfg:config_python} mais adiante. O arquivo de configuração contém o caminho do diretório onde o scraper deve acessar para armazenar os arquivos pdf dos diários (representado pela variável \texttt{DownloadsDir}) e também o caminho do diretório onde o scraper deve acessar para armazenar a base de dados indexada (representado pela variável \texttt{DatabaseDir}), este último é o mesmo diretório que é montado como volume no contêiner da API.
+Após a configuração do ambiente virtual e instalação das dependências, o \textit{scraper} pode ser executado, resta configurar o diretório de base de dados onde o \textit{scraper} deve acessar para indexação dos documentos, esta configuração é feita no arquivo ``config.ini'' que é apresentado no bloco de código \ref{cfg:config_python} mais adiante. O arquivo de configuração contém o caminho do diretório onde o \textit{scraper} deve acessar para armazenar os arquivos PDF dos diários (representado pela variável \texttt{DownloadsDir}) e também o caminho do diretório onde o \textit{scraper} deve acessar para armazenar a base de dados indexada (representado pela variável \texttt{DatabaseDir}), este último é o mesmo diretório que é montado como volume no contêiner da API.
 
-Outras variáveis ainda podem ser configuradas, como o diretório de logs gerados pelo scraper, o ano limite que o scraper deve buscar documentos e a lista de cidades configuradas para indexação de documentos. Como este trabalho se limitou a criação do script de obtenção de documentos no site da prefeitura de Uberlândia então apenas a cidade de Uberlândia foi configurada no arquivo config.ini.
+Outras variáveis ainda podem ser configuradas, como o diretório de \textit{logs} gerados pelo \textit{scraper}, o ano limite que o \textit{scraper} deve buscar documentos e a lista de cidades configuradas para indexação de documentos. Como este trabalho se limitou a criação do script de obtenção de documentos no site da prefeitura de Uberlândia então apenas a cidade de Uberlândia foi configurada no arquivo config.ini.
 
-Após isso os arquivos de configuração do serviço de execução automatizada são copiados para o diretório "/etc/systemd/system/" e os comandos de ativação do serviço são executados, permitindo que o scraper seja executado periodicamente sem a necessidade de intervenção manual, esse passo é descrito mais detalhadamente na seção seguinte.
+Após isso os arquivos de configuração do serviço de execução automatizada são copiados para o diretório ``/etc/systemd/system/'' e os comandos de ativação do serviço são executados, permitindo que o \textit{scraper} seja executado periodicamente sem a necessidade de intervenção manual, esse passo é descrito mais detalhadamente na seção seguinte.
 
 \subsubsection{Servidor}
 Antes deste processo, a preparação no servidor começa pela criação dos contêineres que vão executar os componentes web da aplicação. A arquitetura possui dois contêineres principais:
@@ -299,9 +299,9 @@ Antes deste processo, a preparação no servidor começa pela criação dos cont
     \item diarios-ui
 \end{enumerate}
 
-O contêiner da API utiliza a imagem oficial disponibilizada pela Microsoft para a execução de aplicações .NET, já o contêiner do frontend utiliza a imagem oficial de build do Nginx, isso permite que a execução seja feita sem a necessidade de construção de uma imagem específica da aplicação, o arquivo de configuração contendo a definição desta estrutura é mostrado no bloco de código \ref{cfg:config_docker} mais adiante.
+O contêiner da API utiliza a imagem oficial disponibilizada pela Microsoft para a execução de aplicações .NET, já o contêiner do \textit{frontend} utiliza a imagem oficial de \textit{build} do Nginx, isso permite que a execução seja feita sem a necessidade de construção de uma imagem específica da aplicação, o arquivo de configuração contendo a definição desta estrutura é mostrado no bloco de código \ref{cfg:config_docker} mais adiante.
 
-O código \ref{dir:estrutura_servidor} demonstra a estrutura de diretórios que foi criada para o sistema no servidor durante o desenvolvimento do trabalho. Os diretórios "backend" e "frontend" que contém os arquivos gerados da compilação das aplicações serão montados em volumes nos contêineres, assim como o diretório "data" que também é montado no contêiner da API permitindo que a base de dados SQLite possa ser acessada pela aplicação.
+O código \ref{dir:estrutura_servidor} demonstra a estrutura de diretórios que foi criada para o sistema no servidor durante o desenvolvimento do trabalho. Os diretórios ``backend'' e ``frontend'' que contém os arquivos gerados da compilação das aplicações serão montados em volumes nos contêineres, assim como o diretório ``data'' que também é montado no contêiner da API permitindo que a base de dados SQLite possa ser acessada pela aplicação.
 
 \begin{lstlisting}[style=treestyle, caption={Estrutura de diretórios no servidor}, label={dir:estrutura_servidor}]
 /opt/diariosapp/
@@ -331,7 +331,7 @@ O código \ref{dir:estrutura_servidor} demonstra a estrutura de diretórios que 
 \end{lstlisting}
 \fonte{O Autor (2026).}
 
-Para a execução automatizada do scraper, é possível utilizar diferentes serviços de agendamento de execução, no caso deste trabalho foi utilizada a ferramenta de serviço do systemd que gerencia a execução de processos em segundo plano no Linux. Para isso, foram criados dois arquivos: "diarios-scraper.service"\space e "diarios-scraper.timer"\space que estão presentes no seguinte diretório:
+Para a execução automatizada do \textit{scraper}, é possível utilizar diferentes serviços de agendamento de execução, no caso deste trabalho foi utilizada a ferramenta de serviço do systemd que gerencia a execução de processos em segundo plano no Linux. Para isso, foram criados dois arquivos: ``diarios-scraper.service'' e ``diarios-scraper.timer'' que estão presentes no seguinte diretório:
 \begin{lstlisting}[caption={}, label={dir:scraper_systemd_dir}, language=bash]
 /etc/systemd/system/
 \end{lstlisting}\noindent
@@ -351,7 +351,7 @@ Ambos os arquivos de configuração estão especificados mais adiante nos blocos
  A configuração dos módulos do sistema é feita através de arquivos de configuração, não é necessário que sejam definidas variáveis de ambiente diretamente no sistema que está executando as aplicações, com exceção da API, cujo contêiner recebe duas variáveis de ambiente definidas no próprio arquivo \texttt{docker-compose.yml} que é mostrado no código \ref{cfg:config_docker}: 
  
  \begin{itemize}
-    \item \texttt{ASPNETCORE\_ENVIRONMENT}: indica o ambiente de execução da API. Além de ser utilizada pelo próprio ASP.NET Core, a aplicação utiliza seu valor para determinar qual arquivo de configuração complementar deve ser carregado, no formato \texttt{appsettings.\{ambiente\}.json}. É neste arquivo que ficam as strings de conexão ajustadas aos caminhos do contêiner.
+    \item \texttt{ASPNETCORE\_ENVIRONMENT}: indica o ambiente de execução da API. Além de ser utilizada pelo próprio ASP.NET Core, a aplicação utiliza seu valor para determinar qual arquivo de configuração complementar deve ser carregado, no formato \texttt{appsettings.\{ambiente\}.json}. É neste arquivo que ficam as \textit{strings} de conexão ajustadas aos caminhos do contêiner.
     \item \texttt{ASPNETCORE\_URLS}: define o endereço e a porta em que a API recebe as requisições dentro do contêiner (porta 8080), que é a mesma porta para a qual o Nginx encaminha as chamadas destinadas à API (código \ref{cfg:config_nginx}).
 \end{itemize}
 
@@ -366,11 +366,11 @@ Ambos os arquivos de configuração estão especificados mais adiante nos blocos
         \toprule
         Variável & Módulo & Arquivo & Descrição \\
         \midrule
-        {}[parser{}].MenorAno & Scraper & config.ini & Define o ano limite que o scraper pode buscar. \\ 
-        {}[parser.cidades{}] & Scraper & config.ini & Lista de cidades configuradas para indexação de documentos. \\
-        {}[logs{}].Path & Scraper & config.ini & Caminho onde o script de logs do scraper deve acessar para armazenar os registros. \\
-        {}[data{}].DownloadsDir & Scraper & config.ini & Caminho onde o scraper deve acessar para armazenar os arquivos pdf dos diários. \\
-        {}[data{}].DataBaseDir & Scraper & config.ini & Caminho onde o scraper deve armazenar a base de dados indexada \\
+        {}[parser{}].MenorAno & \textit{Scraper} & config.ini & Define o ano limite que o \textit{scraper} pode buscar. \\ 
+        {}[parser.cidades{}] & \textit{Scraper} & config.ini & Lista de cidades configuradas para indexação de documentos. \\
+        {}[logs{}].Path & \textit{Scraper} & config.ini & Caminho onde o script de \textit{logs} do \textit{scraper} deve acessar para armazenar os registros. \\
+        {}[data{}].DownloadsDir & \textit{Scraper} & config.ini & Caminho onde o \textit{scraper} deve acessar para armazenar os arquivos PDF dos diários. \\
+        {}[data{}].DataBaseDir & \textit{Scraper} & config.ini & Caminho onde o \textit{scraper} deve armazenar a base de dados indexada \\
         ConnectionStrings & API & appsettings.env.json & Caminho onde a API deve encontrar o arquivo de base de dados de determinada cidade. \\
         \bottomrule
     \end{tabularx}
@@ -407,9 +407,9 @@ DataBaseDir = /opt/diariosapp/data/
 \end{lstlisting}
 \noindent\fonte{O Autor (2026).}
 
-Os códigos \ref{cfg:config_python} e \ref{cfg:config_dotnet} apresentam os arquivos de configuração do scraper e da API backend respectivamente. No caso do código do arquivo de configuração do scraper existem diferentes variáveis que podem ser utilizadas (descritas na tabela \ref{tab:tabela_variaveis_de_ambiente}), as duas mais relevantes são as variáveis "DownloadsDir" e "DataBaseDir" do campo "[data]", que definem os caminhos dos diretórios de download dos arquivos pdf dos diários oficiais obtidos e da base de dados SQLite onde a indexação é feita.
+Os códigos \ref{cfg:config_python} e \ref{cfg:config_dotnet} apresentam os arquivos de configuração do \textit{scraper} e da API \textit{backend} respectivamente. No caso do código do arquivo de configuração do \textit{scraper} existem diferentes variáveis que podem ser utilizadas (descritas na tabela \ref{tab:tabela_variaveis_de_ambiente}), as duas mais relevantes são as variáveis ``DownloadsDir'' e ``DataBaseDir'' do campo ``[data]'', que definem os caminhos dos diretórios de \textit{download} dos arquivos PDF dos diários oficiais obtidos e da base de dados SQLite onde a indexação é feita.
 
-Já o arquivo de configuração referente à API contém as strings de conexão que apontam para as bases de dados de cada cidade configurada. Aqui o caminho é correspondente ao do diretório que é montado no volume do contêiner da API no Docker, já que durante a execução a API só "enxerga" os diretórios montados no contêiner onde ela é executada.
+Já o arquivo de configuração referente à API contém as \textit{strings} de conexão que apontam para as bases de dados de cada cidade configurada. Aqui o caminho é correspondente ao do diretório que é montado no volume do contêiner da API no Docker, já que durante a execução a API só ``enxerga'' os diretórios montados no contêiner onde ela é executada.
 
 \begin{lstlisting}[caption={docker-compose.yml}, label={cfg:config_docker}, language=csh]
 services:
@@ -442,7 +442,7 @@ services:
 \end{lstlisting}
 \noindent\fonte{O Autor (2026).}
 
-O código \ref{cfg:config_docker} apresenta o arquivo de configuração do Docker, nele é definida a estrutura dos contêineres onde a API e o módulo de frontend são executados. A estrutura separa os dois serviços e define os volumes que são montados no sistema de arquivos de cada contêiner, no caso da API são os volumes correspondentes ao diretório onde os arquivos da aplicação foram copiados no servidor (linha 13) e o diretório onde as bases de dados SQLite estão (linha 14). Já no módulo de frontend os volumes são correspondentes ao diretório com os arquivos estáticos que foram copiados para o servidor (linha 21) e o caminho do arquivo de configuração do Nginx (linha 22).
+O código \ref{cfg:config_docker} apresenta o arquivo de configuração do Docker, nele é definida a estrutura dos contêineres onde a API e o módulo de \textit{frontend} são executados. A estrutura separa os dois serviços e define os volumes que são montados no sistema de arquivos de cada contêiner, no caso da API são os volumes correspondentes ao diretório onde os arquivos da aplicação foram copiados no servidor (linha 13) e o diretório onde as bases de dados SQLite estão (linha 14). Já no módulo de \textit{frontend} os volumes são correspondentes ao diretório com os arquivos estáticos que foram copiados para o servidor (linha 21) e o caminho do arquivo de configuração do Nginx (linha 22).
 
 \begin{lstlisting}[caption={nginx.conf}, label={cfg:config_nginx}, language=csh]
 server {
@@ -469,9 +469,9 @@ server {
 \end{lstlisting}
 \noindent\fonte{O Autor (2026).}
 
-O arquivo de configuração do Nginx (código \ref{cfg:config_nginx}) define a estrutura do serviço que funciona como servidor http para o frontend e proxy reverso para a API, permitindo que as chamadas externas sejam atendidas.
+O arquivo de configuração do Nginx (código \ref{cfg:config_nginx}) define a estrutura do serviço que funciona como servidor \ac{HTTP} para o \textit{frontend} e \textit{proxy} reverso para a API, permitindo que as chamadas externas sejam atendidas.
 
-Os arquivos de configuração apresentados até aqui estão direcionados ao funcionamento dos módulos da aplicação e sua disponibilização. Para a execução automatizada do scraper foi feito o uso do systemd para o agendamento de execução do script, os blocos de código a seguir apresentam os arquivos utilizados nesta funcionalidade.
+Os arquivos de configuração apresentados até aqui estão direcionados ao funcionamento dos módulos da aplicação e sua disponibilização. Para a execução automatizada do \textit{scraper} foi feito o uso do systemd para o agendamento de execução do script, os blocos de código a seguir apresentam os arquivos utilizados nesta funcionalidade.
 
 \begin{lstlisting}[caption={diarios-scraper.service}, label={cfg:config_srvc_diarios_scraper}, language=csh]
 [Unit]
@@ -511,14 +511,14 @@ MES=$(date +%-m)
 \end{lstlisting}
 \noindent\fonte{O Autor (2026).}
 
-O código \ref{sh:run_scraper_sh} contém a definição do script que executa a chamada do scraper. O script utiliza o interpretador do python que está dentro do ambiente virtual criado para a execução do módulo, além de obter a data atual que é passada como parâmetro na chamada.
+O código \ref{sh:run_scraper_sh} contém a definição do script que executa a chamada do \textit{scraper}. O script utiliza o interpretador do Python que está dentro do ambiente virtual criado para a execução do módulo, além de obter a data atual que é passada como parâmetro na chamada.
 
 %<Neste subitem devem ser detalhado os arquivos de configuração para o sistema.>
 
 %---------------------------------------------------------------------------
 \section{Utilização do Sistema}
 
-Esta seção descreve como o sistema é utilizado na prática, tanto do ponto de vista do usuário final, que acessa a interface web para realizar buscas, quanto do ponto de vista do operador, que mantém o módulo de scraping e indexação.
+Esta seção descreve como o sistema é utilizado na prática, tanto do ponto de vista do usuário final, que acessa a interface web para realizar buscas, quanto do ponto de vista do operador, que mantém o módulo de \textit{scraping} e indexação.
 %<Neste item devem ser detalhados a utilização do sistema.>
 
 \subsection{Processo de Execução do Sistema}
@@ -526,8 +526,8 @@ Esta seção descreve como o sistema é utilizado na prática, tanto do ponto de
 Com o sistema implantado conforme foi descrito na seção anterior, sua execução é feita de forma automatizada e sem a necessidade de intervenção manual. O processo pode ser dividido em duas fases que operam de forma independente e se conectam por meio da base de dados SQLite compartilhada entre os módulos do sistema:
 
 \begin{enumerate}
-    \item Coleta e indexação: diariamente, o temporizador do systemd executa o script de execução do scraper, que realiza a coleta dos diários oficiais no site da prefeitura e faz a indexação do conteúdo na base de dados. Ao final do processo os dados já estão disponíveis para consulta na API.
-    \item Busca: o usuário acessa o endereço do sistema na web onde a interface de busca é disponibilizada. O Nginx entrega os arquivos estáticos do frontend e redireciona as chamadas para a API, que realiza a consulta na base de dados e retorna os resultados para o usuário.
+    \item Coleta e indexação: diariamente, o temporizador do systemd executa o script de execução do \textit{scraper}, que realiza a coleta dos diários oficiais no site da prefeitura e faz a indexação do conteúdo na base de dados. Ao final do processo os dados já estão disponíveis para consulta na API.
+    \item Busca: o usuário acessa o endereço do sistema na web onde a interface de busca é disponibilizada. O Nginx entrega os arquivos estáticos do \textit{frontend} e redireciona as chamadas para a API, que realiza a consulta na base de dados e retorna os resultados para o usuário.
 \end{enumerate}
 
 Para o usuário final não é necessário nenhum cadastro, instalação ou configuração, basta realizar o acesso através de um navegador web e utilizar a interface de busca.
@@ -538,7 +538,7 @@ A seguir são apresentados exemplos de utilização das principais funcionalidad
 
 \subsubsection{Coleta e indexação de documentos (RF001, RF002, RF003 e RF004)}
 
-As funcionalidades de coleta e indexação de documentos não possuem interface gráfica de usuário e são executadas de forma automatizada ou através de linha de comando. O código \ref{sh:exemplo_execucao_scraper} apresenta um exemplo de execução do scraper para coletar e indexar os diários de Uberlândia de um mês específico.
+As funcionalidades de coleta e indexação de documentos não possuem interface gráfica de usuário e são executadas de forma automatizada ou através de linha de comando. O código \ref{sh:exemplo_execucao_scraper} apresenta um exemplo de execução do \textit{scraper} para coletar e indexar os diários de Uberlândia de um mês específico.
 
 
 \begin{lstlisting}[caption={Execução manual do scraper}, label={sh:exemplo_execucao_scraper}, language=bash]
@@ -546,7 +546,7 @@ As funcionalidades de coleta e indexação de documentos não possuem interface 
 \end{lstlisting}
 \noindent\fonte{O Autor (2026).}
 
-Nesse exemplo, a flag \texttt{-dl} indica que os documentos devem ser baixados, \texttt{-i} indica que os documentos devem ser indexados. \texttt{-a} e \texttt{-m} definem o ano e o mês de referência e \texttt{-c} identifica a cidade, que corresponde à base de dados \texttt{udi.db}.
+Nesse exemplo, a \textit{flag} \texttt{-dl} indica que os documentos devem ser baixados, \texttt{-i} indica que os documentos devem ser indexados. \texttt{-a} e \texttt{-m} definem o ano e o mês de referência e \texttt{-c} identifica a cidade, que corresponde à base de dados \texttt{udi.db}.
 
 Ao final da execução, cada diário coletado passa a ter um registro na tabela \texttt{docs} e uma linha por página na tabela \texttt{docs\_fts}.
 
@@ -560,7 +560,7 @@ Ao final da execução, cada diário coletado passa a ter um registro na tabela 
     \fonte{O Autor (2026).}
 \end{figure}
 
-Para realizar a busca, o usuário deve digitar um ou mais termos no campo de pesquisa e clicar no botão de busca. A interface do sistema então envia uma requisição para a API, que realiza a consulta na base de dados e retorna os resultados encontrados. Cada resultado é exibido em um cartão contendo número de edição, data de publicação, link para acesso ao arquivo PDF do diário e uma prévia do conteúdo das páginas onde o termo buscado foi encontrado.
+Para realizar a busca, o usuário deve digitar um ou mais termos no campo de pesquisa e clicar no botão de busca. A interface do sistema então envia uma requisição para a API, que realiza a consulta na base de dados e retorna os resultados encontrados. Cada resultado é exibido em um cartão contendo número de edição, data de publicação, \textit{link} para acesso ao arquivo PDF do diário e uma prévia do conteúdo das páginas onde o termo buscado foi encontrado.
 
 A prévia do conteúdo atende ao requisito de exibir o trecho onde o termo buscado foi encontrado, permitindo que o usuário verifique se o diário encontrado é relevante para sua pesquisa antes de abrir o arquivo PDF original.
 
@@ -597,7 +597,7 @@ A partir de qualquer resultado da busca, o usuário pode clicar no botão de vis
 %---------------------------------------------------------------------------
 \section{Testes do Sistema}
 
-Os testes do sistema tiveram como objetivo verificar se os requisitos funcionais levantados foram implementados de forma adequada e avaliar a qualidade da solução do ponto de vista dos utilizadores. Para isso, foram realizados testes funcionais, executados manualmente sobre o sistema implantado em desenvolvimento, testes unitários, aplicados à API do backend, e testes com avaliação de usabilidade, realizados com usuários reais.
+Os testes do sistema tiveram como objetivo verificar se os requisitos funcionais levantados foram implementados de forma adequada e avaliar a qualidade da solução do ponto de vista dos utilizadores. Para isso, foram realizados testes funcionais, executados manualmente sobre o sistema implantado em desenvolvimento, testes unitários, aplicados à API do \textit{backend}, e testes com avaliação de usabilidade, realizados com usuários reais.
 
 
 
@@ -616,18 +616,18 @@ A tabela \ref{tab:plano_testes_funcionais} apresenta os casos de teste funcionai
         \toprule
         Nº & Descrição & Resultado esperado & RF \\
         \midrule
-        CT01 & Executar o scraper para coletar um grande volume de diários & Arquivos PDF baixados para o diretório de downloads & RF001 \\
+        CT01 & Executar o \textit{scraper} para coletar um grande volume de diários & Arquivos PDF baixados para o diretório de \textit{downloads} & RF001 \\
         CT02 & Indexar os diários com texto extraível & Uma linha por página na tabela \texttt{docs\_fts} com o texto da página & RF002, RF003 \\
         CT03 & Verificar os metadados de um diário indexado & Registro em \texttt{docs} com edição, data (YYYY-MM-DD) e caminho corretos & RF004 \\
-        CT04 & Executar novamente o scraper para um mês já indexado & Nenhum diário duplicado na base de dados & RF001, RF004 \\
-        CT05 & Enviar uma requisição válida ao endpoint \texttt{/search} & Resposta em JSON com a lista de diários encontrados & RF005 \\
+        CT04 & Executar novamente o \textit{scraper} para um mês já indexado & Nenhum diário duplicado na base de dados & RF001, RF004 \\
+        CT05 & Enviar uma requisição válida ao \textit{endpoint} \texttt{/search} & Resposta em JSON com a lista de diários encontrados & RF005 \\
         CT06 & Buscar um termo presente em um diário conhecido & O diário aparece entre os resultados & RF006 \\
         CT07 & Buscar um termo que não aparece em nenhum diário & Lista vazia, com mensagem informando que não houve resultados & RF006, RF008 \\
         CT08 & Buscar termos com e sem acentuação (ex.: ``licitação'' e ``licitacao'') & Resultados coerentes com a configuração do tokenizador & RF006 \\
         CT09 & Filtrar apenas por intervalo de datas & Somente diários publicados dentro do intervalo & RF007 \\
         CT10 & Filtrar por número de edição & Somente o diário da edição informada & RF007 \\
         CT11 & Combinar termo de busca com filtro de datas & Diários que contêm o termo e estão dentro do intervalo & RF006, RF007 \\
-        CT12 & Visualizar a lista de resultados & Edição, data e link do PDF exibidos para cada diário & RF008 \\
+        CT12 & Visualizar a lista de resultados & Edição, data e \textit{link} do PDF exibidos para cada diário & RF008 \\
         CT13 & Visualizar a prévia de um resultado & Trecho das páginas que contêm o termo pesquisado & RF009 \\
         CT14 & Abrir o documento original a partir de um resultado & PDF correspondente aberto no navegador & RF010 \\
         CT15 & Acessar a página por um dispositivo móvel & Interface ajustada à tela, sem perda de funcionalidades & RNF001, RNF008 \\
@@ -643,7 +643,7 @@ alternam entre aspectos positivos e negativos do sistema. A partir das respostas
 
 Para a interpretação do questionário SUS, foram adotadas duas referências: a média de 68 pontos, observada por \citeonline{SauroLewis2016} a partir da análise de estudos que aplicaram o SUS, de forma que valores acima deste valor indicam usabilidade acima da média, e a escala de adjetivos proposta por \citeonline{Bangor2009}, que faz associação de faixas de pontuação a classificações qualitativas, como ``bom'', ``excelente'' e ``melhor possível''.
 
-Além dos testes funcionais, foram implementados testes unitários para a API do backend, utilizando as bibliotecas xUnit e Moq. Os testes servem para isolar as camadas da aplicação e verificar se o comportamento está dentro do esperado. Ao todo foram implementados 35 testes unitários com o auxílio de IA generativa para acelerar o desenvolvimento, que cobrem:
+Além dos testes funcionais, foram implementados testes unitários para a API do \textit{backend}, utilizando as bibliotecas xUnit e Moq. Os testes servem para isolar as camadas da aplicação e verificar se o comportamento está dentro do esperado. Ao todo foram implementados 35 testes unitários com o auxílio de IA generativa para acelerar o desenvolvimento, que cobrem:
 
 \begin{itemize}
     \item Controlador: mapeamento das respostas e dos erros para códigos \ac{HTTP}.
@@ -664,7 +664,7 @@ Além dos testes funcionais, foram implementados testes unitários para a API do
 
 Os casos de testes funcionais foram executados manualmente sobre o sistema implantado no servidor de desenvolvimento, utilizando a base de dados com os diários obtidos do site da prefeitura de Uberlândia. Todos os casos de teste apresentaram resultado esperado.
 
-Em relação ao caso de teste 8 (CT08), o tokenizador do FTS5 foi configurado com a opção \texttt{remove\_diacritics 0}, que mantém a diferenciação entre caracteres acentuados e não acentuados. Desta forma sendo necessário que o usuário informe o termo de busca com acentuação correta. Essa configuração foi adotada para priorizar a precisão dos resultados: sem ela, palavras com significados distintos, como ``secretaria'' (órgão) e ``secretária'' (cargo), ou ``país'' e ``pais'', seriam tratadas como o mesmo termo, aumentando a quantidade de resultados que não correspondem à busca pretendida. Além disso, a configuração mantém a coerência com a prévia exibida na interface, que localiza e destaca o termo pesquisado comparando o texto de forma literal. Caso o índice ignorasse a acentuação, documentos seriam retornados sem que o termo pudesse ser destacado no trecho exibido ao usuário.  Como contrapartida, buscas digitadas sem acento deixam de encontrar palavras acentuadas, limitação que pode ser tratada em trabalhos futuros, por exemplo, permitindo ao usuário escolher entre os dois modos de busca.
+Em relação ao caso de teste 8 (CT08), o tokenizador do FTS5 foi configurado com a opção \texttt{remove\_diacritics 0}, que mantém a diferenciação entre caracteres acentuados e não acentuados. Desta forma sendo necessário que o usuário informe o termo de busca com acentuação correta. Essa configuração foi adotada para priorizar a precisão dos resultados: sem ela, palavras com significados distintos, como ``secretaria'' (órgão) e ``secretária'' (cargo), ou ``país'' e ``pais'', seriam tratadas como o mesmo termo, aumentando a quantidade de resultados que não correspondem à busca pretendida. Além disso, a configuração mantém a coerência com a prévia exibida na interface, que localiza e destaca o termo pesquisado comparando o texto de forma literal. Caso o índice ignorasse a acentuação, documentos seriam retornados sem que o termo pudesse ser destacado no trecho exibido ao usuário. Como contrapartida, buscas digitadas sem acento deixam de encontrar palavras acentuadas, limitação que pode ser tratada em trabalhos futuros, por exemplo, permitindo ao usuário escolher entre os dois modos de busca.
 
 Para os testes unitários, as 35 execuções foram aprovadas sem falha, com a cobertura apresentada na tabela \ref{tab:cobertura-codigo}.
 
@@ -686,7 +686,7 @@ Para os testes unitários, as 35 execuções foram aprovadas sem falha, com a co
   \fonte{O Autor (2026).}
 \end{table}
 
-A avaliação de usabilidade, cujos resultados são apresentados na seção \ref{sec:resultados_alcancados_sistema}, foi realizada entre 3 e 16 de novembro de 2026, por meio de um formulário online respondido após o uso do sistema. Participaram 8 usuários, que acessaram o sistema pela internet e realizaram buscas livres.  A tabela \ref{tab:perfil_participantes} apresenta o perfil dos participantes.
+A avaliação de usabilidade, cujos resultados são apresentados na seção \ref{sec:resultados_alcancados_sistema}, foi realizada entre 3 e 16 de novembro de 2026, por meio de um formulário \textit{online} respondido após o uso do sistema. Participaram 8 usuários, que acessaram o sistema pela internet e realizaram buscas livres. A tabela \ref{tab:perfil_participantes} apresenta o perfil dos participantes.
 
 \begin{table}[htbp]
     \centering
@@ -712,7 +712,7 @@ A avaliação de usabilidade, cujos resultados são apresentados na seção \ref
          & Alta & 4 \\
         \bottomrule
     \end{tabularx}
-    \fonte{O autor (2026).}
+    \fonte{O Autor (2026).}
 \end{table}
 
 
@@ -721,7 +721,7 @@ O questionário de usabilidade aplicado pode ser visualizado no apêndice \ref{a
 
 %---------------------------------------------------------------------------
 \section{Repositório de Código}
-As ferramentas desenvolvidas no trabalho foram disponibilizadas em repositórios públicos separados no GitHub do autor, os links de acesso podem ser encontrados na tabela \ref{tab:tabela_links_repos}.
+As ferramentas desenvolvidas no trabalho foram disponibilizadas em repositórios públicos separados no GitHub do autor, os \textit{links} de acesso podem ser encontrados na tabela \ref{tab:tabela_links_repos}.
 %<Este item tem como objetivo disponibilizar para o leitor do trabalho o repositorio completo do que foi desenvolvido no trabalho.>
 \subsection{Link para o Repositório}
 
@@ -735,7 +735,7 @@ As ferramentas desenvolvidas no trabalho foram disponibilizadas em repositórios
         \midrule
         Scraper/Indexador & \href{https://github.com/leowbk77/py_diarios_scraper}{https://github.com/leowbk77/py\_diarios\_scraper} \\
         API REST & \href{https://github.com/leowbk77/dotnet_diarios_api}{https://github.com/leowbk77/dotnet\_diarios\_api}\\
-        Frontend web &
+        \textit{Frontend} web &
         \href{https://github.com/leowbk77/js_diarios_ui}{https://github.com/leowbk77/js\_diarios\_ui}\\
         \bottomrule
     \end{tabularx}
@@ -790,17 +790,17 @@ js_diarios_ui/
 
 \subsection{Guia de Contribuições}
 
-O projeto foi desenvolvido pensando na sua disponibilização em código aberto, portanto, contribuições podem ser feitas por meio do fluxo padrão do uso do git, no caso do GitHub, onde o projeto está hospedado, é possível a criação de um \textit{fork} dos repositórios e desenvolvimento em um \textit{branch} próprio.
+O projeto foi desenvolvido pensando na sua disponibilização em código aberto, portanto, contribuições podem ser feitas por meio do fluxo padrão do uso do Git, no caso do GitHub, onde o projeto está hospedado, é possível a criação de um \textit{fork} dos repositórios e desenvolvimento em um \textit{branch} próprio.
 
 A contribuição mais relevante prevista é a adição de novos municípios. Para isso, o procedimento é:
 \begin{enumerate}
-    \item Criar um novo script de coleta no diretório \texttt{src/scrapers/} do scraper, seguindo o modelo de \texttt{udia.py};
+    \item Criar um novo script de coleta no diretório \texttt{src/scrapers/} do \textit{scraper}, seguindo o modelo de \texttt{udia.py};
     \item Registrar a cidade e o identificador da sua base de dados na seção \texttt{[parser.cidades]} do \texttt{config.ini};
-    \item Adicionar a string de conexão correspondente em \texttt{ConnectionStrings} no arquivo de configuração da API;
-    \item Incluir a cidade na lista de seleção do frontend (componente \texttt{HeaderCitySelector}).
+    \item Adicionar a \textit{string} de conexão correspondente em \texttt{ConnectionStrings} no arquivo de configuração da API;
+    \item Incluir a cidade na lista de seleção do \textit{frontend} (componente \texttt{HeaderCitySelector}).
 \end{enumerate}
 
-Com a separação de módulos, é possível a alteração ou até mesmo substituição de forma a melhor atender às necessidades de cada utilizador. Por exemplo, o módulo de frontend pode ser substituído por outro que utilize uma tecnologia diferente, ou que tenha foco em dispositivos móveis, bastando que o novo módulo siga a interface de comunicação com a API.
+Com a separação de módulos, é possível a alteração ou até mesmo substituição de forma a melhor atender às necessidades de cada utilizador. Por exemplo, o módulo de \textit{frontend} pode ser substituído por outro que utilize uma tecnologia diferente, ou que tenha foco em dispositivos móveis, bastando que o novo módulo siga a interface de comunicação com a API.
 
 %---------------------------------------------------------------------------
 \section{Resultados Alcançados com o Sistema}
@@ -899,7 +899,7 @@ A figura \ref{fig:sus_respostas} apresenta a distribuição das respostas nos 10
     \addlegendentry{5 -- Concordo totalmente}
     \end{axis}
     \end{tikzpicture}
-    \fonte{O autor (2026).}
+    \fonte{O Autor (2026).}
 \end{figure}
 
 A partir das respostas foi calculada a pontuação SUS, apresentada na figura \ref{fig:sus_participantes}. As pontuações variaram entre 77,5 e 100, com média de 90,6, mediana de 91,25 e desvio padrão de 8,2. Todos os participantes atribuíram pontuação superior a 68, valor de referência médio do SUS.
@@ -950,7 +950,7 @@ A partir das respostas foi calculada a pontuação SUS, apresentada na figura \r
         {(100,1) (100,2) (95,3) (95,4) (87.5,5) (87.5,6) (82.5,7) (77.5,8)};
     \end{axis}
     \end{tikzpicture}
-    \fonte{O autor (2026).}
+    \fonte{O Autor (2026).}
 \end{figure}
 
 As respostas abertas confirmaram facilidade de uso, a maioria dos participantes não relatou dificuldades, sendo as funcionalidades mais úteis citadas: a pesquisa, o acesso aos arquivos PDF e filtro por datas. Entre as sugestões de melhoria estão a mudança de cor do realce dos termos pesquisados na exibição de diários encontrados, orientação sobre o formato dos termos de busca e adição de uma descrição sobre a finalidade da ferramenta.
@@ -960,7 +960,7 @@ As respostas abertas confirmaram facilidade de uso, a maioria dos participantes 
 
 Este capítulo apresentou o desenvolvimento do sistema de coleta, indexação e busca de diários oficiais, descrevendo o processo de desenvolvimento, a arquitetura, tecnologias, padrões utilizados, o processo de implantação em servidor próprio com Docker, Nginx e systemd, a utilização das principais funcionalidades, os testes realizados e os repositórios de códigos disponibilizados.
 
-A separação do sistema em módulos independentes, que se comunicam através da base de dados SQLite, se mostrou adequada ao problema: permitiu que cada módulo fosse desenvolvido, testado  e implantado separadamente e mantém a possibilidade de inclusão de novos municípios sem alterações de grande porte. A implantação em uma infraestrutura mais modesta, utilizando de ferramentas gratuitas também serviu como confirmação da viabilidade de baixo custo da solução.
+A separação do sistema em módulos independentes, que se comunicam através da base de dados SQLite, se mostrou adequada ao problema: permitiu que cada módulo fosse desenvolvido, testado e implantado separadamente e mantém a possibilidade de inclusão de novos municípios sem alterações de grande porte. A implantação em uma infraestrutura mais modesta, utilizando de ferramentas gratuitas também serviu como confirmação da viabilidade de baixo custo da solução.
 
 Os testes funcionais e a avaliação de usabilidade, com pontuação SUS de 90,6 indicam que o sistema atende aos requisitos e é de fácil utilização. As limitações observadas e os pontos levantados pelos usuários são retomados no próximo capítulo como oportunidades de trabalhos futuros.
 %<Neste item deve ser apresentado as considerações sobre o capítulo, incluindo uma avaliação do que fio apresentado.>
